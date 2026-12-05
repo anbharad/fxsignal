@@ -1,5 +1,6 @@
 name: Research Lab daily FX (Dukascopy d1 bid/ask, 2004-2023)
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
 permissions: { contents: write }
 jobs:
   dl:
