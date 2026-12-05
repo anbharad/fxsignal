@@ -26,11 +26,11 @@ MAX_OPEN, TIME_STOP_DAYS, ATR_MULT, MARKUP = 3, 20, 1.5, 0.025
 class PairSeries:
     def __init__(self, m5: pd.DataFrame):
         self.m5 = m5
-        self.t = m5.index.to_numpy()
+        self.t = m5.index.tz_convert("UTC").tz_localize(None).to_numpy()
         self.bo, self.bl, self.bh = m5["bid_open"].to_numpy(), m5["bid_low"].to_numpy(), m5["bid_high"].to_numpy()
         self.ao, self.al, self.ah = m5["ask_open"].to_numpy(), m5["ask_low"].to_numpy(), m5["ask_high"].to_numpy()
         d1 = resample_ny(resample(m5, "1h"), "D1")
-        self.d1_ct = d1["close_time"].to_numpy()
+        self.d1_ct = pd.DatetimeIndex(d1["close_time"]).tz_convert("UTC").tz_localize(None).to_numpy()
         self.d1_close = d1["close"].to_numpy()
         self.atr = atr_wilder(d1).to_numpy()
         self.ema20 = d1["close"].ewm(span=20, adjust=False).mean().to_numpy()
