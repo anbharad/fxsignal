@@ -23,16 +23,8 @@ for ccy, path, f in [("USD", "IMF/IFS/M.US.PPPI_IX", "M"), ("CHF", "IMF/IFS/M.CH
     docs = get(path); time.sleep(2)
     if docs: save(ccy, docs[0], f)
     else: print(f"MISS {ccy} {path}", flush=True)
-# Japan: BOJ CGPI, domestic all commodities, monthly
-r = requests.get("https://api.db.nomics.world/v22/series/BOJ/CGPI", params={"q": "domestic corporate goods price index all commodities", "limit": 30, "observations": 0}, headers=H, timeout=60)
-docs = r.json().get("series", {}).get("docs", [])
-for d in docs:
-    print(f"   cand {d['series_code']} | {d.get('series_name','')[:120]}", flush=True)
-pick = [d for d in docs if "all commodities" in d.get("series_name", "").lower() and "domestic" in d.get("series_name", "").lower()
-        and "monthly" in d.get("series_name", "").lower() and "chang" not in d.get("series_name", "").lower()]
-for d in pick[:3]:
-    full = get(f"BOJ/CGPI/{d['series_code']}"); time.sleep(2)
-    if full and len(full[0].get("period", [])) > 200:
-        save("JPY", full[0], "M"); break
-if "JPY" not in meta: print("MISS JPY", flush=True)
+# Japan: BOJ CGPI 1200000000 = PPI excluding consumption tax, all commodities (monthly)
+docs = get("BOJ/CGPI/1200000000"); time.sleep(2)
+if docs: save("JPY", docs[0], "M")
+else: print("MISS JPY", flush=True)
 json.dump(meta, open("out/ppi/meta.json", "w"), indent=1)
