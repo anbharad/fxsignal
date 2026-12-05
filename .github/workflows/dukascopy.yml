@@ -37,7 +37,7 @@ jobs:
             for range in "${{ inputs.from }}:2021-01-01" "2021-01-01:2022-01-01" "2022-01-01:2023-01-01" "2023-01-01:${{ inputs.to }}"; do
               F=${range%%:*}; T=${range##*:}
               npx --yes dukascopy-node@1 -i $P -from $F -to $T -t m5 -p $side -v -f csv \
-                  -dir raw -fn "$P-m5-$side-$F" -bs 10 -bp 1000 -r 5 -re -s
+                  -dir raw -fn "$P-m5-$side-$F" -bs 10 -bp 1000 -r 5 -s
             done
           done
           ls -la raw
