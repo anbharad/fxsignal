@@ -64,7 +64,9 @@ class CapitalClient:
             self.login()
             headers.update({"CST": self.cst, "X-SECURITY-TOKEN": self.token})
             r = requests.request(method, self.base + path, headers=headers, timeout=self.timeout, **kw)
-        r.raise_for_status()
+        if r.status_code >= 400:
+            # Capital.com puts the reason in the body, e.g. {"errorCode": "error.invalid.api.key"}
+            raise requests.HTTPError(f"{r.status_code} on {method} {path}: {r.text[:200]}", response=r)
         return r
 
     def login(self):
