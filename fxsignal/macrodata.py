@@ -356,7 +356,8 @@ def us_cpi_bls() -> pd.Series:
 
 def us_cpi_fred() -> pd.Series:
     """Same series (CPI-U NSA all items, BLS) mirrored by the St. Louis Fed as CPIAUCNSA; keyless CSV.
-    Missing months come as '.' or empty and are skipped."""
+    Missing months come as '.' or empty and are skipped. NOTE (5 Dec 2026 diagnostics): from Streamlit Cloud this
+    URL returned HTTP 404 with an HTML error page, so this fallback is NOT live-verified; primary = BLS v2 key."""
     df = pd.read_csv(io.StringIO(_get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNSA").text),
                      dtype=str)
     dcol = next(c for c in df.columns if c.lower() in ("observation_date", "date"))
@@ -756,11 +757,8 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
 # ------------------------------------------------------------------ diagnostics zip (real responses for fixtures)
 
 PROBES = [
-    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNSA",                  # US CPI fallback
-    "https://data.snb.ch/api/cube/rendeiduebd/lastUpdate",                           # CHF curve publish cadence
-    "https://data.snb.ch/api/cube/rendoeid/lastUpdate",                              # CHF individual bonds
-    "https://data.snb.ch/api/cube/rendoeid/dimensions/en",
-    f"https://data.snb.ch/api/cube/rendoeid/data/csv/en?fromDate={(pd.Timestamp.today() - pd.Timedelta(days=10)):%Y-%m-%d}",
+    "https://data.snb.ch/api/cube/rendeiduebd/lastUpdate",   # CHF curve: published monthly (edition 20261201_1430)
+    # rendoeid (individual Confederation bonds) checked 5 Dec 2026: same monthly edition -> no daily CHF 2Y route
 ]
 
 

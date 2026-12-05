@@ -278,3 +278,32 @@ def test_real_bls_threshold_falls_back_to_fred(monkeypatch):
 def test_keys_never_stored(monkeypatch):
     assert "REDACTED" in md._redact("https://api.bls.gov/x?registrationkey=abc123&y=1") and "abc123" not in md._redact(
         "https://api.bls.gov/x?registrationkey=abc123&y=1")
+
+
+def test_real_fred_404_page_is_source_error_and_both_reasons_shown(monkeypatch):
+    html = (FIX / "fred_404_from_streamlit_20261205.html").read_bytes()
+    bls = __import__("json").loads((FIX / "bls/v1_threshold_reached_20261205.json").read_text())
+
+    class R:
+        def __init__(self, url):
+            self.url = url
+            self.status_code = 200 if "bls" in url else 404
+            self.content = (__import__("json").dumps(bls).encode() if "bls" in url else html)
+            self.text, self.reason, self.headers = self.content.decode("utf-8", "replace"), "x", {}
+
+        def json(self):
+            return __import__("json").loads(self.content)
+
+        def raise_for_status(self):
+            pass
+    monkeypatch.setattr(md.requests, "get", lambda url, **kw: R(url))
+    f = md.run("CPI USD", "BLS", md.us_cpi, kind="cpi")
+    assert f.status == "SOURCE_ERROR" and "404" in f.error
+
+
+def test_real_snb_rendoeid_is_monthly_too():
+    import json
+    up = json.loads((FIX / "snb/rendoeid_lastUpdate_20261205.json").read_text())
+    assert up["publicSinceDate"] == "20261201_1430"
+    df = md._snb_csv((FIX / "snb/rendoeid_20261205.csv").read_text(encoding="utf-8-sig"))
+    assert df["Date"].max() == "2026-11-30"          # nothing after the monthly edition -> option C has no edge
