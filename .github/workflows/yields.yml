@@ -1,0 +1,22 @@
+name: Historical 2Y yields (v13 research, 2020-06..2023-12)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy pyarrow openpyxl requests holidays
+      - run: python tools/yields_history.py out
+      - if: always()
+        run: |
+          set -e
+          ls out || exit 0
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-macro
+          mkdir -p y2 && cp ../out/* y2/ && git add y2 && git commit -q -m "2Y yields 2020-06..2023-12"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-macro
