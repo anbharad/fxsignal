@@ -281,3 +281,24 @@ def test_capital_candles_adapts_to_max_daterange():
     df = c.candles("EUR/USD", "M5", s, e)
     assert len(df) == 4 * 288 and df.index[0] == s and df.index[-1] == e - pd.Timedelta(minutes=5)
     assert all(b - a <= pd.Timedelta(days=1) for a, b in calls[-3:])
+
+
+def test_capital_candles_skips_empty_weekend_window():
+    import requests as rq
+    c = CapitalClient("k", "u", "p")
+
+    class R:
+        def __init__(self, j): self._j = j
+        def json(self): return self._j
+
+    def fake(method, path, params=None, **kw):
+        a = pd.Timestamp(params["from"], tz="UTC")
+        if a.dayofweek >= 5:   # Saturday window: Capital.com answers 404 error.prices.not-found
+            raise rq.HTTPError('404 on GET: {"errorCode":"error.prices.not-found"}')
+        px = {"bid": 1.1, "ask": 1.1001}
+        return R({"prices": [{"snapshotTimeUTC": a.strftime("%Y-%m-%dT%H:%M:%S"), "openPrice": px, "highPrice": px,
+                              "lowPrice": px, "closePrice": px}]})
+
+    c._request = fake
+    df = c.candles("EUR/USD", "H1", pd.Timestamp("2026-12-04 21:00", tz="UTC"), pd.Timestamp("2026-12-05 12:00", tz="UTC"))
+    assert len(df) == 1

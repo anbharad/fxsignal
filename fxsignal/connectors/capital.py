@@ -125,7 +125,7 @@ class CapitalClient:
                     span = max(step * 12, span / 2)
                     self._span[tf] = span
                     continue
-                if "prices.not.found" in msg:      # no candles in this window (weekend/holiday)
+                if "prices.not-found" in msg or "prices.not.found" in msg:   # empty window (weekend/holiday)
                     cur = chunk_end
                     continue
                 raise

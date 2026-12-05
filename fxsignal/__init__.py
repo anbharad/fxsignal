@@ -1,2 +1,2 @@
 """fxsignal — v11.1 LS-FVG manual-signal engine (paper signals only, no order execution)."""
-__version__ = "0.1.4"
+__version__ = "0.1.5"
