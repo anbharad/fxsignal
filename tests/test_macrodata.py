@@ -50,13 +50,21 @@ def test_vix_and_treasury_parsers(monkeypatch):
 
 
 def test_cpi_parsers(monkeypatch):
-    bls = {"Results": {"series": [{"data": [{"year": str(y), "period": f"M{m:02d}", "value": str(300 + (y - 2025) * 12 + m)}
+    bls = {"Results": {"series": [{"data": [{"year": str(y), "period": f"M{m:02d}",
+                                             "value": "-" if (y, m) == (2025, 10) else str(300 + (y - 2025) * 12 + m)}
                                             for y in (2025, 2026) for m in range(1, 13)]}]}}
     ons = {"months": [{"date": "2026 SEP", "value": "3.4"}, {"date": "2026 OCT", "value": "3.6"}]}
-    eurostat = {"dimension": {"time": {"category": {"index": {"2026-09": 0, "2026-10": 1}}}}, "value": {"0": 2.4, "1": 2.6}}
+    eurostat = {"id": ["unit", "coicop18", "geo", "time"], "size": [1, 2, 1, 2],
+                "dimension": {"unit": {"category": {"index": {"RCH_A": 0}}},
+                              "coicop18": {"category": {"index": {"TOTAL": 0, "CP01": 1},
+                                                        "label": {"TOTAL": "All-items HICP", "CP01": "Food"}}},
+                              "geo": {"category": {"index": {"EA": 0}}},
+                              "time": {"category": {"index": {"2026-09": 0, "2026-10": 1}}}},
+                "value": {"0": 2.4, "1": 2.6, "2": 9.0, "3": 9.0}}
     patch_get(monkeypatch, {"api.bls.gov": Resp(js=bls), "ons.gov.uk": Resp(js=ons), "eurostat": Resp(js=eurostat)})
     us = md.us_cpi()
     assert us.index[-1] == pd.Timestamp("2026-12-01") and us.iloc[-1] == pytest.approx(round(12 / 312 * 100, 1))
+    assert pd.Timestamp("2026-10-01") not in us.index          # Oct-2025 base unpublished: no YoY, no imputation
     assert md.gbp_cpi().iloc[-1] == 3.6 and md.gbp_cpi().index[-1] == pd.Timestamp("2026-10-01")
     assert md.eur_cpi().iloc[-1] == 2.6
 
