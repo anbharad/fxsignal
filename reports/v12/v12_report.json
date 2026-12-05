@@ -1,0 +1,1825 @@
+{
+ "C1": {
+  "raw": {
+   "all": {
+    "n": 2731,
+    "per_year": 910.3,
+    "win_rate": 0.368,
+    "avg_win_r": 1.51,
+    "avg_loss_r": -0.98,
+    "expectancy_r": -0.064,
+    "exp_ci95": [
+     -0.117,
+     -0.013
+    ],
+    "total_r": -175.8,
+    "profit_factor": 0.9,
+    "max_dd_r": 188.6,
+    "max_consec_losses": 20,
+    "exits": {
+     "SL": 1631,
+     "TP": 622,
+     "HARD_EXIT": 475,
+     "SL_GAP": 3
+    },
+    "exp_r_cost_1.5x": -0.112,
+    "exp_r_cost_2.0x": -0.16
+   },
+   "verdict": {
+    "pass": false,
+    "checks": {
+     "exp>=0.10": false,
+     "pf>=1.20": false,
+     "exp@1.5x>0": false,
+     "dd<=8R/100": true,
+     "pair<=50%": false,
+     "n>=100": true
+    },
+    "dd_per_100": 6.9,
+    "top_pair_share": null
+   },
+   "by_pair": {
+    "EUR/AUD": {
+     "n": 337,
+     "per_year": 112.3,
+     "win_rate": 0.424,
+     "avg_win_r": 1.27,
+     "avg_loss_r": -0.92,
+     "expectancy_r": 0.005,
+     "exp_ci95": [
+      -0.124,
+      0.131
+     ],
+     "total_r": 1.7,
+     "profit_factor": 1.01,
+     "max_dd_r": 25.0,
+     "max_consec_losses": 8,
+     "exits": {
+      "SL": 169,
+      "HARD_EXIT": 109,
+      "TP": 59
+     },
+     "exp_r_cost_1.5x": -0.047,
+     "exp_r_cost_2.0x": -0.1
+    },
+    "EUR/CHF": {
+     "n": 552,
+     "per_year": 184.0,
+     "win_rate": 0.35,
+     "avg_win_r": 1.58,
+     "avg_loss_r": -1.02,
+     "expectancy_r": -0.11,
+     "exp_ci95": [
+      -0.22,
+      -0.003
+     ],
+     "total_r": -60.7,
+     "profit_factor": 0.83,
+     "max_dd_r": 71.2,
+     "max_consec_losses": 17,
+     "exits": {
+      "SL": 344,
+      "TP": 125,
+      "HARD_EXIT": 82,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.206,
+     "exp_r_cost_2.0x": -0.303
+    },
+    "EUR/USD": {
+     "n": 495,
+     "per_year": 165.0,
+     "win_rate": 0.382,
+     "avg_win_r": 1.58,
+     "avg_loss_r": -0.98,
+     "expectancy_r": -0.003,
+     "exp_ci95": [
+      -0.106,
+      0.106
+     ],
+     "total_r": -1.5,
+     "profit_factor": 0.99,
+     "max_dd_r": 23.3,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 291,
+      "TP": 125,
+      "HARD_EXIT": 78,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.026,
+     "exp_r_cost_2.0x": -0.048
+    },
+    "GBP/USD": {
+     "n": 508,
+     "per_year": 169.3,
+     "win_rate": 0.354,
+     "avg_win_r": 1.56,
+     "avg_loss_r": -0.98,
+     "expectancy_r": -0.078,
+     "exp_ci95": [
+      -0.183,
+      0.032
+     ],
+     "total_r": -39.8,
+     "profit_factor": 0.88,
+     "max_dd_r": 46.0,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 314,
+      "TP": 125,
+      "HARD_EXIT": 69
+     },
+     "exp_r_cost_1.5x": -0.107,
+     "exp_r_cost_2.0x": -0.136
+    },
+    "USD/CHF": {
+     "n": 525,
+     "per_year": 175.0,
+     "win_rate": 0.324,
+     "avg_win_r": 1.63,
+     "avg_loss_r": -1.0,
+     "expectancy_r": -0.15,
+     "exp_ci95": [
+      -0.25,
+      -0.037
+     ],
+     "total_r": -78.7,
+     "profit_factor": 0.78,
+     "max_dd_r": 92.6,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 347,
+      "TP": 123,
+      "HARD_EXIT": 54,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.201,
+     "exp_r_cost_2.0x": -0.251
+    },
+    "USD/JPY": {
+     "n": 314,
+     "per_year": 104.7,
+     "win_rate": 0.414,
+     "avg_win_r": 1.35,
+     "avg_loss_r": -0.94,
+     "expectancy_r": 0.01,
+     "exp_ci95": [
+      -0.121,
+      0.139
+     ],
+     "total_r": 3.3,
+     "profit_factor": 1.02,
+     "max_dd_r": 20.8,
+     "max_consec_losses": 10,
+     "exits": {
+      "SL": 166,
+      "HARD_EXIT": 83,
+      "TP": 65
+     },
+     "exp_r_cost_1.5x": -0.011,
+     "exp_r_cost_2.0x": -0.032
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 939,
+     "per_year": 313.0,
+     "win_rate": 0.354,
+     "avg_win_r": 1.5,
+     "avg_loss_r": -0.99,
+     "expectancy_r": -0.108,
+     "exp_ci95": [
+      -0.183,
+      -0.032
+     ],
+     "total_r": -101.5,
+     "profit_factor": 0.83,
+     "max_dd_r": 125.9,
+     "max_consec_losses": 13,
+     "exits": {
+      "SL": 571,
+      "TP": 202,
+      "HARD_EXIT": 165,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.16,
+     "exp_r_cost_2.0x": -0.213
+    },
+    "2022": {
+     "n": 921,
+     "per_year": 307.0,
+     "win_rate": 0.407,
+     "avg_win_r": 1.48,
+     "avg_loss_r": -0.98,
+     "expectancy_r": 0.024,
+     "exp_ci95": [
+      -0.071,
+      0.114
+     ],
+     "total_r": 22.4,
+     "profit_factor": 1.04,
+     "max_dd_r": 36.1,
+     "max_consec_losses": 9,
+     "exits": {
+      "SL": 518,
+      "TP": 227,
+      "HARD_EXIT": 175,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.018,
+     "exp_r_cost_2.0x": -0.059
+    },
+    "2023": {
+     "n": 871,
+     "per_year": 290.3,
+     "win_rate": 0.342,
+     "avg_win_r": 1.56,
+     "avg_loss_r": -0.98,
+     "expectancy_r": -0.111,
+     "exp_ci95": [
+      -0.217,
+      -0.005
+     ],
+     "total_r": -96.7,
+     "profit_factor": 0.83,
+     "max_dd_r": 97.0,
+     "max_consec_losses": 20,
+     "exits": {
+      "SL": 542,
+      "TP": 193,
+      "HARD_EXIT": 135,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.159,
+     "exp_r_cost_2.0x": -0.208
+    }
+   },
+   "by_side": {
+    "short": {
+     "n": 1357,
+     "per_year": 452.3,
+     "win_rate": 0.376,
+     "avg_win_r": 1.52,
+     "avg_loss_r": -0.98,
+     "expectancy_r": -0.04,
+     "exp_ci95": [
+      -0.109,
+      0.027
+     ],
+     "total_r": -54.0,
+     "profit_factor": 0.93,
+     "max_dd_r": 66.7,
+     "max_consec_losses": 21,
+     "exits": {
+      "SL": 800,
+      "TP": 326,
+      "HARD_EXIT": 231
+     },
+     "exp_r_cost_1.5x": -0.087,
+     "exp_r_cost_2.0x": -0.135
+    },
+    "long": {
+     "n": 1374,
+     "per_year": 458.0,
+     "win_rate": 0.36,
+     "avg_win_r": 1.5,
+     "avg_loss_r": -0.98,
+     "expectancy_r": -0.089,
+     "exp_ci95": [
+      -0.153,
+      -0.018
+     ],
+     "total_r": -121.8,
+     "profit_factor": 0.86,
+     "max_dd_r": 135.4,
+     "max_consec_losses": 18,
+     "exits": {
+      "SL": 831,
+      "TP": 296,
+      "HARD_EXIT": 244,
+      "SL_GAP": 3
+     },
+     "exp_r_cost_1.5x": -0.136,
+     "exp_r_cost_2.0x": -0.184
+    }
+   }
+  },
+  "gated": {
+   "all": {
+    "n": 853,
+    "per_year": 284.3,
+    "win_rate": 0.363,
+    "avg_win_r": 1.54,
+    "avg_loss_r": -1.0,
+    "expectancy_r": -0.076,
+    "exp_ci95": [
+     -0.174,
+     0.016
+    ],
+    "total_r": -65.0,
+    "profit_factor": 0.88,
+    "max_dd_r": 90.5,
+    "max_consec_losses": 12,
+    "exits": {
+     "SL": 523,
+     "TP": 200,
+     "HARD_EXIT": 129,
+     "SL_GAP": 1
+    },
+    "exp_r_cost_1.5x": -0.126,
+    "exp_r_cost_2.0x": -0.176
+   },
+   "verdict": {
+    "pass": false,
+    "checks": {
+     "exp>=0.10": false,
+     "pf>=1.20": false,
+     "exp@1.5x>0": false,
+     "dd<=8R/100": false,
+     "pair<=50%": false,
+     "n>=100": true
+    },
+    "dd_per_100": 10.6,
+    "top_pair_share": null
+   },
+   "by_pair": {
+    "EUR/AUD": {
+     "n": 102,
+     "per_year": 34.0,
+     "win_rate": 0.412,
+     "avg_win_r": 1.1,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.106,
+     "exp_ci95": [
+      -0.319,
+      0.127
+     ],
+     "total_r": -10.8,
+     "profit_factor": 0.81,
+     "max_dd_r": 14.7,
+     "max_consec_losses": 7,
+     "exits": {
+      "SL": 55,
+      "HARD_EXIT": 31,
+      "TP": 16
+     },
+     "exp_r_cost_1.5x": -0.16,
+     "exp_r_cost_2.0x": -0.213
+    },
+    "EUR/CHF": {
+     "n": 182,
+     "per_year": 60.7,
+     "win_rate": 0.352,
+     "avg_win_r": 1.6,
+     "avg_loss_r": -1.02,
+     "expectancy_r": -0.094,
+     "exp_ci95": [
+      -0.273,
+      0.08
+     ],
+     "total_r": -17.2,
+     "profit_factor": 0.86,
+     "max_dd_r": 21.8,
+     "max_consec_losses": 8,
+     "exits": {
+      "SL": 113,
+      "TP": 44,
+      "HARD_EXIT": 25
+     },
+     "exp_r_cost_1.5x": -0.195,
+     "exp_r_cost_2.0x": -0.295
+    },
+    "EUR/USD": {
+     "n": 148,
+     "per_year": 49.3,
+     "win_rate": 0.412,
+     "avg_win_r": 1.66,
+     "avg_loss_r": -1.01,
+     "expectancy_r": 0.092,
+     "exp_ci95": [
+      -0.111,
+      0.306
+     ],
+     "total_r": 13.6,
+     "profit_factor": 1.16,
+     "max_dd_r": 21.7,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 86,
+      "TP": 43,
+      "HARD_EXIT": 19
+     },
+     "exp_r_cost_1.5x": 0.069,
+     "exp_r_cost_2.0x": 0.046
+    },
+    "GBP/USD": {
+     "n": 160,
+     "per_year": 53.3,
+     "win_rate": 0.325,
+     "avg_win_r": 1.59,
+     "avg_loss_r": -0.99,
+     "expectancy_r": -0.15,
+     "exp_ci95": [
+      -0.347,
+      0.043
+     ],
+     "total_r": -24.1,
+     "profit_factor": 0.77,
+     "max_dd_r": 37.6,
+     "max_consec_losses": 10,
+     "exits": {
+      "SL": 104,
+      "TP": 36,
+      "HARD_EXIT": 20
+     },
+     "exp_r_cost_1.5x": -0.179,
+     "exp_r_cost_2.0x": -0.207
+    },
+    "USD/CHF": {
+     "n": 175,
+     "per_year": 58.3,
+     "win_rate": 0.32,
+     "avg_win_r": 1.68,
+     "avg_loss_r": -1.01,
+     "expectancy_r": -0.15,
+     "exp_ci95": [
+      -0.344,
+      0.05
+     ],
+     "total_r": -26.2,
+     "profit_factor": 0.78,
+     "max_dd_r": 31.8,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 117,
+      "TP": 42,
+      "HARD_EXIT": 15,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.201,
+     "exp_r_cost_2.0x": -0.253
+    },
+    "USD/JPY": {
+     "n": 86,
+     "per_year": 28.7,
+     "win_rate": 0.407,
+     "avg_win_r": 1.4,
+     "avg_loss_r": -0.97,
+     "expectancy_r": -0.005,
+     "exp_ci95": [
+      -0.269,
+      0.291
+     ],
+     "total_r": -0.4,
+     "profit_factor": 0.99,
+     "max_dd_r": 12.5,
+     "max_consec_losses": 8,
+     "exits": {
+      "SL": 48,
+      "TP": 19,
+      "HARD_EXIT": 19
+     },
+     "exp_r_cost_1.5x": -0.028,
+     "exp_r_cost_2.0x": -0.05
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 311,
+     "per_year": 103.7,
+     "win_rate": 0.309,
+     "avg_win_r": 1.44,
+     "avg_loss_r": -1.01,
+     "expectancy_r": -0.255,
+     "exp_ci95": [
+      -0.41,
+      -0.105
+     ],
+     "total_r": -79.4,
+     "profit_factor": 0.64,
+     "max_dd_r": 87.4,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 211,
+      "TP": 58,
+      "HARD_EXIT": 42
+     },
+     "exp_r_cost_1.5x": -0.31,
+     "exp_r_cost_2.0x": -0.364
+    },
+    "2022": {
+     "n": 274,
+     "per_year": 91.3,
+     "win_rate": 0.438,
+     "avg_win_r": 1.58,
+     "avg_loss_r": -0.99,
+     "expectancy_r": 0.134,
+     "exp_ci95": [
+      -0.019,
+      0.276
+     ],
+     "total_r": 36.7,
+     "profit_factor": 1.24,
+     "max_dd_r": 14.2,
+     "max_consec_losses": 8,
+     "exits": {
+      "SL": 147,
+      "TP": 81,
+      "HARD_EXIT": 45,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": 0.089,
+     "exp_r_cost_2.0x": 0.043
+    },
+    "2023": {
+     "n": 268,
+     "per_year": 89.3,
+     "win_rate": 0.351,
+     "avg_win_r": 1.58,
+     "avg_loss_r": -0.98,
+     "expectancy_r": -0.083,
+     "exp_ci95": [
+      -0.258,
+      0.085
+     ],
+     "total_r": -22.3,
+     "profit_factor": 0.87,
+     "max_dd_r": 27.2,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 165,
+      "TP": 61,
+      "HARD_EXIT": 42
+     },
+     "exp_r_cost_1.5x": -0.133,
+     "exp_r_cost_2.0x": -0.183
+    }
+   },
+   "by_side": {
+    "short": {
+     "n": 447,
+     "per_year": 149.0,
+     "win_rate": 0.374,
+     "avg_win_r": 1.57,
+     "avg_loss_r": -0.99,
+     "expectancy_r": -0.033,
+     "exp_ci95": [
+      -0.158,
+      0.098
+     ],
+     "total_r": -14.9,
+     "profit_factor": 0.95,
+     "max_dd_r": 30.9,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 267,
+      "TP": 114,
+      "HARD_EXIT": 66
+     },
+     "exp_r_cost_1.5x": -0.085,
+     "exp_r_cost_2.0x": -0.137
+    },
+    "long": {
+     "n": 406,
+     "per_year": 135.3,
+     "win_rate": 0.352,
+     "avg_win_r": 1.49,
+     "avg_loss_r": -1.0,
+     "expectancy_r": -0.124,
+     "exp_ci95": [
+      -0.253,
+      0.005
+     ],
+     "total_r": -50.1,
+     "profit_factor": 0.81,
+     "max_dd_r": 62.6,
+     "max_consec_losses": 10,
+     "exits": {
+      "SL": 256,
+      "TP": 86,
+      "HARD_EXIT": 63,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.172,
+     "exp_r_cost_2.0x": -0.22
+    }
+   }
+  }
+ },
+ "C2": {
+  "raw": {
+   "all": {
+    "n": 3156,
+    "per_year": 1052.0,
+    "win_rate": 0.353,
+    "avg_win_r": 1.54,
+    "avg_loss_r": -0.96,
+    "expectancy_r": -0.076,
+    "exp_ci95": [
+     -0.122,
+     -0.03
+    ],
+    "total_r": -240.6,
+    "profit_factor": 0.88,
+    "max_dd_r": 242.7,
+    "max_consec_losses": 18,
+    "exits": {
+     "SL": 1830,
+     "TP": 731,
+     "HARD_EXIT": 591,
+     "SL_GAP": 4
+    },
+    "exp_r_cost_1.5x": -0.134,
+    "exp_r_cost_2.0x": -0.192
+   },
+   "verdict": {
+    "pass": false,
+    "checks": {
+     "exp>=0.10": false,
+     "pf>=1.20": false,
+     "exp@1.5x>0": false,
+     "dd<=8R/100": true,
+     "pair<=50%": false,
+     "n>=100": true
+    },
+    "dd_per_100": 7.7,
+    "top_pair_share": null
+   },
+   "by_pair": {
+    "EUR/AUD": {
+     "n": 536,
+     "per_year": 178.7,
+     "win_rate": 0.358,
+     "avg_win_r": 1.48,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.08,
+     "exp_ci95": [
+      -0.184,
+      0.02
+     ],
+     "total_r": -42.7,
+     "profit_factor": 0.87,
+     "max_dd_r": 42.7,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 307,
+      "HARD_EXIT": 116,
+      "TP": 113
+     },
+     "exp_r_cost_1.5x": -0.159,
+     "exp_r_cost_2.0x": -0.239
+    },
+    "EUR/CHF": {
+     "n": 504,
+     "per_year": 168.0,
+     "win_rate": 0.345,
+     "avg_win_r": 1.42,
+     "avg_loss_r": -0.99,
+     "expectancy_r": -0.159,
+     "exp_ci95": [
+      -0.268,
+      -0.052
+     ],
+     "total_r": -79.9,
+     "profit_factor": 0.76,
+     "max_dd_r": 80.9,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 299,
+      "HARD_EXIT": 103,
+      "TP": 102
+     },
+     "exp_r_cost_1.5x": -0.265,
+     "exp_r_cost_2.0x": -0.372
+    },
+    "EUR/USD": {
+     "n": 525,
+     "per_year": 175.0,
+     "win_rate": 0.371,
+     "avg_win_r": 1.62,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.001,
+     "exp_ci95": [
+      -0.108,
+      0.104
+     ],
+     "total_r": -0.7,
+     "profit_factor": 1.0,
+     "max_dd_r": 48.7,
+     "max_consec_losses": 10,
+     "exits": {
+      "SL": 297,
+      "TP": 142,
+      "HARD_EXIT": 85,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.03,
+     "exp_r_cost_2.0x": -0.058
+    },
+    "GBP/USD": {
+     "n": 513,
+     "per_year": 171.0,
+     "win_rate": 0.331,
+     "avg_win_r": 1.62,
+     "avg_loss_r": -0.94,
+     "expectancy_r": -0.09,
+     "exp_ci95": [
+      -0.196,
+      0.011
+     ],
+     "total_r": -46.1,
+     "profit_factor": 0.86,
+     "max_dd_r": 70.2,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 304,
+      "TP": 119,
+      "HARD_EXIT": 89,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.125,
+     "exp_r_cost_2.0x": -0.161
+    },
+    "USD/CHF": {
+     "n": 551,
+     "per_year": 183.7,
+     "win_rate": 0.323,
+     "avg_win_r": 1.49,
+     "avg_loss_r": -0.94,
+     "expectancy_r": -0.156,
+     "exp_ci95": [
+      -0.251,
+      -0.057
+     ],
+     "total_r": -86.2,
+     "profit_factor": 0.75,
+     "max_dd_r": 90.9,
+     "max_consec_losses": 15,
+     "exits": {
+      "SL": 329,
+      "TP": 112,
+      "HARD_EXIT": 109,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.218,
+     "exp_r_cost_2.0x": -0.279
+    },
+    "USD/JPY": {
+     "n": 527,
+     "per_year": 175.7,
+     "win_rate": 0.389,
+     "avg_win_r": 1.59,
+     "avg_loss_r": -0.97,
+     "expectancy_r": 0.028,
+     "exp_ci95": [
+      -0.083,
+      0.135
+     ],
+     "total_r": 14.9,
+     "profit_factor": 1.05,
+     "max_dd_r": 30.4,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 294,
+      "TP": 143,
+      "HARD_EXIT": 89,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.007,
+     "exp_r_cost_2.0x": -0.042
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 1042,
+     "per_year": 347.3,
+     "win_rate": 0.336,
+     "avg_win_r": 1.44,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.148,
+     "exp_ci95": [
+      -0.22,
+      -0.078
+     ],
+     "total_r": -153.8,
+     "profit_factor": 0.77,
+     "max_dd_r": 157.3,
+     "max_consec_losses": 18,
+     "exits": {
+      "SL": 609,
+      "HARD_EXIT": 225,
+      "TP": 206,
+      "SL_GAP": 2
+     },
+     "exp_r_cost_1.5x": -0.21,
+     "exp_r_cost_2.0x": -0.273
+    },
+    "2022": {
+     "n": 1066,
+     "per_year": 355.3,
+     "win_rate": 0.373,
+     "avg_win_r": 1.58,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.011,
+     "exp_ci95": [
+      -0.095,
+      0.067
+     ],
+     "total_r": -11.9,
+     "profit_factor": 0.98,
+     "max_dd_r": 44.4,
+     "max_consec_losses": 16,
+     "exits": {
+      "SL": 610,
+      "TP": 268,
+      "HARD_EXIT": 188
+     },
+     "exp_r_cost_1.5x": -0.063,
+     "exp_r_cost_2.0x": -0.114
+    },
+    "2023": {
+     "n": 1048,
+     "per_year": 349.3,
+     "win_rate": 0.349,
+     "avg_win_r": 1.58,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.072,
+     "exp_ci95": [
+      -0.141,
+      0.001
+     ],
+     "total_r": -75.0,
+     "profit_factor": 0.89,
+     "max_dd_r": 83.8,
+     "max_consec_losses": 14,
+     "exits": {
+      "SL": 611,
+      "TP": 257,
+      "HARD_EXIT": 178,
+      "SL_GAP": 2
+     },
+     "exp_r_cost_1.5x": -0.131,
+     "exp_r_cost_2.0x": -0.189
+    }
+   },
+   "by_side": {
+    "short": {
+     "n": 1547,
+     "per_year": 515.7,
+     "win_rate": 0.362,
+     "avg_win_r": 1.55,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.046,
+     "exp_ci95": [
+      -0.11,
+      0.018
+     ],
+     "total_r": -71.8,
+     "profit_factor": 0.92,
+     "max_dd_r": 75.0,
+     "max_consec_losses": 14,
+     "exits": {
+      "SL": 880,
+      "TP": 369,
+      "HARD_EXIT": 298
+     },
+     "exp_r_cost_1.5x": -0.105,
+     "exp_r_cost_2.0x": -0.164
+    },
+    "long": {
+     "n": 1609,
+     "per_year": 536.3,
+     "win_rate": 0.344,
+     "avg_win_r": 1.52,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.105,
+     "exp_ci95": [
+      -0.167,
+      -0.037
+     ],
+     "total_r": -168.8,
+     "profit_factor": 0.83,
+     "max_dd_r": 172.4,
+     "max_consec_losses": 19,
+     "exits": {
+      "SL": 950,
+      "TP": 362,
+      "HARD_EXIT": 293,
+      "SL_GAP": 4
+     },
+     "exp_r_cost_1.5x": -0.161,
+     "exp_r_cost_2.0x": -0.218
+    }
+   }
+  },
+  "gated": {
+   "all": {
+    "n": 1592,
+    "per_year": 530.7,
+    "win_rate": 0.342,
+    "avg_win_r": 1.54,
+    "avg_loss_r": -0.97,
+    "expectancy_r": -0.11,
+    "exp_ci95": [
+     -0.17,
+     -0.052
+    ],
+    "total_r": -174.4,
+    "profit_factor": 0.83,
+    "max_dd_r": 181.3,
+    "max_consec_losses": 13,
+    "exits": {
+     "SL": 955,
+     "TP": 360,
+     "HARD_EXIT": 274,
+     "SL_GAP": 3
+    },
+    "exp_r_cost_1.5x": -0.168,
+    "exp_r_cost_2.0x": -0.227
+   },
+   "verdict": {
+    "pass": false,
+    "checks": {
+     "exp>=0.10": false,
+     "pf>=1.20": false,
+     "exp@1.5x>0": false,
+     "dd<=8R/100": false,
+     "pair<=50%": false,
+     "n>=100": true
+    },
+    "dd_per_100": 11.4,
+    "top_pair_share": null
+   },
+   "by_pair": {
+    "EUR/AUD": {
+     "n": 271,
+     "per_year": 90.3,
+     "win_rate": 0.339,
+     "avg_win_r": 1.49,
+     "avg_loss_r": -0.94,
+     "expectancy_r": -0.116,
+     "exp_ci95": [
+      -0.247,
+      0.024
+     ],
+     "total_r": -31.5,
+     "profit_factor": 0.81,
+     "max_dd_r": 31.5,
+     "max_consec_losses": 9,
+     "exits": {
+      "SL": 159,
+      "HARD_EXIT": 57,
+      "TP": 55
+     },
+     "exp_r_cost_1.5x": -0.195,
+     "exp_r_cost_2.0x": -0.275
+    },
+    "EUR/CHF": {
+     "n": 264,
+     "per_year": 88.0,
+     "win_rate": 0.318,
+     "avg_win_r": 1.44,
+     "avg_loss_r": -0.98,
+     "expectancy_r": -0.211,
+     "exp_ci95": [
+      -0.347,
+      -0.078
+     ],
+     "total_r": -55.7,
+     "profit_factor": 0.68,
+     "max_dd_r": 58.6,
+     "max_consec_losses": 13,
+     "exits": {
+      "SL": 161,
+      "HARD_EXIT": 52,
+      "TP": 51
+     },
+     "exp_r_cost_1.5x": -0.317,
+     "exp_r_cost_2.0x": -0.423
+    },
+    "EUR/USD": {
+     "n": 267,
+     "per_year": 89.0,
+     "win_rate": 0.315,
+     "avg_win_r": 1.58,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.158,
+     "exp_ci95": [
+      -0.305,
+      0.003
+     ],
+     "total_r": -42.1,
+     "profit_factor": 0.76,
+     "max_dd_r": 53.0,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 164,
+      "TP": 60,
+      "HARD_EXIT": 42,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.187,
+     "exp_r_cost_2.0x": -0.216
+    },
+    "GBP/USD": {
+     "n": 245,
+     "per_year": 81.7,
+     "win_rate": 0.351,
+     "avg_win_r": 1.65,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.043,
+     "exp_ci95": [
+      -0.182,
+      0.096
+     ],
+     "total_r": -10.5,
+     "profit_factor": 0.93,
+     "max_dd_r": 24.8,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 146,
+      "TP": 63,
+      "HARD_EXIT": 35,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.08,
+     "exp_r_cost_2.0x": -0.118
+    },
+    "USD/CHF": {
+     "n": 295,
+     "per_year": 98.3,
+     "win_rate": 0.339,
+     "avg_win_r": 1.46,
+     "avg_loss_r": -0.97,
+     "expectancy_r": -0.149,
+     "exp_ci95": [
+      -0.281,
+      -0.011
+     ],
+     "total_r": -43.9,
+     "profit_factor": 0.77,
+     "max_dd_r": 48.7,
+     "max_consec_losses": 14,
+     "exits": {
+      "SL": 181,
+      "TP": 60,
+      "HARD_EXIT": 54
+     },
+     "exp_r_cost_1.5x": -0.21,
+     "exp_r_cost_2.0x": -0.271
+    },
+    "USD/JPY": {
+     "n": 250,
+     "per_year": 83.3,
+     "win_rate": 0.392,
+     "avg_win_r": 1.63,
+     "avg_loss_r": -0.99,
+     "expectancy_r": 0.037,
+     "exp_ci95": [
+      -0.141,
+      0.216
+     ],
+     "total_r": 9.3,
+     "profit_factor": 1.06,
+     "max_dd_r": 14.3,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 144,
+      "TP": 71,
+      "HARD_EXIT": 34,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": 0.001,
+     "exp_r_cost_2.0x": -0.036
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 538,
+     "per_year": 179.3,
+     "win_rate": 0.34,
+     "avg_win_r": 1.43,
+     "avg_loss_r": -0.97,
+     "expectancy_r": -0.149,
+     "exp_ci95": [
+      -0.249,
+      -0.052
+     ],
+     "total_r": -80.4,
+     "profit_factor": 0.77,
+     "max_dd_r": 87.0,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 318,
+      "HARD_EXIT": 115,
+      "TP": 104,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.213,
+     "exp_r_cost_2.0x": -0.277
+    },
+    "2022": {
+     "n": 513,
+     "per_year": 171.0,
+     "win_rate": 0.359,
+     "avg_win_r": 1.62,
+     "avg_loss_r": -0.97,
+     "expectancy_r": -0.042,
+     "exp_ci95": [
+      -0.142,
+      0.049
+     ],
+     "total_r": -21.6,
+     "profit_factor": 0.93,
+     "max_dd_r": 35.7,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 306,
+      "TP": 132,
+      "HARD_EXIT": 75
+     },
+     "exp_r_cost_1.5x": -0.095,
+     "exp_r_cost_2.0x": -0.148
+    },
+    "2023": {
+     "n": 541,
+     "per_year": 180.3,
+     "win_rate": 0.327,
+     "avg_win_r": 1.57,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.134,
+     "exp_ci95": [
+      -0.24,
+      -0.024
+     ],
+     "total_r": -72.5,
+     "profit_factor": 0.79,
+     "max_dd_r": 79.4,
+     "max_consec_losses": 13,
+     "exits": {
+      "SL": 331,
+      "TP": 124,
+      "HARD_EXIT": 84,
+      "SL_GAP": 2
+     },
+     "exp_r_cost_1.5x": -0.193,
+     "exp_r_cost_2.0x": -0.252
+    }
+   },
+   "by_side": {
+    "short": {
+     "n": 815,
+     "per_year": 271.7,
+     "win_rate": 0.35,
+     "avg_win_r": 1.55,
+     "avg_loss_r": -0.97,
+     "expectancy_r": -0.091,
+     "exp_ci95": [
+      -0.178,
+      -0.002
+     ],
+     "total_r": -74.2,
+     "profit_factor": 0.86,
+     "max_dd_r": 76.9,
+     "max_consec_losses": 13,
+     "exits": {
+      "SL": 488,
+      "TP": 188,
+      "HARD_EXIT": 139
+     },
+     "exp_r_cost_1.5x": -0.151,
+     "exp_r_cost_2.0x": -0.211
+    },
+    "long": {
+     "n": 777,
+     "per_year": 259.0,
+     "win_rate": 0.333,
+     "avg_win_r": 1.54,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.129,
+     "exp_ci95": [
+      -0.218,
+      -0.043
+     ],
+     "total_r": -100.2,
+     "profit_factor": 0.8,
+     "max_dd_r": 110.8,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 467,
+      "TP": 172,
+      "HARD_EXIT": 135,
+      "SL_GAP": 3
+     },
+     "exp_r_cost_1.5x": -0.186,
+     "exp_r_cost_2.0x": -0.244
+    }
+   }
+  }
+ },
+ "C3": {
+  "raw": {
+   "all": {
+    "n": 2522,
+    "per_year": 840.7,
+    "win_rate": 0.335,
+    "avg_win_r": 1.4,
+    "avg_loss_r": -0.95,
+    "expectancy_r": -0.161,
+    "exp_ci95": [
+     -0.214,
+     -0.109
+    ],
+    "total_r": -405.9,
+    "profit_factor": 0.74,
+    "max_dd_r": 414.0,
+    "max_consec_losses": 19,
+    "exits": {
+     "SL": 1454,
+     "HARD_EXIT": 603,
+     "TP": 464,
+     "SL_GAP": 1
+    },
+    "exp_r_cost_1.5x": -0.244,
+    "exp_r_cost_2.0x": -0.327
+   },
+   "verdict": {
+    "pass": false,
+    "checks": {
+     "exp>=0.10": false,
+     "pf>=1.20": false,
+     "exp@1.5x>0": false,
+     "dd<=8R/100": false,
+     "pair<=50%": false,
+     "n>=100": true
+    },
+    "dd_per_100": 16.4,
+    "top_pair_share": null
+   },
+   "by_pair": {
+    "EUR/AUD": {
+     "n": 438,
+     "per_year": 146.0,
+     "win_rate": 0.276,
+     "avg_win_r": 1.4,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.303,
+     "exp_ci95": [
+      -0.405,
+      -0.188
+     ],
+     "total_r": -132.6,
+     "profit_factor": 0.56,
+     "max_dd_r": 137.0,
+     "max_consec_losses": 16,
+     "exits": {
+      "SL": 278,
+      "HARD_EXIT": 93,
+      "TP": 67
+     },
+     "exp_r_cost_1.5x": -0.421,
+     "exp_r_cost_2.0x": -0.539
+    },
+    "EUR/CHF": {
+     "n": 411,
+     "per_year": 137.0,
+     "win_rate": 0.297,
+     "avg_win_r": 1.27,
+     "avg_loss_r": -1.0,
+     "expectancy_r": -0.326,
+     "exp_ci95": [
+      -0.442,
+      -0.219
+     ],
+     "total_r": -134.2,
+     "profit_factor": 0.54,
+     "max_dd_r": 136.2,
+     "max_consec_losses": 11,
+     "exits": {
+      "SL": 251,
+      "HARD_EXIT": 102,
+      "TP": 58
+     },
+     "exp_r_cost_1.5x": -0.492,
+     "exp_r_cost_2.0x": -0.657
+    },
+    "EUR/USD": {
+     "n": 422,
+     "per_year": 140.7,
+     "win_rate": 0.355,
+     "avg_win_r": 1.49,
+     "avg_loss_r": -0.93,
+     "expectancy_r": -0.068,
+     "exp_ci95": [
+      -0.187,
+      0.063
+     ],
+     "total_r": -28.5,
+     "profit_factor": 0.89,
+     "max_dd_r": 37.9,
+     "max_consec_losses": 13,
+     "exits": {
+      "SL": 234,
+      "HARD_EXIT": 97,
+      "TP": 91
+     },
+     "exp_r_cost_1.5x": -0.104,
+     "exp_r_cost_2.0x": -0.141
+    },
+    "GBP/USD": {
+     "n": 412,
+     "per_year": 137.3,
+     "win_rate": 0.357,
+     "avg_win_r": 1.31,
+     "avg_loss_r": -0.94,
+     "expectancy_r": -0.135,
+     "exp_ci95": [
+      -0.244,
+      -0.014
+     ],
+     "total_r": -55.7,
+     "profit_factor": 0.78,
+     "max_dd_r": 58.5,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 232,
+      "HARD_EXIT": 107,
+      "TP": 73
+     },
+     "exp_r_cost_1.5x": -0.184,
+     "exp_r_cost_2.0x": -0.232
+    },
+    "USD/CHF": {
+     "n": 455,
+     "per_year": 151.7,
+     "win_rate": 0.354,
+     "avg_win_r": 1.48,
+     "avg_loss_r": -0.93,
+     "expectancy_r": -0.073,
+     "exp_ci95": [
+      -0.192,
+      0.048
+     ],
+     "total_r": -33.4,
+     "profit_factor": 0.88,
+     "max_dd_r": 51.1,
+     "max_consec_losses": 15,
+     "exits": {
+      "SL": 251,
+      "HARD_EXIT": 108,
+      "TP": 95,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.157,
+     "exp_r_cost_2.0x": -0.24
+    },
+    "USD/JPY": {
+     "n": 384,
+     "per_year": 128.0,
+     "win_rate": 0.378,
+     "avg_win_r": 1.4,
+     "avg_loss_r": -0.94,
+     "expectancy_r": -0.056,
+     "exp_ci95": [
+      -0.18,
+      0.066
+     ],
+     "total_r": -21.5,
+     "profit_factor": 0.9,
+     "max_dd_r": 28.7,
+     "max_consec_losses": 12,
+     "exits": {
+      "SL": 208,
+      "HARD_EXIT": 96,
+      "TP": 80
+     },
+     "exp_r_cost_1.5x": -0.099,
+     "exp_r_cost_2.0x": -0.141
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 865,
+     "per_year": 288.3,
+     "win_rate": 0.332,
+     "avg_win_r": 1.41,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.175,
+     "exp_ci95": [
+      -0.271,
+      -0.079
+     ],
+     "total_r": -151.8,
+     "profit_factor": 0.73,
+     "max_dd_r": 156.1,
+     "max_consec_losses": 15,
+     "exits": {
+      "SL": 508,
+      "HARD_EXIT": 195,
+      "TP": 161,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.268,
+     "exp_r_cost_2.0x": -0.361
+    },
+    "2022": {
+     "n": 817,
+     "per_year": 272.3,
+     "win_rate": 0.335,
+     "avg_win_r": 1.43,
+     "avg_loss_r": -0.93,
+     "expectancy_r": -0.143,
+     "exp_ci95": [
+      -0.229,
+      -0.053
+     ],
+     "total_r": -117.0,
+     "profit_factor": 0.77,
+     "max_dd_r": 119.4,
+     "max_consec_losses": 14,
+     "exits": {
+      "SL": 465,
+      "HARD_EXIT": 192,
+      "TP": 160
+     },
+     "exp_r_cost_1.5x": -0.217,
+     "exp_r_cost_2.0x": -0.291
+    },
+    "2023": {
+     "n": 840,
+     "per_year": 280.0,
+     "win_rate": 0.339,
+     "avg_win_r": 1.36,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.163,
+     "exp_ci95": [
+      -0.248,
+      -0.08
+     ],
+     "total_r": -137.1,
+     "profit_factor": 0.74,
+     "max_dd_r": 149.0,
+     "max_consec_losses": 19,
+     "exits": {
+      "SL": 481,
+      "HARD_EXIT": 216,
+      "TP": 143
+     },
+     "exp_r_cost_1.5x": -0.245,
+     "exp_r_cost_2.0x": -0.328
+    }
+   },
+   "by_side": {
+    "short": {
+     "n": 1246,
+     "per_year": 415.3,
+     "win_rate": 0.349,
+     "avg_win_r": 1.36,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.145,
+     "exp_ci95": [
+      -0.211,
+      -0.08
+     ],
+     "total_r": -180.1,
+     "profit_factor": 0.77,
+     "max_dd_r": 186.9,
+     "max_consec_losses": 17,
+     "exits": {
+      "SL": 710,
+      "HARD_EXIT": 301,
+      "TP": 234,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.229,
+     "exp_r_cost_2.0x": -0.314
+    },
+    "long": {
+     "n": 1276,
+     "per_year": 425.3,
+     "win_rate": 0.322,
+     "avg_win_r": 1.44,
+     "avg_loss_r": -0.94,
+     "expectancy_r": -0.177,
+     "exp_ci95": [
+      -0.246,
+      -0.1
+     ],
+     "total_r": -225.8,
+     "profit_factor": 0.72,
+     "max_dd_r": 231.2,
+     "max_consec_losses": 15,
+     "exits": {
+      "SL": 744,
+      "HARD_EXIT": 302,
+      "TP": 230
+     },
+     "exp_r_cost_1.5x": -0.258,
+     "exp_r_cost_2.0x": -0.34
+    }
+   }
+  },
+  "gated": {
+   "all": {
+    "n": 827,
+    "per_year": 275.7,
+    "win_rate": 0.326,
+    "avg_win_r": 1.38,
+    "avg_loss_r": -0.95,
+    "expectancy_r": -0.191,
+    "exp_ci95": [
+     -0.274,
+     -0.104
+    ],
+    "total_r": -158.4,
+    "profit_factor": 0.7,
+    "max_dd_r": 158.8,
+    "max_consec_losses": 20,
+    "exits": {
+     "SL": 489,
+     "HARD_EXIT": 197,
+     "TP": 140,
+     "SL_GAP": 1
+    },
+    "exp_r_cost_1.5x": -0.276,
+    "exp_r_cost_2.0x": -0.36
+   },
+   "verdict": {
+    "pass": false,
+    "checks": {
+     "exp>=0.10": false,
+     "pf>=1.20": false,
+     "exp@1.5x>0": false,
+     "dd<=8R/100": false,
+     "pair<=50%": false,
+     "n>=100": true
+    },
+    "dd_per_100": 19.2,
+    "top_pair_share": null
+   },
+   "by_pair": {
+    "EUR/AUD": {
+     "n": 155,
+     "per_year": 51.7,
+     "win_rate": 0.303,
+     "avg_win_r": 1.35,
+     "avg_loss_r": -0.97,
+     "expectancy_r": -0.271,
+     "exp_ci95": [
+      -0.446,
+      -0.09
+     ],
+     "total_r": -41.9,
+     "profit_factor": 0.6,
+     "max_dd_r": 42.9,
+     "max_consec_losses": 10,
+     "exits": {
+      "SL": 100,
+      "HARD_EXIT": 31,
+      "TP": 24
+     },
+     "exp_r_cost_1.5x": -0.384,
+     "exp_r_cost_2.0x": -0.498
+    },
+    "EUR/CHF": {
+     "n": 147,
+     "per_year": 49.0,
+     "win_rate": 0.259,
+     "avg_win_r": 1.39,
+     "avg_loss_r": -1.01,
+     "expectancy_r": -0.387,
+     "exp_ci95": [
+      -0.568,
+      -0.206
+     ],
+     "total_r": -56.9,
+     "profit_factor": 0.48,
+     "max_dd_r": 59.3,
+     "max_consec_losses": 15,
+     "exits": {
+      "SL": 95,
+      "HARD_EXIT": 32,
+      "TP": 20
+     },
+     "exp_r_cost_1.5x": -0.552,
+     "exp_r_cost_2.0x": -0.716
+    },
+    "EUR/USD": {
+     "n": 131,
+     "per_year": 43.7,
+     "win_rate": 0.359,
+     "avg_win_r": 1.61,
+     "avg_loss_r": -0.92,
+     "expectancy_r": -0.01,
+     "exp_ci95": [
+      -0.24,
+      0.217
+     ],
+     "total_r": -1.4,
+     "profit_factor": 0.98,
+     "max_dd_r": 11.9,
+     "max_consec_losses": 8,
+     "exits": {
+      "SL": 71,
+      "TP": 32,
+      "HARD_EXIT": 28
+     },
+     "exp_r_cost_1.5x": -0.047,
+     "exp_r_cost_2.0x": -0.084
+    },
+    "GBP/USD": {
+     "n": 134,
+     "per_year": 44.7,
+     "win_rate": 0.343,
+     "avg_win_r": 1.28,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.184,
+     "exp_ci95": [
+      -0.388,
+      0.02
+     ],
+     "total_r": -24.7,
+     "profit_factor": 0.7,
+     "max_dd_r": 25.0,
+     "max_consec_losses": 9,
+     "exits": {
+      "SL": 79,
+      "HARD_EXIT": 33,
+      "TP": 22
+     },
+     "exp_r_cost_1.5x": -0.232,
+     "exp_r_cost_2.0x": -0.28
+    },
+    "USD/CHF": {
+     "n": 151,
+     "per_year": 50.3,
+     "win_rate": 0.311,
+     "avg_win_r": 1.49,
+     "avg_loss_r": -0.91,
+     "expectancy_r": -0.164,
+     "exp_ci95": [
+      -0.357,
+      0.042
+     ],
+     "total_r": -24.8,
+     "profit_factor": 0.74,
+     "max_dd_r": 38.0,
+     "max_consec_losses": 9,
+     "exits": {
+      "SL": 86,
+      "HARD_EXIT": 38,
+      "TP": 26,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.244,
+     "exp_r_cost_2.0x": -0.324
+    },
+    "USD/JPY": {
+     "n": 109,
+     "per_year": 36.3,
+     "win_rate": 0.413,
+     "avg_win_r": 1.17,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.079,
+     "exp_ci95": [
+      -0.327,
+      0.178
+     ],
+     "total_r": -8.6,
+     "profit_factor": 0.86,
+     "max_dd_r": 14.2,
+     "max_consec_losses": 7,
+     "exits": {
+      "SL": 58,
+      "HARD_EXIT": 35,
+      "TP": 16
+     },
+     "exp_r_cost_1.5x": -0.12,
+     "exp_r_cost_2.0x": -0.161
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 300,
+     "per_year": 100.0,
+     "win_rate": 0.333,
+     "avg_win_r": 1.35,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.192,
+     "exp_ci95": [
+      -0.326,
+      -0.062
+     ],
+     "total_r": -57.5,
+     "profit_factor": 0.7,
+     "max_dd_r": 58.5,
+     "max_consec_losses": 14,
+     "exits": {
+      "SL": 176,
+      "HARD_EXIT": 70,
+      "TP": 53,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.283,
+     "exp_r_cost_2.0x": -0.375
+    },
+    "2022": {
+     "n": 249,
+     "per_year": 83.0,
+     "win_rate": 0.313,
+     "avg_win_r": 1.49,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.184,
+     "exp_ci95": [
+      -0.341,
+      -0.016
+     ],
+     "total_r": -45.8,
+     "profit_factor": 0.72,
+     "max_dd_r": 48.8,
+     "max_consec_losses": 20,
+     "exits": {
+      "SL": 149,
+      "HARD_EXIT": 53,
+      "TP": 47
+     },
+     "exp_r_cost_1.5x": -0.262,
+     "exp_r_cost_2.0x": -0.341
+    },
+    "2023": {
+     "n": 278,
+     "per_year": 92.7,
+     "win_rate": 0.331,
+     "avg_win_r": 1.33,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.198,
+     "exp_ci95": [
+      -0.342,
+      -0.046
+     ],
+     "total_r": -55.1,
+     "profit_factor": 0.69,
+     "max_dd_r": 60.5,
+     "max_consec_losses": 14,
+     "exits": {
+      "SL": 164,
+      "HARD_EXIT": 74,
+      "TP": 40
+     },
+     "exp_r_cost_1.5x": -0.279,
+     "exp_r_cost_2.0x": -0.361
+    }
+   },
+   "by_side": {
+    "short": {
+     "n": 416,
+     "per_year": 138.7,
+     "win_rate": 0.339,
+     "avg_win_r": 1.36,
+     "avg_loss_r": -0.96,
+     "expectancy_r": -0.17,
+     "exp_ci95": [
+      -0.282,
+      -0.051
+     ],
+     "total_r": -70.6,
+     "profit_factor": 0.73,
+     "max_dd_r": 71.8,
+     "max_consec_losses": 15,
+     "exits": {
+      "SL": 240,
+      "HARD_EXIT": 102,
+      "TP": 73,
+      "SL_GAP": 1
+     },
+     "exp_r_cost_1.5x": -0.262,
+     "exp_r_cost_2.0x": -0.353
+    },
+    "long": {
+     "n": 411,
+     "per_year": 137.0,
+     "win_rate": 0.314,
+     "avg_win_r": 1.41,
+     "avg_loss_r": -0.95,
+     "expectancy_r": -0.213,
+     "exp_ci95": [
+      -0.331,
+      -0.095
+     ],
+     "total_r": -87.7,
+     "profit_factor": 0.67,
+     "max_dd_r": 91.6,
+     "max_consec_losses": 14,
+     "exits": {
+      "SL": 249,
+      "HARD_EXIT": 95,
+      "TP": 67
+     },
+     "exp_r_cost_1.5x": -0.29,
+     "exp_r_cost_2.0x": -0.366
+    }
+   }
+  }
+ }
+}
