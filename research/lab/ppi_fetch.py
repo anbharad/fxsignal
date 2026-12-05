@@ -24,6 +24,8 @@ for ccy, path, f in [("USD", "IMF/IFS/M.US.PPPI_IX", "M"), ("CHF", "IMF/IFS/M.CH
     if docs: save(ccy, docs[0], f)
     else: print(f"MISS {ccy} {path}", flush=True)
 # Japan: BOJ CGPI 1200000000 = PPI excluding consumption tax, all commodities (monthly)
+docs = get("IMF/IFS/M.JP.PPPI_IX"); time.sleep(3)
+if docs: save("JPY_IMF", docs[0], "M")
 docs = get("BOJ/CGPI/1200000000"); time.sleep(2)
 if docs: save("JPY", docs[0], "M")
 else: print("MISS JPY", flush=True)
