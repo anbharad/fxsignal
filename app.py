@@ -17,10 +17,18 @@ from fxsignal.timeutil import BERLIN, berlin_dt
 
 st.set_page_config(page_title="v11.1 Signals", layout="wide")
 DATA = Path(__file__).parent / "data"
+LIVE, LIVE_WHY = False, ""
 try:
-    LIVE = "capital" in st.secrets
-except Exception:
-    LIVE = False
+    if "capital" not in st.secrets:
+        LIVE_WHY = "Secrets found, but no [capital] section."
+    else:
+        missing = [k for k in ("api_key", "identifier", "password") if not st.secrets["capital"].get(k)]
+        if missing:
+            LIVE_WHY = "Missing in [capital]: " + ", ".join(missing)
+        else:
+            LIVE = True
+except Exception as e:  # no secrets file, or invalid TOML
+    LIVE_WHY = f"Secrets not readable: {type(e).__name__}. Check App settings → Secrets (TOML format)."
 
 st.title("v11.1 LS-FVG — manual signals")
 st.caption(f"P-set {P['parameter_set']} · hash {P['_hash']} · **PAPER MODE** · this app never places orders")
@@ -52,7 +60,9 @@ with st.sidebar:
                       realized_today_pct=rtd, realized_week_pct=rwk, losses_today=int(lt), trades_today=int(tt),
                       open_positions=positions, dd_reduced_active=red)
     st.divider()
-    st.write("Mode:", "🟢 **LIVE data (Capital.com demo)**" if LIVE else "🧪 **DEMO data** (synthetic day, no API key)")
+    st.write("Mode:", "🟢 **LIVE data (Capital.com)**" if LIVE else "🧪 **DEMO data** (synthetic day)")
+    if not LIVE:
+        st.caption(f"Why demo: {LIVE_WHY}")
 
 
 # ------------------------------------------------------------------ data
@@ -80,7 +90,13 @@ def demo_macro() -> MacroInputs:
 
 if LIVE:
     now = pd.Timestamp.now(tz="UTC").floor("min")
-    data = live_data(now.isoformat())
+    try:
+        data = live_data(now.isoformat())
+    except Exception as e:
+        st.error(f"Capital.com connection failed: {type(e).__name__}: {str(e)[:300]}")
+        st.info("Common causes: wrong API key/password, key created on the live account while demo = true "
+                "(or the reverse), 2FA not enabled, or the key has expired.")
+        st.stop()
     macro = load_macro(DATA / "macro.json")
     events, holidays = load_events(DATA / "events.csv"), load_holidays(DATA / "holidays.csv")
 else:
