@@ -409,6 +409,47 @@ with st.expander("Factor detail (−2 … +2) and price-strength inputs"):
     st.caption("Price strength = 0.15·s1d + 0.35·s5d + 0.50·s20d; s = relative strength vs the six-currency mean ÷ "
                "2013–2023 typical dispersion, clipped to ±2. Fundamental = mean of CB, 2Y, INF, GRO; Sentiment = mean of "
                "RSK (VIX regime), POS (COT). The pillars are display aggregates; the combined score uses the model weights.")
+cbc, tcc = st.columns(2)
+with cbc:
+    st.subheader("Central banks and 2Y yields")
+    st.dataframe(INTEL.cb_table(macro.currencies), width="stretch")
+with tcc:
+    st.subheader("D1 / H4 technical context (observation only)")
+    tc = INTEL.technical_context(data)
+    st.dataframe(tc, hide_index=True, width="stretch",
+                 column_config={"20d range position": st.column_config.ProgressColumn(min_value=0.0, max_value=1.0, format="%.0f%%")})
+st.subheader("Economic event calendar (next 7 days)")
+upcoming = [e for e in events if now <= e.time_utc <= now + pd.Timedelta(days=7)]
+if not events:
+    st.info("No events loaded — data/events.csv is empty. Add Tier-1 events (currency, kind, time_utc) to show them here.")
+elif not upcoming:
+    st.caption("No Tier-1 events in the next 7 days in data/events.csv.")
+else:
+    st.dataframe(pd.DataFrame([{"currency": e.currency, "kind": e.kind,
+                                "time (Berlin)": e.time_utc.tz_convert(BERLIN).strftime("%a %d %b %H:%M")} for e in upcoming]),
+                 hide_index=True, width="stretch")
+
+st.subheader("Forward prediction journal (frozen M01 / M02 / M03)")
+_jp = Path(__file__).parent / "data" / "journal" / "v10r_summary.json"
+if not _jp.exists():
+    st.info("Journal starts with the first scheduled weekday run (≈06:50 Berlin, GitHub Actions → data/journal). "
+            "Frozen models are recorded daily; outcomes at 4h / 1d / 5d / 20d appear as they mature.")
+else:
+    js = json.loads(_jp.read_text())
+    st.caption(f"Frozen id {js.get('frozen_id')} · records: {js.get('records')} since {str(js.get('first_record'))[:16]} UTC · "
+               f"updated {str(js.get('updated_utc'))[:16]} UTC")
+    jr = [{"model": m, "horizon": h, **v} for m, hs in js.get("models", {}).items() for h, v in hs.items()]
+    if jr:
+        jdf = pd.DataFrame(jr)
+        jdf["rank_ic_ci95"] = jdf["rank_ic_ci95"].apply(lambda x: f"[{x[0]:+.2f}, {x[1]:+.2f}]" if isinstance(x, list) else "—")
+        st.dataframe(jdf, hide_index=True, width="stretch",
+                     column_config={"rank_ic_mean": st.column_config.NumberColumn(format="%+.3f"),
+                                    "sw_hit_rate": st.column_config.NumberColumn(format="%.0f%%"),
+                                    "sw_mean_return_bp": st.column_config.NumberColumn(format="%+.1f")})
+    else:
+        st.caption("No matured outcomes yet.")
+st.caption(INTEL.power_note() + " Until then the journal is evidence-gathering, not a verdict.")
+
 snap = INTEL.snapshot(tbl, model, now)
 st.download_button("Download today's snapshot (for the forward prediction log)", snap.to_csv(index=False).encode(),
                    file_name=f"v10r_snapshot_{now.tz_convert('UTC'):%Y%m%d_%H%M}.csv", mime="text/csv")

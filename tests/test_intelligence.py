@@ -62,3 +62,15 @@ def test_pair_matrix_and_classes():
     assert I.pair_class(0.49) == "Neutral" and I.pair_class(-1.2) == "Moderate divergence"
     assert I.pair_class(2.0) == "Very strong divergence" and I.pair_class(np.nan) == "BLOCKED"
     assert I.divergence(1.0, -1.0) == "Macro bullish / market bearish"
+
+
+def test_journal_horizon_skips_weekends():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("j", pathlib.Path("tools/v10r_journal.py"))
+    j = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(j)
+    fri = pd.Timestamp("2026-12-11 05:50", tz="UTC")  # Friday 06:50 Berlin
+    assert j.horizon_time(fri, 1) == pd.Timestamp("2026-12-14 05:50", tz="UTC")  # Monday
+    assert j.horizon_time(fri, 5) == pd.Timestamp("2026-12-18 05:50", tz="UTC")
+    assert j.horizon_time(fri, None) == fri + pd.Timedelta(hours=4)
+    assert set(j.FROZEN) == {"M01_original", "M02_hybrid", "M03_price"}

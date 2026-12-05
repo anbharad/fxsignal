@@ -75,6 +75,9 @@ def record(h1_dir: str, force: bool):
     if not force and not (pd.Timestamp("06:40").time() <= berlin.time() <= pd.Timestamp("07:40").time()):
         print(f"skip: Berlin time {berlin:%H:%M} outside 06:40–07:40 cutoff window")
         return
+    if not force and berlin.dayofweek >= 5:
+        print("skip: weekend")
+        return
     J.mkdir(parents=True, exist_ok=True)
     old = pd.read_csv(PRED) if PRED.exists() else pd.DataFrame()
     if not old.empty and (old["date_berlin"] == f"{berlin:%Y-%m-%d}").any() and not force:

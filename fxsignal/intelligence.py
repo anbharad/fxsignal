@@ -146,3 +146,57 @@ def snapshot(t: pd.DataFrame, model: str, now: pd.Timestamp) -> pd.DataFrame:
     s.insert(0, "model", model)
     s.insert(0, "timestamp_utc", now.tz_convert("UTC").strftime("%Y-%m-%d %H:%M"))
     return s.reset_index()
+
+
+# ------------------------------------------------------------------ context panels (observation only)
+def _ema(s: pd.Series, n: int) -> pd.Series:
+    return s.ewm(span=n, adjust=False).mean()
+
+
+def _trend(close: pd.Series) -> str:
+    if len(close) < 50:
+        return "—"
+    f, s, last = _ema(close, 20).iloc[-1], _ema(close, 50).iloc[-1], close.iloc[-1]
+    if last > f > s:
+        return "Up"
+    if last < f < s:
+        return "Down"
+    return "Mixed"
+
+
+def technical_context(data: dict) -> pd.DataFrame:
+    """Per loaded pair: D1 and H4 trend (close vs EMA20 vs EMA50) and position in the 20-day range."""
+    rows = []
+    for p, pdx in data.items():
+        h1 = getattr(pdx, "h1", None)
+        if h1 is None or len(h1) < 24:
+            continue
+        d1 = ny_daily_closes(h1)
+        h4 = h1["close"].resample("4h").last().dropna()
+        rng = d1.tail(20)
+        pos = (d1.iloc[-1] - rng.min()) / (rng.max() - rng.min()) if len(rng) >= 5 and rng.max() > rng.min() else np.nan
+        rows.append({"pair": p, "D1 trend": _trend(d1), "H4 trend": _trend(h4),
+                     "20d range position": pos, "D1 days": len(d1)})
+    return pd.DataFrame(rows)
+
+
+def cb_table(currencies: dict) -> pd.DataFrame:
+    rows = []
+    for c in CCY:
+        x = currencies.get(c)
+        if x is None:
+            rows.append({"ccy": c})
+            continue
+        y = getattr(x, "y2_change_20d_bp", None)
+        rows.append({"ccy": c, "last decision": x.cb_decision or "—",
+                     "hold bias": {1: "tightening", -1: "easing", 0: "neutral"}.get(getattr(x, "cb_hold_bias", 0), "—"),
+                     "2Y change 20d (bp)": (y.value if y is not None and y.usable else None)})
+    return pd.DataFrame(rows).set_index("ccy")
+
+
+def power_note(ic_target: float = 0.05) -> str:
+    """Rough days needed before a true rank IC of ic_target is distinguishable from 0 (2 SE), 6 currencies."""
+    sd = 1 / np.sqrt(5)  # sd of a 6-point Spearman under the null ≈ 0.447
+    neff = (2 * sd / ic_target) ** 2
+    return (f"Detecting a true rank IC of {ic_target:.2f} needs ≈{neff:.0f} independent observations: "
+            f"≈{neff / 250:.1f} years at the 1-day horizon, ≈{neff * 5 / 250:.1f} years at 5 days.")
