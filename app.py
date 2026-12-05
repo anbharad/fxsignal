@@ -210,7 +210,11 @@ if LIVE:
                      expanded=bool(blocked) or vix_bad):
         st.caption("A = actual & fresh (scored) · STALE / MISSING = not scored → that currency is DATA BLOCKED. "
                    "Manual inputs live in data/manual.json and data/cb_decisions.csv.")
-        st.dataframe(pd.DataFrame(mb.audit), hide_index=True, width="stretch")
+        aud = pd.DataFrame(mb.audit)
+        aud["_ok"] = aud["status"].eq("A")
+        aud = aud.sort_values(["_ok", "ccy"], kind="stable").drop(columns="_ok")   # problems first
+        st.dataframe(aud, hide_index=True, width="stretch",
+                     column_config={"note": st.column_config.TextColumn(width="large")})
 
 with st.expander("Data check (candles received per pair)"):
     rows = []

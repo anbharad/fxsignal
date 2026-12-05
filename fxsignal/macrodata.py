@@ -31,7 +31,7 @@ TIMEOUT = 25
 
 # Publication lag in business days relative to the last completed trading day (open decision: spec §1 strict
 # reading would block these sources every morning; the spec also says daily yields are usable "next morning").
-LAG_BD = {"USD": 0, "EUR": 1, "GBP": 1, "JPY": 0, "CHF": 1, "AUD": 1, "VIX": 0}
+LAG_BD = {"USD": 1, "EUR": 1, "GBP": 1, "JPY": 1, "CHF": 1, "AUD": 1, "VIX": 0}
 COT_CODES = {"EUR": "099741", "GBP": "096742", "JPY": "097741", "CHF": "092741", "AUD": "232741", "USD": "098662"}
 
 
@@ -57,7 +57,9 @@ def run(name: str, source: str, fn: Callable[[], pd.Series], **extra) -> Fetch:
         s = fn()
         if s is None or len(s) == 0:
             raise ValueError("no observations returned")
+        attrs = dict(s.attrs)
         f.series, f.ok = s.sort_index(), True
+        f.series.attrs.update(attrs)
     except Exception as e:  # noqa: BLE001 — every failure becomes MISSING with its reason
         f.error = f"{type(e).__name__}: {str(e)[:180]}"
     return f
@@ -165,27 +167,71 @@ Y2_FETCHERS = {"USD": ("US Treasury par curve", us_2y), "EUR": ("ECB AAA spot cu
 # ------------------------------------------------------------------ monthly CPI YoY (%), index = month start
 
 def us_cpi() -> pd.Series:
+    """CPI-U NSA YoY. Months BLS could not publish (e.g. Oct 2025, shutdown) are '-' and are skipped; a YoY is
+    only formed when both the month and the same month a year earlier exist (no imputation). The series carries
+    attrs['latest_release'] = latest published index month, so staleness follows the release, not the gap."""
     j = _get("https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0").json()
     d = j["Results"]["series"][0]["data"]
-    idx = pd.Series({pd.Timestamp(int(x["year"]), int(x["period"][1:]), 1): float(x["value"])
-                     for x in d if x["period"].startswith("M") and x["period"] != "M13"}).sort_index()
-    return (idx / idx.shift(12) - 1).mul(100).round(1).dropna()
+    idx = {}
+    for x in d:
+        if x["period"].startswith("M") and x["period"] != "M13":
+            try:
+                idx[pd.Timestamp(int(x["year"]), int(x["period"][1:]), 1)] = float(x["value"])
+            except ValueError:
+                continue
+    idx = pd.Series(idx).sort_index()
+    yoy = {}
+    for t, v in idx.items():
+        base = t - pd.DateOffset(years=1)
+        if base in idx.index:
+            yoy[t] = round((v / idx[base] - 1) * 100, 1)
+    out = pd.Series(yoy).sort_index()
+    out.attrs["latest_release"] = idx.index[-1]
+    return out
+
+
+def _jsonstat_series(j: dict, want: dict) -> pd.Series:
+    """Decode a Eurostat JSON-stat 2.0 response; `want` maps dimension id -> predicate on (code, label)."""
+    ids, sizes = j["id"], j["size"]
+    cats = {d: j["dimension"][d]["category"] for d in ids}
+    pos = {}
+    for d in ids:
+        index = cats[d]["index"]
+        index = index if isinstance(index, dict) else {c: i for i, c in enumerate(index)}
+        labels = cats[d].get("label", {})
+        pos[d] = {i: (c, labels.get(c, c)) for c, i in index.items()}
+    stride = [int(np.prod(sizes[k + 1:])) for k in range(len(ids))]
+    out = {}
+    for flat, v in j["value"].items():
+        flat = int(flat)
+        coords = {d: pos[d][(flat // stride[k]) % sizes[k]] for k, d in enumerate(ids)}
+        if all(fn(*coords[d]) for d, fn in want.items() if d in coords):
+            out[pd.Period(coords["time"][0], "M").to_timestamp()] = float(v)
+    return pd.Series(out).sort_index()
 
 
 def eur_cpi() -> pd.Series:
-    last_err = None
-    for geo, coicop in (("EA", "CP00"), ("EA20", "CP00"), ("EA", "TOTAL"), ("EA21", "CP00")):
-        try:
-            url = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr"
-                   f"?format=JSON&lang=EN&geo={geo}&coicop={coicop}&lastTimePeriod=6")
-            j = _get(url).json()
-            times = j["dimension"]["time"]["category"]["index"]
-            vals = j["value"]
-            pos = {v: k for k, v in times.items()}
-            return pd.Series({pd.Period(pos[int(i)], "M").to_timestamp(): float(v) for i, v in vals.items()}).sort_index()
-        except Exception as e:  # try the next code combination
-            last_err = e
-    raise last_err
+    """Euro-area HICP annual rate. Since Jan 2026 Eurostat publishes ECOICOP v2 datasets (old prc_hicp_manr frozen)."""
+    def all_items(code, label):
+        l = str(label).lower()
+        return code in ("CP00", "TOTAL", "TOT", "_T") or l.startswith("all-items") or "all items" in l
+    errors = []
+    for ds in ("prc_hicp_minr", "prc_hicp_manr"):
+        for geo in ("EA", "EA20", "EA21"):
+            try:
+                url = (f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}"
+                       f"?format=JSON&lang=EN&geo={geo}&lastTimePeriod=4")
+                j = _get(url).json()
+                want = {d: all_items for d in j["id"] if d.startswith("coicop")}
+                want["unit"] = lambda c, l: c == "RCH_A" or str(l).lower().startswith("annual rate")
+                s = _jsonstat_series(j, want)
+                if len(s) >= 2 and s.index[-1] >= pd.Timestamp("2026-01-01"):
+                    s.attrs["dataset"] = f"{ds}/{geo}"
+                    return s
+                errors.append(f"{ds}/{geo}: latest {s.index[-1].date() if len(s) else 'none'}")
+            except Exception as e:
+                errors.append(f"{ds}/{geo}: {type(e).__name__}")
+    raise ValueError("; ".join(errors)[:180])
 
 
 def gbp_cpi() -> pd.Series:
@@ -372,11 +418,13 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
             fetches.append(f)
             if f.ok and len(f.series) >= 2:
                 s = f.series
-                stale = monthly_stale(s.index[-1], now)
+                rel = s.attrs.get("latest_release", s.index[-1])
+                stale = monthly_stale(rel, now)
                 x.cpi_latest = Obs(float(s.iloc[-1]), "A", stale, str(s.index[-1].date())[:7], src)
                 x.cpi_prior = Obs(float(s.iloc[-2]), "A", stale, str(s.index[-2].date())[:7], src)
+                gap = "" if rel == s.index[-1] else f"latest release {str(rel.date())[:7]} has no YoY (base month unpublished)"
                 row(c, "F-INF", f"{s.iloc[-1]:.1f}% (prior {s.iloc[-2]:.1f}%)", str(s.index[-1].date())[:7],
-                    "STALE" if stale else "A", src)
+                    "STALE" if stale else "A", src + (f" {s.attrs['dataset']}" if "dataset" in s.attrs else ""), gap)
             else:
                 row(c, "F-INF", None, None, "MISSING", src, f.error)
         elif mo:
