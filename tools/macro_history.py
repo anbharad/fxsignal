@@ -144,13 +144,39 @@ def aud_cpi_q():
     return pd.Series(pd.to_numeric(df[ov], errors="coerce").values, index=per.to_timestamp(how="end").normalize().to_period("M").to_timestamp()).dropna()
 
 
+def jpy_cpi_best():
+    """Take the candidate that reaches Dec 2023; if none, splice (earliest source first), logged."""
+    cands = []
+    for label, fn in (("FRED CPALTT01JPM659N", lambda: fred("CPALTT01JPM659N")),
+                      ("FRED JPNCPIALLMINMEI yoy", lambda: (lambda i: (i / i.shift(12) - 1).mul(100).round(1).dropna())(fred("JPNCPIALLMINMEI"))),
+                      ("OECD", jpy_cpi_oecd)):
+        try:
+            x = fn().sort_index()
+            print(f"  JPY candidate {label}: {x.index.min().date()} .. {x.index.max().date()}")
+            cands.append((label, x))
+        except Exception as e:  # noqa: BLE001
+            print(f"  JPY candidate {label} failed: {type(e).__name__}: {str(e)[:100]}")
+    full = [c for c in cands if c[1].index.max() >= pd.Timestamp("2023-12-01")]
+    if full:
+        print("  JPY using", full[0][0])
+        return full[0][1]
+    out = pd.concat([c[1] for c in cands]).sort_index()
+    return out[~out.index.duplicated(keep="first")]
+
+
+def aud_cpi_rba():
+    """RBA G1: year-ended CPI inflation, quarterly (GCPIAGYP)."""
+    s = rba("g1", "GCPIAGYP")
+    return pd.Series(s.values, index=s.index.to_period("M").to_timestamp())
+
+
 cpi = {
     "USD": attempt("cpi_USD", [("FRED/BLS CPI-U NSA", us_cpi)]),
     "EUR": attempt("cpi_EUR", [("Eurostat HICP", eur_cpi)]),
     "GBP": attempt("cpi_GBP", [("ONS D7G7", md.gbp_cpi)]),
     "CHF": attempt("cpi_CHF", [("SNB plkopr", md.chf_cpi)]),
-    "JPY": attempt("cpi_JPY", [("OECD", jpy_cpi_oecd), ("FRED CPALTT01JPM659N", lambda: fred("CPALTT01JPM659N"))]),
-    "AUD": attempt("cpi_AUD_q", [("ABS quarterly", aud_cpi_q)]),
+    "JPY": attempt("cpi_JPY", [("best of FRED/OECD", jpy_cpi_best)]),
+    "AUD": attempt("cpi_AUD_q", [("RBA G1 GCPIAGYP", aud_cpi_rba), ("ABS quarterly", aud_cpi_q)]),
 }
 pd.DataFrame({k: v for k, v in cpi.items() if v is not None}).loc["2011-01-01":E].to_parquet(OUT / "cpi_yoy.parquet")
 

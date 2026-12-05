@@ -1,0 +1,20 @@
+name: Phase 0B macro history only
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy pyarrow openpyxl requests holidays
+      - run: python tools/macro_history.py mout
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-phase0b-macro
+          mkdir -p macro && cp ../mout/* macro/ && git add macro && git commit -q -m "Phase 0B macro history"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-phase0b-macro
