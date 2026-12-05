@@ -184,3 +184,49 @@ def test_abs_monthly_cpi_by_key(monkeypatch):
     patch_get(monkeypatch, {"3.10001.10.50.M": Resp(csv)})
     s = md.aud_cpi()
     assert s.index[-1] == pd.Timestamp("2026-10-01") and s.iloc[-1] == pytest.approx(4.0)
+
+
+# ---------------------------------------------------------------- source resilience and diagnostics zip
+
+class FakeResp:
+    def __init__(self, code=200, body=b"x", ctype="text/csv", url="https://x"):
+        self.status_code, self.content, self.url = code, body, url
+        self.text, self.reason, self.headers = body.decode("latin-1"), "r", {"content-type": ctype}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(str(self.status_code))
+
+
+def test_html_page_instead_of_data_is_source_error(monkeypatch):
+    monkeypatch.setattr(md.requests, "get", lambda url, **kw: FakeResp(body=b"<!DOCTYPE html><html>Access denied"))
+    with pytest.raises(md.UnexpectedContent):
+        md._get("https://www.rba.gov.au/statistics/tables/csv/f2-data.csv")
+    f = md.run("2Y AUD", "RBA", md.aud_2y, kind="y2")
+    assert f.status == "SOURCE_ERROR" and "HTML page" in f.error
+
+
+def test_http_errors_are_categorised(monkeypatch):
+    monkeypatch.setattr(md.requests, "get", lambda url, **kw: FakeResp(403))
+    with pytest.raises(requests.HTTPError, match="access denied"):
+        md._get("https://x/y")
+    monkeypatch.setattr(md.requests, "get", lambda url, **kw: FakeResp(404))
+    with pytest.raises(requests.HTTPError, match="endpoint moved"):
+        md._get("https://x/y")
+
+
+def test_capture_zip_has_report_and_raw_files(monkeypatch, tmp_path):
+    import io
+    import json
+    import zipfile
+    monkeypatch.setattr(md.time, "sleep", lambda s: None)
+    monkeypatch.setattr(md.requests, "get", lambda url, **kw: FakeResp(body=b"<html>blocked</html>", url=url))
+    blob = md.capture_sources(at("2026-12-07 06:45"), tmp_path, "test")
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    rep = json.loads(z.read("report.json"))
+    assert rep["app_version"] == "test" and len(rep["responses"]) >= 15
+    r0 = rep["responses"][0]
+    assert r0["http"] == 200 and len(r0["sha256"]) == 64 and r0["file"] in z.namelist()
+    assert all(not a["use"] for a in rep["audit"] if a["factor"] in ("F-2Y", "F-POS"))
+    assert all("authorization" not in json.dumps(x).lower() for x in rep["responses"])
+    assert md._CAPTURE is None                                  # capture switched off afterwards

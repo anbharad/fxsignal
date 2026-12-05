@@ -219,6 +219,18 @@ if LIVE:
             cols += ["fetched", "url", "sha256"]
         st.dataframe(aud[cols], hide_index=True, width="stretch",
                      column_config={"note": st.column_config.TextColumn(width="large")})
+        st.caption("Source diagnostics: re-fetches every source live and packs the raw responses + a report "
+                   "(HTTP status, content type, size, hash) into a zip. Public data only, no keys. Upload it to Claude "
+                   "to turn the real files into parser test fixtures.")
+        if st.button("Capture raw source responses"):
+            from fxsignal import __version__ as _v
+            from fxsignal.macrodata import capture_sources
+            with st.spinner("Fetching every source (~30–60 s)…"):
+                st.session_state["diag_zip"] = capture_sources(pd.Timestamp.now(tz="UTC"), DATA, _v)
+        if st.session_state.get("diag_zip"):
+            st.download_button("Download source_diagnostics.zip", st.session_state["diag_zip"],
+                               file_name=f"source_diagnostics_{pd.Timestamp.now(tz='UTC'):%Y%m%d_%H%M}.zip",
+                               mime="application/zip")
 
 with st.expander("Data check (candles received per pair)"):
     rows = []

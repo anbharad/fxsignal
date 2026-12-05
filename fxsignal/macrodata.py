@@ -54,25 +54,59 @@ class ValidationError(ValueError):
     """Data arrived but fails a semantic check (units, range, dates). Blocks scoring."""
 
 
-_TRACE: Optional[list] = None   # provenance of every HTTP response inside the current run()
+_TRACE: Optional[list] = None     # provenance of every HTTP response inside the current run()
+_CAPTURE: Optional[list] = None   # raw-response capture for the diagnostics zip (every attempt, any status)
+
+HTTP_HINT = {401: "authentication required", 403: "access denied (blocked or different access method needed)",
+             404: "not found (endpoint moved?)", 410: "gone (endpoint retired)", 429: "rate limited"}
+
+
+class UnexpectedContent(requests.RequestException):
+    """HTTP 200 but an HTML page instead of data (block page, login wall or moved page)."""
+
+
+def _capture(url: str, r: Optional[requests.Response] = None, err: Optional[Exception] = None) -> None:
+    if _CAPTURE is None:
+        return
+    body = r.content if r is not None else b""
+    _CAPTURE.append({"url": url, "final_url": getattr(r, "url", None), "http": getattr(r, "status_code", None),
+                     "content_type": (r.headers.get("content-type") if r is not None and hasattr(r, "headers") else None),
+                     "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "content": body,
+                     "error": f"{type(err).__name__}: {err}" if err else None,
+                     "retrieved": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds")})
 
 
 def _get(url: str, **kw) -> requests.Response:
-    """GET with retry on 5xx/429/connection errors (ECB and others return transient 503s)."""
+    """GET with bounded retries (exponential backoff) on 5xx / 429 / connection errors, categorised errors,
+    and a guard against HTML pages served in place of data."""
     headers = {**UA, **kw.pop("headers", {})}
     last: Exception = RuntimeError("no attempt")
     for attempt in range(3):
+        wait = 1.5 * 2 ** attempt
         try:
             r = requests.get(url, headers=headers, timeout=TIMEOUT, **kw)
-        except (requests.ConnectionError, requests.Timeout) as e:
-            last = e
-            time.sleep(1.5 * (attempt + 1))
+        except requests.Timeout as e:
+            last = requests.Timeout(f"timeout after {TIMEOUT}s (tries {attempt + 1})")
+            _capture(url, err=e)
+            time.sleep(wait)
             continue
-        if r.status_code >= 500 or r.status_code == 429:
-            last = requests.HTTPError(f"{r.status_code} {r.reason} (after {attempt + 1} tries)", response=r)
-            time.sleep(1.5 * (attempt + 1))
+        except requests.ConnectionError as e:
+            last = requests.ConnectionError(f"connection/DNS failure (tries {attempt + 1}): {str(e)[:80]}")
+            _capture(url, err=e)
+            time.sleep(wait)
             continue
-        r.raise_for_status()
+        _capture(url, r)
+        code = r.status_code
+        if code >= 500 or code == 429:
+            last = requests.HTTPError(f"HTTP {code} {HTTP_HINT.get(code, 'server error')} (tries {attempt + 1})", response=r)
+            ra = getattr(r, "headers", {}).get("Retry-After", "") if hasattr(r, "headers") else ""
+            time.sleep(min(float(ra), 10.0) if str(ra).isdigit() else wait)
+            continue
+        if code >= 400:
+            raise requests.HTTPError(f"HTTP {code} {HTTP_HINT.get(code, '')}".strip(), response=r)
+        head = r.content[:300].lstrip().lower()
+        if head.startswith((b"<!doctype html", b"<html")):
+            raise UnexpectedContent("HTML page instead of data (blocked, login wall or moved)")
         if _TRACE is not None:
             _TRACE.append({"url": url, "bytes": len(r.content), "sha256": hashlib.sha256(r.content).hexdigest()[:12]})
         return r
@@ -673,3 +707,32 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
     else:
         failed("ALL", "F-RSK", "Cboe", f, None if not f.ok else "fewer than 6 observations")
     return MacroBuild(cur, y5, vclose, vchg, audit, fetches)
+
+
+# ------------------------------------------------------------------ diagnostics zip (real responses for fixtures)
+
+def capture_sources(now: pd.Timestamp, data_dir: Path, version: str = "") -> bytes:
+    """Run the full live build with raw-response capture on, and return a zip: report.json (HTTP status,
+    content type, size, final URL, SHA-256, time, error, audit rows) + raw/ with every response body.
+    Public, key-less endpoints only; no request headers or credentials are stored."""
+    global _CAPTURE
+    _CAPTURE = []
+    try:
+        mb = build(now, data_dir)
+    finally:
+        cap, _CAPTURE = _CAPTURE, None
+    buf = io.BytesIO()
+    responses = []
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for i, c in enumerate(cap):
+            host = re.sub(r"[^a-z0-9]+", "_", c["url"].split("/")[2].lower())
+            tail = re.sub(r"[^A-Za-z0-9.]+", "_", c["url"].split("?")[0].rsplit("/", 1)[-1])[:40] or "root"
+            name = f"raw/{i:02d}_{host}_{tail}"
+            if c["bytes"]:
+                z.writestr(name, c["content"])
+            responses.append({k: v for k, v in c.items() if k != "content"} | {"file": name if c["bytes"] else None})
+        report = {"generated_utc": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"), "app_version": version,
+                  "evaluation_time_utc": now.tz_convert("UTC").isoformat(timespec="seconds"),
+                  "responses": responses, "audit": mb.audit}
+        z.writestr("report.json", json.dumps(report, indent=1, default=str))
+    return buf.getvalue()
