@@ -1,0 +1,65 @@
+{
+ "USD": {
+  "series": "M.US.PPPI_IX",
+  "provider": "IMF",
+  "dataset": "IFS",
+  "name": "Monthly \u2013 United States \u2013 Prices, Producer Price Index, All Commodities, Index",
+  "freq": "M",
+  "start": "1957-01-01",
+  "end": "2023-12-01"
+ },
+ "CHF": {
+  "series": "M.CH.PPPI_IX",
+  "provider": "IMF",
+  "dataset": "IFS",
+  "name": "Monthly \u2013 Switzerland \u2013 Prices, Producer Price Index, All Commodities, Index",
+  "freq": "M",
+  "start": "1963-01-01",
+  "end": "2023-12-01"
+ },
+ "GBP": {
+  "series": "M.GB.PPPI_IX",
+  "provider": "IMF",
+  "dataset": "IFS",
+  "name": "Monthly \u2013 United Kingdom \u2013 Prices, Producer Price Index, All Commodities, Index",
+  "freq": "M",
+  "start": "1957-01-01",
+  "end": "2022-12-01"
+ },
+ "EUR": {
+  "series": "M.PRC_PRR_DOM.B-E36.NSA.I21.EA20",
+  "provider": "Eurostat",
+  "dataset": "sts_inppd_m",
+  "name": "Monthly \u2013 Domestic producer prices \u2013 Industry (except construction, sewerage, waste management and remediation activities) \u2013 Unadjusted data (i.e. nei",
+  "freq": "M",
+  "start": "2000-01-01",
+  "end": "2023-12-01"
+ },
+ "AUD": {
+  "series": "AUS.PIEAMP01.IXOB.Q",
+  "provider": "OECD",
+  "dataset": "MEI",
+  "name": "Australia \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Quarterly",
+  "freq": "Q",
+  "start": "1968-07-01",
+  "end": "2023-01-01"
+ },
+ "JPY_IMF": {
+  "series": "M.JP.PPPI_IX",
+  "provider": "IMF",
+  "dataset": "IFS",
+  "name": "Monthly \u2013 Japan \u2013 Prices, Producer Price Index, All Commodities, Index",
+  "freq": "M",
+  "start": "1960-01-01",
+  "end": "2018-12-01"
+ },
+ "JPY": {
+  "series": "1200000000",
+  "provider": "BOJ",
+  "dataset": "CGPI",
+  "name": "Producer Price Index excluding Consumption Tax - Total - All commodities",
+  "freq": "M",
+  "start": "2020-01-01",
+  "end": "2023-12-01"
+ }
+}
