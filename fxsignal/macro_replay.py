@@ -103,3 +103,86 @@ def plan_day(d: date, hist: dict, mh: MacroHistory) -> dict:
     return {"date": d, "picks": picks, "plans": plans, "vix_regime": plan["vix_regime"],
             "scores": {c: v["score"] for c, v in plan["currency_scores"].items()},
             "missing": {c: v["missing"] for c, v in plan["currency_scores"].items() if v["missing"]}}
+
+
+# ------------------------------------------------------------------ E5: swing on the macro plan
+
+def run_swing(px: dict, plans: list[dict], rates: pd.DataFrame, fee_pa: float = 0.015, random_dirs: dict | None = None):
+    """Pre-registered E5. px: pair -> swing.PairSeries. plans: output of plan_day for consecutive days.
+    random_dirs: {(date, pair): dir} for the matched random baseline (exits keep the macro timing)."""
+    from .params import pip_size
+    from .swing import ATR_MULT, MAX_OPEN, SLIP, TIME_STOP_DAYS
+
+    def rate(c, d):
+        s = rates[c].dropna()
+        s = s[s.index <= pd.Timestamp(d)]
+        return float(s.iloc[-1]) if len(s) else 0.0
+
+    open_, trades = {}, []
+
+    def close(p, pos, k, price, how):
+        s = px[p]
+        exit_t = pd.Timestamp(s.t[k], tz="UTC")
+        nights = max(0, (exit_t.tz_convert("Europe/Berlin").date() - pos["date"]).days)
+        fin = pos["entry"] * pos["fin_rate"] / 365 * nights
+        trades.append({"pair": p, "date": pos["date"], "direction": pos["dir"], "order_time": pd.Timestamp(s.t[pos["k"]], tz="UTC"),
+                       "exit_time": exit_t, "exit_how": how, "nights": nights, "risk_price": pos["risk"],
+                       "fin_r": fin / pos["risk"], "spread": pos["spread"], "slip_px": SLIP.get(p, 0.5) * pip_size(p),
+                       "r": ((price - pos["entry"]) * pos["dir"] - fin) / pos["risk"]})
+
+    def stops(p, pos, upto):
+        s, slip = px[p], SLIP.get(p, 0.5) * pip_size(p)
+        for k in range(pos["scan"], upto):
+            if pos["dir"] > 0:
+                if k > pos["k"] and s.bo[k] <= pos["sl"]:
+                    close(p, pos, k, s.bo[k] - slip, "SL_GAP"); return True
+                if s.bl[k] <= pos["sl"]:
+                    close(p, pos, k, pos["sl"] - slip, "SL"); return True
+            else:
+                if k > pos["k"] and s.ao[k] >= pos["sl"]:
+                    close(p, pos, k, s.ao[k] + slip, "SL_GAP"); return True
+                if s.ah[k] >= pos["sl"]:
+                    close(p, pos, k, pos["sl"] + slip, "SL"); return True
+        pos["scan"] = upto
+        return False
+
+    for di, rec in enumerate(plans):
+        d = rec["date"]
+        t = berlin_dt(d, "09:00")
+        for p, pos in list(open_.items()):
+            s = px[p]
+            k = s.bar_at(t)
+            upto = k if k is not None else int(np.searchsorted(s.t, t.to_datetime64(), side="left"))
+            if stops(p, pos, upto):
+                del open_[p]; continue
+            if k is None:
+                continue
+            pl = rec["plans"].get(p, {})
+            flip = pl.get("dir") != pos["plan_dir"] or pl.get("tier") not in ("A", "A+")
+            if flip or di - pos["di"] >= TIME_STOP_DAYS:
+                slip = SLIP.get(p, 0.5) * pip_size(p)
+                close(p, pos, k, (s.bo[k] - slip) if pos["dir"] > 0 else (s.ao[k] + slip), "SIGNAL_EXIT" if flip else "TIME_STOP")
+                del open_[p]
+        if (d.month == 12 and d.day >= 24) or (d.month == 1 and d.day <= 2):
+            continue
+        for p, plan_dir in rec["picks"]:
+            if p in open_ or len(open_) >= MAX_OPEN or p not in px:
+                continue
+            s = px[p]
+            k, j = s.bar_at(t), s.d1_asof(t)
+            if k is None or j < 20 or not np.isfinite(s.atr[j]):
+                continue
+            direc = random_dirs.get((d, p), plan_dir) if random_dirs is not None else plan_dir
+            slip = SLIP.get(p, 0.5) * pip_size(p)
+            entry = (s.ao[k] + slip) if direc > 0 else (s.bo[k] - slip)
+            risk = ATR_MULT * float(s.atr[j])
+            b, q = p.split("/")
+            open_[p] = {"dir": direc, "plan_dir": plan_dir, "k": k, "scan": k, "entry": entry, "sl": entry - direc * risk,
+                        "risk": risk, "di": di, "date": d, "spread": float(s.ao[k] - s.bo[k]),
+                        "fin_rate": fee_pa - direc * (rate(b, d) - rate(q, d)) / 100}
+    for p, pos in open_.items():
+        s = px[p]
+        if not stops(p, pos, len(s.t)):
+            k = len(s.t) - 1
+            close(p, pos, k, s.bo[k] if pos["dir"] > 0 else s.ao[k], "DATA_END")
+    return pd.DataFrame(trades)

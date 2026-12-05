@@ -100,7 +100,11 @@ def _trade(ctx: PairCtx, pair: str, cand: str, d: date, direction: int, sig_clos
     return row
 
 
-def c1_asian_breakout(ctx: PairCtx, pair: str, d: date):
+def _ok(allowed, direction):
+    return allowed is None or allowed == direction
+
+
+def c1_asian_breakout(ctx: PairCtx, pair: str, d: date, allowed: int | None = None):
     hi, lo, n = ctx.m5_range(d, "01:00", "09:00")
     if n < 50:
         return None
@@ -109,14 +113,14 @@ def c1_asian_breakout(ctx: PairCtx, pair: str, d: date):
         return {"candidate": "C1", "pair": pair, "date": d, "direction": 0, "skip": "RANGE_TOO_WIDE"}
     mid = (hi + lo) / 2
     for _, c in ctx.m15_closing(d, "09:15", "12:00").iterrows():
-        if c["close"] > hi:
+        if c["close"] > hi and _ok(allowed, 1):
             return _trade(ctx, pair, "C1", d, 1, c["close_time"], mid)
-        if c["close"] < lo:
+        if c["close"] < lo and _ok(allowed, -1):
             return _trade(ctx, pair, "C1", d, -1, c["close_time"], mid)
     return None
 
 
-def c2_trend_pullback(ctx: PairCtx, pair: str, d: date):
+def c2_trend_pullback(ctx: PairCtx, pair: str, d: date, allowed: int | None = None):
     w = ctx.m15_closing(d, "09:15", "17:00")
     m15 = ctx.m15
     for t_open, c in w.iterrows():
@@ -128,14 +132,14 @@ def c2_trend_pullback(ctx: PairCtx, pair: str, d: date):
         t = c["close_time"]
         hc, h20, h50 = ctx.h1_asof(t, ctx.h1["close"]), ctx.h1_asof(t, ctx.e20_1h), ctx.h1_asof(t, ctx.e50_1h)
         a15 = float(ctx.atr15.iloc[i])
-        if hc > h50 and h20 > h50 and p["low"] <= e20p and p["close"] > e50p and c["close"] > p["high"]:
+        if _ok(allowed, 1) and hc > h50 and h20 > h50 and p["low"] <= e20p and p["close"] > e50p and c["close"] > p["high"]:
             return _trade(ctx, pair, "C2", d, 1, t, float(p["low"]) - 0.1 * a15)
-        if hc < h50 and h20 < h50 and p["high"] >= e20p and p["close"] < e50p and c["close"] < p["low"]:
+        if _ok(allowed, -1) and hc < h50 and h20 < h50 and p["high"] >= e20p and p["close"] < e50p and c["close"] < p["low"]:
             return _trade(ctx, pair, "C2", d, -1, t, float(p["high"]) + 0.1 * a15)
     return None
 
 
-def c3_ny_sweep(ctx: PairCtx, pair: str, d: date):
+def c3_ny_sweep(ctx: PairCtx, pair: str, d: date, allowed: int | None = None):
     hi, lo, n = ctx.m5_range(d, "09:00", "14:30")
     if n < 30:
         return None
@@ -144,6 +148,9 @@ def c3_ny_sweep(ctx: PairCtx, pair: str, d: date):
         a15 = float(ctx.atr15.iloc[m15.index.get_loc(t_open)])
         up = c["high"] > hi and c["close"] < hi
         dn = c["low"] < lo and c["close"] > lo
+        if allowed is not None and up and dn:
+            continue
+        up, dn = up and _ok(allowed, -1), dn and _ok(allowed, 1)
         if up and dn:
             continue                      # outside bar sweeping both sides: ambiguous, skipped (documented)
         if up:
@@ -167,5 +174,24 @@ def run(m5_by_pair: dict[str, pd.DataFrame], start: str, end: str) -> pd.DataFra
             for name, fn in CANDIDATES.items():
                 r = fn(ctx, pair, d)
                 if r:
+                    rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def run_picks(m5_by_pair: dict[str, pd.DataFrame], picks: list[tuple]) -> pd.DataFrame:
+    """picks: (date, pair, direction). Runs C1-C3 restricted to that direction. Returns rows (skips included)."""
+    rows = []
+    by_pair: dict[str, list] = {}
+    for d, p, di in picks:
+        by_pair.setdefault(p, []).append((d, di))
+    for pair, lst in by_pair.items():
+        ctx = PairCtx(m5_by_pair[pair])
+        for d, di in lst:
+            if (d.month == 12 and d.day >= 24) or (d.month == 1 and d.day <= 2):
+                continue
+            for name, fn in CANDIDATES.items():
+                r = fn(ctx, pair, d, allowed=di)
+                if r:
+                    r["allowed"] = di
                     rows.append(r)
     return pd.DataFrame(rows)

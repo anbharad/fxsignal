@@ -1,0 +1,365 @@
+{
+ "picks": 15,
+ "pick_pairs": {
+  "USD/JPY": 7,
+  "EUR/USD": 4,
+  "USD/CHF": 4
+ },
+ "E1_ict": {
+  "all": {
+   "n": 0
+  },
+  "note": "no executable trades"
+ },
+ "E2_asian_breakout": {
+  "all": {
+   "n": 8,
+   "per_year": 2.7,
+   "win_rate": 0.375,
+   "avg_win_r": 1.59,
+   "avg_loss_r": -1.01,
+   "expectancy_r": -0.036,
+   "exp_ci95": [
+    -1.008,
+    0.288
+   ],
+   "total_r": -0.3,
+   "profit_factor": 0.94,
+   "max_dd_r": 3.0,
+   "max_consec_losses": 3,
+   "exits": {
+    "SL": 5,
+    "TP": 2,
+    "HARD_EXIT": 1
+   },
+   "exp_r_cost_1.5x": -0.064,
+   "exp_r_cost_2.0x": -0.093
+  },
+  "verdict": {
+   "pass": false,
+   "checks": {
+    "exp>=0.10": false,
+    "pf>=1.20": false,
+    "exp@1.5x>0": false,
+    "dd<=8R/100": false,
+    "pair<=50%": false,
+    "n>=100": false
+   },
+   "dd_per_100": 37.5,
+   "top_pair_share": null
+  },
+  "2013_2020": {
+   "n": 6,
+   "exp": -0.211
+  },
+  "2021_2023": {
+   "n": 2,
+   "exp": 0.49
+  },
+  "random": {
+   "mean": -0.087,
+   "p95": 0.55
+  },
+  "by_pair": {
+   "EUR/USD": {
+    "count": 3,
+    "mean": -1.009,
+    "sum": -3.026
+   },
+   "USD/CHF": {
+    "count": 2,
+    "mean": 0.49,
+    "sum": 0.981
+   },
+   "USD/JPY": {
+    "count": 3,
+    "mean": 0.587,
+    "sum": 1.76
+   }
+  },
+  "by_year": {
+   "2015": {
+    "count": 1,
+    "mean": -1.006,
+    "sum": -1.006
+   },
+   "2016": {
+    "count": 1,
+    "mean": -1.01,
+    "sum": -1.01
+   },
+   "2018": {
+    "count": 4,
+    "mean": 0.188,
+    "sum": 0.75
+   },
+   "2023": {
+    "count": 2,
+    "mean": 0.49,
+    "sum": 0.981
+   }
+  },
+  "pass_full": false
+ },
+ "E3_trend_pullback": {
+  "all": {
+   "n": 11,
+   "per_year": 3.7,
+   "win_rate": 0.364,
+   "avg_win_r": 2.0,
+   "avg_loss_r": -1.02,
+   "expectancy_r": 0.08,
+   "exp_ci95": [
+    -1.021,
+    0.706
+   ],
+   "total_r": 0.9,
+   "profit_factor": 1.12,
+   "max_dd_r": 4.1,
+   "max_consec_losses": 4,
+   "exits": {
+    "SL": 7,
+    "TP": 4
+   },
+   "exp_r_cost_1.5x": 0.038,
+   "exp_r_cost_2.0x": -0.004
+  },
+  "verdict": {
+   "pass": false,
+   "checks": {
+    "exp>=0.10": false,
+    "pf>=1.20": false,
+    "exp@1.5x>0": true,
+    "dd<=8R/100": false,
+    "pair<=50%": false,
+    "n>=100": false
+   },
+   "dd_per_100": 37.3,
+   "top_pair_share": 7.89
+  },
+  "2013_2020": {
+   "n": 7,
+   "exp": 0.71
+  },
+  "2021_2023": {
+   "n": 4,
+   "exp": -1.021
+  },
+  "random": {
+   "mean": 0.145,
+   "p95": 0.996
+  },
+  "by_pair": {
+   "EUR/USD": {
+    "count": 3,
+    "mean": -1.011,
+    "sum": -3.033
+   },
+   "USD/CHF": {
+    "count": 3,
+    "mean": -1.017,
+    "sum": -3.052
+   },
+   "USD/JPY": {
+    "count": 5,
+    "mean": 1.393,
+    "sum": 6.967
+   }
+  },
+  "by_year": {
+   "2016": {
+    "count": 1,
+    "mean": -1.009,
+    "sum": -1.009
+   },
+   "2018": {
+    "count": 6,
+    "mean": 0.996,
+    "sum": 5.976
+   },
+   "2022": {
+    "count": 1,
+    "mean": -1.033,
+    "sum": -1.033
+   },
+   "2023": {
+    "count": 3,
+    "mean": -1.017,
+    "sum": -3.052
+   }
+  },
+  "pass_full": false
+ },
+ "E4_ny_sweep": {
+  "all": {
+   "n": 4,
+   "per_year": 1.3,
+   "win_rate": 0.5,
+   "avg_win_r": 0.82,
+   "avg_loss_r": -1.03,
+   "expectancy_r": -0.107,
+   "exp_ci95": [
+    -1.03,
+    0.817
+   ],
+   "total_r": -0.4,
+   "profit_factor": 0.79,
+   "max_dd_r": 2.1,
+   "max_consec_losses": 2,
+   "exits": {
+    "SL": 2,
+    "HARD_EXIT": 2
+   },
+   "exp_r_cost_1.5x": -0.173,
+   "exp_r_cost_2.0x": -0.24
+  },
+  "verdict": {
+   "pass": false,
+   "checks": {
+    "exp>=0.10": false,
+    "pf>=1.20": false,
+    "exp@1.5x>0": false,
+    "dd<=8R/100": false,
+    "pair<=50%": false,
+    "n>=100": false
+   },
+   "dd_per_100": 52.5,
+   "top_pair_share": null
+  },
+  "2013_2020": {
+   "n": 2,
+   "exp": -1.03
+  },
+  "2021_2023": {
+   "n": 2,
+   "exp": 0.817
+  },
+  "random": {
+   "mean": 0.408,
+   "p95": 1.083
+  },
+  "by_pair": {
+   "EUR/USD": {
+    "count": 2,
+    "mean": -1.03,
+    "sum": -2.061
+   },
+   "USD/CHF": {
+    "count": 2,
+    "mean": 0.817,
+    "sum": 1.634
+   }
+  },
+  "by_year": {
+   "2016": {
+    "count": 1,
+    "mean": -1.032,
+    "sum": -1.032
+   },
+   "2018": {
+    "count": 1,
+    "mean": -1.028,
+    "sum": -1.028
+   },
+   "2023": {
+    "count": 2,
+    "mean": 0.817,
+    "sum": 1.634
+   }
+  },
+  "pass_full": false
+ },
+ "E5_swing": {
+  "all": {
+   "n": 10,
+   "per_year": 3.3,
+   "win_rate": 0.4,
+   "avg_win_r": 0.65,
+   "avg_loss_r": -0.26,
+   "expectancy_r": 0.104,
+   "exp_ci95": [
+    -0.199,
+    0.63
+   ],
+   "total_r": 1.0,
+   "profit_factor": 1.67,
+   "max_dd_r": 0.6,
+   "max_consec_losses": 3,
+   "exits": {
+    "SIGNAL_EXIT": 10
+   },
+   "exp_r_cost_1.5x": 0.099,
+   "exp_r_cost_2.0x": 0.095
+  },
+  "verdict": {
+   "pass": false,
+   "checks": {
+    "exp>=0.10": true,
+    "pf>=1.20": true,
+    "exp@1.5x>0": true,
+    "dd<=8R/100": true,
+    "pair<=50%": false,
+    "n>=100": false
+   },
+   "dd_per_100": 6.0,
+   "top_pair_share": 1.75
+  },
+  "2013_2020": {
+   "n": 6,
+   "exp": -0.091
+  },
+  "2021_2023": {
+   "n": 4,
+   "exp": 0.396
+  },
+  "random": {
+   "mean": 0.006,
+   "p95": 0.302
+  },
+  "by_pair": {
+   "EUR/USD": {
+    "count": 4,
+    "mean": -0.219,
+    "sum": -0.875
+   },
+   "USD/CHF": {
+    "count": 3,
+    "mean": 0.033,
+    "sum": 0.1
+   },
+   "USD/JPY": {
+    "count": 3,
+    "mean": 0.604,
+    "sum": 1.811
+   }
+  },
+  "by_year": {
+   "2015": {
+    "count": 1,
+    "mean": -0.029,
+    "sum": -0.029
+   },
+   "2016": {
+    "count": 1,
+    "mean": -0.347,
+    "sum": -0.347
+   },
+   "2018": {
+    "count": 4,
+    "mean": -0.043,
+    "sum": -0.173
+   },
+   "2022": {
+    "count": 1,
+    "mean": 1.485,
+    "sum": 1.485
+   },
+   "2023": {
+    "count": 3,
+    "mean": 0.033,
+    "sum": 0.1
+   }
+  },
+  "pass_full": false
+ }
+}
