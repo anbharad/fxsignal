@@ -1,0 +1,5 @@
+.streamlit/secrets.toml
+.cache/
+__pycache__/
+*.pyc
+data/account.json

@@ -1,0 +1,186 @@
+"""v11.1 LS-FVG signal app — on-demand, paper signals only. Run: streamlit run app.py"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+from fxsignal.inputs import load_account, load_events, load_holidays, load_macro
+from fxsignal.macro import CurrencyInputs, Obs
+from fxsignal.params import P
+from fxsignal.risk import Account, OpenPosition
+from fxsignal.signal import MacroInputs, evaluate, inspect
+from fxsignal.timeutil import BERLIN, berlin_dt
+
+st.set_page_config(page_title="v11.1 Signals", layout="wide")
+DATA = Path(__file__).parent / "data"
+try:
+    LIVE = "capital" in st.secrets
+except Exception:
+    LIVE = False
+
+st.title("v11.1 LS-FVG — manual signals")
+st.caption(f"P-set {P['parameter_set']} · hash {P['_hash']} · **PAPER MODE** · this app never places orders")
+
+# ------------------------------------------------------------------ sidebar: account (Gate 0 inputs)
+with st.sidebar:
+    st.header("Account")
+    acc0 = load_account(DATA / "account.json")
+    bal = st.number_input("Balance (EUR)", value=float(acc0.balance), step=50.0)
+    eq = st.number_input("Equity (EUR)", value=float(acc0.equity), step=50.0)
+    eqh = st.number_input("Equity high (EUR)", value=float(acc0.equity_high), step=50.0)
+    sde = st.number_input("Start-of-day equity", value=float(acc0.start_day_equity), step=50.0)
+    swe = st.number_input("Start-of-week equity", value=float(acc0.start_week_equity), step=50.0)
+    rtd = st.number_input("Realized P&L today (%)", value=float(acc0.realized_today_pct), step=0.05, format="%.2f")
+    rwk = st.number_input("Realized P&L this week (%)", value=float(acc0.realized_week_pct), step=0.05, format="%.2f")
+    lt = st.number_input("Losses today", value=int(acc0.losses_today), min_value=0, step=1)
+    tt = st.number_input("Trades today", value=int(acc0.trades_today), min_value=0, step=1)
+    red = st.checkbox("Drawdown-reduced regime active (from journal)", value=acc0.dd_reduced_active)
+    pos_txt = st.text_area("Open positions (pair,dir,risk%) one per line", value="",
+                           help="e.g. GBP/USD,1,0.5  (dir 1 = long, -1 = short)")
+    positions = []
+    for line in pos_txt.strip().splitlines():
+        try:
+            p, dr, r = [x.strip() for x in line.split(",")]
+            positions.append(OpenPosition(p, int(dr), float(r)))
+        except ValueError:
+            st.warning(f"Ignored line: {line}")
+    account = Account(balance=bal, equity=eq, equity_high=eqh, start_day_equity=sde, start_week_equity=swe,
+                      realized_today_pct=rtd, realized_week_pct=rwk, losses_today=int(lt), trades_today=int(tt),
+                      open_positions=positions, dd_reduced_active=red)
+    st.divider()
+    st.write("Mode:", "🟢 **LIVE data (Capital.com demo)**" if LIVE else "🧪 **DEMO data** (synthetic day, no API key)")
+
+
+# ------------------------------------------------------------------ data
+@st.cache_data(ttl=60, show_spinner="Fetching candles…")
+def live_data(now_key: str):
+    from fxsignal.connectors.capital import CapitalClient
+    from fxsignal.live import load_live
+    c = st.secrets["capital"]
+    client = CapitalClient(c["api_key"], c["identifier"], c["password"], demo=c.get("demo", True))
+    client.login()
+    return load_live(client, pd.Timestamp(now_key))
+
+
+def demo_macro() -> MacroInputs:
+    def mk(**kw):
+        base = dict(cb_decision="hold", y2_change_20d_bp=Obs(0.0), cpi_latest=Obs(2.0), cpi_prior=Obs(2.0),
+                    pmi=Obs(50.0), cot_pct=Obs(50.0))
+        base.update(kw)
+        return CurrencyInputs(**base)
+    cur = {c: mk() for c in ["USD", "EUR", "GBP", "JPY", "CHF", "AUD"]}
+    cur["EUR"] = mk(cb_decision="hike", y2_change_20d_bp=Obs(20), pmi=Obs(54), cpi_latest=Obs(2.6), cpi_prior=Obs(2.4))
+    cur["USD"] = mk(cb_decision="cut", y2_change_20d_bp=Obs(-20), pmi=Obs(46), cpi_latest=Obs(1.2), cpi_prior=Obs(1.5))
+    return MacroInputs(cur, {c: 0.0 for c in cur}, vix_close=18.0, vix_5d_change=0.0)
+
+
+if LIVE:
+    now = pd.Timestamp.now(tz="UTC").floor("min")
+    data = live_data(now.isoformat())
+    macro = load_macro(DATA / "macro.json")
+    events, holidays = load_events(DATA / "events.csv"), load_holidays(DATA / "holidays.csv")
+else:
+    from fxsignal.synth import demo_data
+    data = st.cache_resource(demo_data)()
+    macro, events, holidays = demo_macro(), [], set()
+    hhmm = st.select_slider("Demo clock (Berlin, Tue 10 Feb 2026)",
+                            options=[f"{h:02d}:{m:02d}" for h in range(7, 18) for m in range(0, 60, 5)], value="15:00")
+    now = berlin_dt(pd.Timestamp("2026-02-10").date(), hhmm) + pd.Timedelta(seconds=30)
+
+st.write(f"Evaluation time: **{now.tz_convert(BERLIN):%a %d %b %Y %H:%M:%S} Berlin**")
+
+# ------------------------------------------------------------------ evaluate
+out = evaluate(now, data, macro, events, holidays, account)
+plan = out["plan"]
+g0 = plan["gate0"]
+
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Gate 0", "PASS" if g0.passed else "BLOCKED", g0.regime)
+c2.metric("Drawdown", f"{g0.drawdown_pct:.2f}%")
+c3.metric("B_day / B_week", f"{g0.b_day:.2f}% / {g0.b_week:.2f}%")
+c4.metric("VIX regime", plan["vix_regime"] or "MISSING")
+
+COLORS = {"EXECUTABLE": "🟢", "WAIT": "🟡", "EXPIRED": "⚪", "INVALIDATED": "⚪", "REJECTED": "🔴", "MISSED": "🟠"}
+
+
+def fmt(x, nd=5):
+    return "—" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))
+
+
+def chart(pair: str, rep: dict):
+    m5 = data[pair].m5
+    day = now.tz_convert(BERLIN).normalize().tz_convert("UTC")
+    seg = m5[(m5.index >= day + pd.Timedelta(hours=6)) & (m5.index < now)]
+    if seg.empty:
+        return
+    x = seg.index.tz_convert(BERLIN)
+    fig = go.Figure(go.Candlestick(x=x, open=seg["open"], high=seg["high"], low=seg["low"], close=seg["close"], name=pair))
+    for label, key, color in [("pool", "pool_level", "#888"), ("BOS", "bos_level", "#1f77b4"), ("SL", "sl", "#d62728"),
+                              ("TP", "tp", "#2ca02c"), ("entry", "entry_ref", "#9467bd")]:
+        if rep.get(key) is not None:
+            fig.add_hline(y=rep[key], line_dash="dot", line_color=color, annotation_text=label)
+    if rep.get("fvg"):
+        fig.add_hrect(y0=rep["fvg"][0], y1=rep["fvg"][1], fillcolor="orange", opacity=0.2, line_width=0, annotation_text="FVG")
+    fig.update_layout(height=380, xaxis_rangeslider_visible=False, margin=dict(l=10, r=10, t=10, b=10))
+    st.plotly_chart(fig, width='stretch', key=f"chart-{rep['role']}-{pair}")
+
+
+def card(rep: dict):
+    status = rep.get("status", "WAIT")
+    st.subheader(f"{COLORS.get(status, '⚪')} {rep['role'].upper()}: {rep['pair']} {rep['direction']} — {status}")
+    if rep.get("diagnostic"):
+        st.info("Diagnostic run: the 06:45 daily gates were NOT applied. This is not a signal.")
+    if status == "EXECUTABLE":
+        st.success(f"Valid until {rep['valid_until'].tz_convert(BERLIN):%H:%M:%S} Berlin. "
+                   "Before any manual order: fetch your live Capital.com bid/ask and recheck R:R, stop, size, events. "
+                   "Any change → cancel.")
+    cols = st.columns(4)
+    cols[0].write(f"**Tier** {rep.get('tier')} · score {fmt(rep.get('pair_score'), 2)}")
+    cols[1].write(f"**State** {rep.get('state', '—')} · code {rep.get('code') or '—'}")
+    cols[2].write(f"**Entry** {fmt(rep.get('entry_ref'))} · grade {rep.get('entry_grade') or '—'}")
+    cols[3].write(f"**SL / TP** {fmt(rep.get('sl'))} / {fmt(rep.get('tp'))} · R:R {fmt(rep.get('rr'), 2)}")
+    st.write(f"Pool **{rep.get('pool') or '—'}** {fmt(rep.get('pool_level'))} · sweep extreme {fmt(rep.get('sweep_extreme'))} · "
+             f"BOS {fmt(rep.get('bos_level'))} · FVG {rep.get('fvg') or '—'} · objective {rep.get('objective') or '—'}")
+    if rep.get("units"):
+        st.write(f"Size **{rep['units']:.0f} units** · risk {rep.get('risk_pct')}% · stop {rep.get('stop_pips')} pips")
+    if rep.get("next_required"):
+        st.write(f"Next required: _{rep['next_required']}_")
+    chart(rep["pair"], rep)
+    with st.expander("Gate checks and state log"):
+        if rep.get("checks"):
+            st.json(rep["checks"])
+        for e in rep.get("state_log", []):
+            st.write(f"{e['time'].tz_convert(BERLIN):%H:%M} · {e.get('from')} → **{e['to']}** {e.get('code') or ''} {e.get('reason') or ''}")
+
+
+st.header("Signals")
+if not out["signals"]:
+    st.warning("No eligible primary/backup today — see the daily plan for reason codes.")
+for rep in out["signals"]:
+    card(rep)
+
+st.header("Daily plan (06:45 snapshot)")
+st.write(f"Primary: **{plan['primary'] or '—'}** · Backup: **{plan['backup'] or '—'}**")
+rows = []
+for p in plan["plans"].values():
+    rows.append({"pair": p.pair, "universe": p.universe, "dir": {1: "LONG", -1: "SHORT", 0: "—"}[p.direction],
+                 "score": p.score, "tier": p.tier, "HTF": p.htf, "fresh": p.fresh_count, "MKT": p.market,
+                 "codes": ", ".join(p.codes), "eligible": p.eligible})
+st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
+
+with st.expander("Currency scores and market strength"):
+    cs = pd.DataFrame({c: {"score": v["score"], **(v["factors"] or {}), "missing": ", ".join(v["missing"])}
+                       for c, v in plan["currency_scores"].items()}).T
+    st.dataframe(cs, width='stretch')
+    st.dataframe(plan["strength"], width='stretch')
+
+st.header("Inspect any pair (diagnostic)")
+ic1, ic2, ic3 = st.columns(3)
+ipair = ic1.selectbox("Pair", list(P["universe_execute"]))
+idir = ic2.radio("Direction", ["LONG", "SHORT"], horizontal=True)
+if ic3.button("Run engine"):
+    card(inspect(ipair, 1 if idir == "LONG" else -1, now, data, account, events))

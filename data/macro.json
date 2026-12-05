@@ -1,0 +1,33 @@
+{
+  "_help": "Weekly baseline (Mon 06:45) + daily 2Y/VIX. Only released (status A) numbers. Leave null if unknown: the currency is then DATA BLOCKED, never scored as 0. cb_hold_bias: +1 tightening / 0 / -1 easing (live only, record the statement sentence in 'cb_note').",
+  "as_of": null,
+  "pmi_available": true,
+  "vix": {"close": null, "change_5d": null, "timestamp": null},
+  "currencies": {
+    "USD": {"cb_decision": null, "cb_hold_bias": 0, "cb_note": null,
+            "y2_change_20d_bp": {"value": null, "status": "A", "timestamp": null}, "y2_change_5d_bp": null,
+            "cpi_latest": {"value": null, "status": "A", "timestamp": null}, "cpi_prior": {"value": null, "status": "A"},
+            "pmi": {"value": null, "status": "A", "timestamp": null}, "cot_pct": {"value": null, "status": "A", "timestamp": null}},
+    "EUR": {"cb_decision": null, "cb_hold_bias": 0, "cb_note": null,
+            "y2_change_20d_bp": {"value": null, "status": "A", "timestamp": null}, "y2_change_5d_bp": null,
+            "cpi_latest": {"value": null, "status": "A", "timestamp": null}, "cpi_prior": {"value": null, "status": "A"},
+            "pmi": {"value": null, "status": "A", "timestamp": null}, "cot_pct": {"value": null, "status": "A", "timestamp": null}},
+    "GBP": {"cb_decision": null, "cb_hold_bias": 0, "cb_note": null,
+            "y2_change_20d_bp": {"value": null, "status": "A", "timestamp": null}, "y2_change_5d_bp": null,
+            "cpi_latest": {"value": null, "status": "A", "timestamp": null}, "cpi_prior": {"value": null, "status": "A"},
+            "pmi": {"value": null, "status": "A", "timestamp": null}, "cot_pct": {"value": null, "status": "A", "timestamp": null}},
+    "JPY": {"cb_decision": null, "cb_hold_bias": 0, "cb_note": null,
+            "y2_change_20d_bp": {"value": null, "status": "A", "timestamp": null}, "y2_change_5d_bp": null,
+            "cpi_latest": {"value": null, "status": "A", "timestamp": null}, "cpi_prior": {"value": null, "status": "A"},
+            "pmi": {"value": null, "status": "A", "timestamp": null}, "cot_pct": {"value": null, "status": "A", "timestamp": null}},
+    "CHF": {"cb_decision": null, "cb_hold_bias": 0, "cb_note": null,
+            "y2_change_20d_bp": {"value": null, "status": "A", "timestamp": null}, "y2_change_5d_bp": null,
+            "cpi_latest": {"value": null, "status": "A", "timestamp": null}, "cpi_prior": {"value": null, "status": "A"},
+            "pmi": {"value": null, "status": "A", "timestamp": null}, "cot_pct": {"value": null, "status": "A", "timestamp": null}},
+    "AUD": {"cb_decision": null, "cb_hold_bias": 0, "cb_note": null,
+            "y2_change_20d_bp": {"value": null, "status": "A", "timestamp": null}, "y2_change_5d_bp": null,
+            "cpi_latest": {"value": null, "status": "A", "timestamp": null}, "cpi_prior": {"value": null, "status": "A"},
+            "pmi": {"value": null, "status": "A", "timestamp": null, "_note": "average of AU composite and China NBS manufacturing"},
+            "cot_pct": {"value": null, "status": "A", "timestamp": null}}
+  }
+}
