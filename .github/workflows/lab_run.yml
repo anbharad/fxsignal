@@ -1,0 +1,26 @@
+name: Research Lab script runner
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "python script path", required: true }
+      args: { description: "arguments", default: "" }
+      branch: { description: "if set, commit out/ to this branch", default: "" }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy pyarrow openpyxl requests holidays statsmodels
+      - run: python ${{ inputs.script }} ${{ inputs.args }}
+      - if: ${{ inputs.branch != '' }}
+        run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan ${{ inputs.branch }}
+          cp -r ../out ./out && git add out && git commit -q -m "lab output ${{ inputs.script }}"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin ${{ inputs.branch }}
