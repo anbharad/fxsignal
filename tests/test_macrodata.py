@@ -50,7 +50,7 @@ def test_vix_and_treasury_parsers(monkeypatch):
 
 
 def test_cpi_parsers(monkeypatch):
-    bls = {"Results": {"series": [{"data": [{"year": str(y), "period": f"M{m:02d}",
+    bls = {"status": "REQUEST_SUCCEEDED", "Results": {"series": [{"data": [{"year": str(y), "period": f"M{m:02d}",
                                              "value": "-" if (y, m) == (2025, 10) else str(300 + (y - 2025) * 12 + m)}
                                             for y in (2025, 2026) for m in range(1, 13)]}]}}
     ons = {"months": [{"date": "2026 SEP", "value": "3.4"}, {"date": "2026 OCT", "value": "3.6"}]}

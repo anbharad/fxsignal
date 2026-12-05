@@ -159,7 +159,17 @@ def connection_check():
 @st.cache_data(ttl=3 * 3600, show_spinner="Fetching macro data from official sources…")
 def live_macro(hour_key: str):
     from fxsignal.macrodata import build
+    set_optional_keys()
     return build(pd.Timestamp.now(tz="UTC"), DATA)
+
+
+def set_optional_keys():
+    """Optional free keys from Secrets, e.g. [bls] key = "..." (BLS v2: 500 requests/day instead of ~25 per IP)."""
+    from fxsignal import macrodata
+    try:
+        macrodata.BLS_KEY = (st.secrets.get("bls") or {}).get("key") or None
+    except Exception:
+        macrodata.BLS_KEY = None
 
 
 def demo_macro() -> MacroInputs:
@@ -225,6 +235,7 @@ if LIVE:
         if st.button("Capture raw source responses"):
             from fxsignal import __version__ as _v
             from fxsignal.macrodata import capture_sources
+            set_optional_keys()
             with st.spinner("Fetching every source (~30–60 s)…"):
                 st.session_state["diag_zip"] = capture_sources(pd.Timestamp.now(tz="UTC"), DATA, _v)
         if st.session_state.get("diag_zip"):

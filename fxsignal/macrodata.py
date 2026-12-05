@@ -34,7 +34,9 @@ TIMEOUT = 25
 
 # Publication lag in business days relative to the last completed trading day (open decision: spec §1 strict
 # reading would block these sources every morning; the spec also says daily yields are usable "next morning").
-LAG_BD = {"USD": 1, "EUR": 1, "GBP": 1, "JPY": 1, "CHF": 1, "AUD": 1, "VIX": 0}
+LAG_BD = {"USD": 1, "EUR": 1, "GBP": 1, "JPY": 1, "CHF": 1, "AUD": 2, "VIX": 0}
+# AUD: RBA F2 observed with a 2-business-day lag (publication 04-Dec-2026, last obs 02-Dec-2026).
+BLS_KEY: Optional[str] = None     # optional free BLS v2 registration key (Streamlit secrets [bls] key)
 COT_CODES = {"EUR": "099741", "GBP": "096742", "JPY": "097741", "CHF": "092741", "AUD": "232741", "USD": "098662"}
 
 
@@ -61,15 +63,23 @@ HTTP_HINT = {401: "authentication required", 403: "access denied (blocked or dif
              404: "not found (endpoint moved?)", 410: "gone (endpoint retired)", 429: "rate limited"}
 
 
+class RateLimited(requests.RequestException):
+    """The source answered but refused the request (quota / threshold)."""
+
+
 class UnexpectedContent(requests.RequestException):
     """HTTP 200 but an HTML page instead of data (block page, login wall or moved page)."""
+
+
+def _redact(url: str) -> str:
+    return re.sub(r"(?i)((?:registration)?key|api_key|token)=[^&]+", r"\1=REDACTED", url)
 
 
 def _capture(url: str, r: Optional[requests.Response] = None, err: Optional[Exception] = None) -> None:
     if _CAPTURE is None:
         return
     body = r.content if r is not None else b""
-    _CAPTURE.append({"url": url, "final_url": getattr(r, "url", None), "http": getattr(r, "status_code", None),
+    _CAPTURE.append({"url": _redact(url), "final_url": _redact(str(getattr(r, "url", "") or "")) or None, "http": getattr(r, "status_code", None),
                      "content_type": (r.headers.get("content-type") if r is not None and hasattr(r, "headers") else None),
                      "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "content": body,
                      "error": f"{type(err).__name__}: {err}" if err else None,
@@ -108,7 +118,7 @@ def _get(url: str, **kw) -> requests.Response:
         if head.startswith((b"<!doctype html", b"<html")):
             raise UnexpectedContent("HTML page instead of data (blocked, login wall or moved)")
         if _TRACE is not None:
-            _TRACE.append({"url": url, "bytes": len(r.content), "sha256": hashlib.sha256(r.content).hexdigest()[:12]})
+            _TRACE.append({"url": _redact(url), "bytes": len(r.content), "sha256": hashlib.sha256(r.content).hexdigest()[:12]})
         return r
     raise last
 
@@ -311,28 +321,62 @@ Y2_FETCHERS = {"USD": ("US Treasury par curve", us_2y), "EUR": ("ECB AAA spot cu
 
 # ------------------------------------------------------------------ monthly CPI YoY (%), index = month start
 
-def us_cpi() -> pd.Series:
-    """CPI-U NSA YoY. Months BLS could not publish (e.g. Oct 2025, shutdown) are '-' and are skipped; a YoY is
-    only formed when both the month and the same month a year earlier exist (no imputation). The series carries
+def _yoy_from_index(idx: pd.Series) -> pd.Series:
+    """YoY % from a monthly index; only where the same month a year earlier exists (no imputation).
     attrs['latest_release'] = latest published index month, so staleness follows the release, not the gap."""
-    j = _get("https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0").json()
-    d = j["Results"]["series"][0]["data"]
-    idx = {}
-    for x in d:
-        if x["period"].startswith("M") and x["period"] != "M13":
-            try:
-                idx[pd.Timestamp(int(x["year"]), int(x["period"][1:]), 1)] = float(x["value"])
-            except ValueError:
-                continue
-    idx = pd.Series(idx).sort_index()
+    idx = idx.dropna().sort_index()
     yoy = {}
     for t, v in idx.items():
         base = t - pd.DateOffset(years=1)
         if base in idx.index:
             yoy[t] = round((v / idx[base] - 1) * 100, 1)
-    out = pd.Series(yoy).sort_index()
+    out = pd.Series(yoy, dtype=float).sort_index()
     out.attrs["latest_release"] = idx.index[-1]
     return out
+
+
+def us_cpi_bls() -> pd.Series:
+    """CPI-U NSA all items (CUUR0000SA0). Months BLS could not publish (Oct 2025, shutdown) are '-' and skipped.
+    Keyless v1 allows ~25 requests/day per IP — Streamlit Cloud shares IPs, so a v2 key is used when configured."""
+    url = (f"https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?registrationkey={BLS_KEY}" if BLS_KEY
+           else "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0")
+    j = _get(url).json()
+    if j.get("status") != "REQUEST_SUCCEEDED":
+        msg = " ".join(j.get("message") or [])[:120]
+        raise RateLimited(f"BLS {j.get('status')}: {msg}")
+    idx = {}
+    for x in j["Results"]["series"][0]["data"]:
+        if x["period"].startswith("M") and x["period"] != "M13":
+            try:
+                idx[pd.Timestamp(int(x["year"]), int(x["period"][1:]), 1)] = float(x["value"])
+            except ValueError:
+                continue
+    return _yoy_from_index(pd.Series(idx, dtype=float))
+
+
+def us_cpi_fred() -> pd.Series:
+    """Same series (CPI-U NSA all items, BLS) mirrored by the St. Louis Fed as CPIAUCNSA; keyless CSV.
+    Missing months come as '.' or empty and are skipped."""
+    df = pd.read_csv(io.StringIO(_get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNSA").text),
+                     dtype=str)
+    dcol = next(c for c in df.columns if c.lower() in ("observation_date", "date"))
+    vcol = next(c for c in df.columns if c.upper() == "CPIAUCNSA")
+    idx = pd.Series(pd.to_numeric(df[vcol], errors="coerce").values, index=pd.to_datetime(df[dcol]))
+    return _yoy_from_index(idx.loc["2023-01-01":])
+
+
+def us_cpi() -> pd.Series:
+    """BLS first; if BLS refuses or fails, the identical series via FRED (equivalence: same BLS index, NSA,
+    all items, monthly) — labelled in the source column, never silent."""
+    try:
+        s = us_cpi_bls()
+        s.attrs["dataset"] = "(BLS API)"
+        return s
+    except Exception as e:  # noqa: BLE001
+        first = f"{type(e).__name__}: {str(e)[:90]}"
+    s = us_cpi_fred()
+    s.attrs["dataset"] = f"via FRED CPIAUCNSA (BLS failed: {first})"
+    return s
 
 
 def _jsonstat_series(j: dict, want: dict) -> pd.Series:
@@ -445,8 +489,8 @@ def aud_cpi() -> pd.Series:
             return pd.Series(True, index=df.index)
         v = df[col[k]].astype(str)
         return v.map(_code).isin(codes) | v.str.contains("|".join(words), case=False, regex=True)
-    m = (has("MEASURE", {"3"}, ["corresponding"]) & has("INDEX", {"10001"}, ["all groups cpi$", "^all groups cpi"])
-         & has("TSEST", {"10"}, ["original"]) & has("REGION", {"50"}, ["eight capital"]) & has("FREQ", {"M"}, ["monthly"]))
+    m = (has("MEASURE", {"3"}, ["corresponding", "from previous year"]) & has("INDEX", {"10001"}, ["all groups cpi$", "^all groups cpi"])
+         & has("TSEST", {"10"}, ["original"]) & has("REGION", {"50"}, ["eight capital", "^australia$"]) & has("FREQ", {"M"}, ["monthly"]))
     sel = df[m]
     if sel.empty or sel[next(c for c in df.columns if c.startswith("TIME_PERIOD"))].duplicated().any():
         seen = "; ".join(f"{k}={sorted(df[c].astype(str).unique())[:5]}" for k, c in col.items() if c)
@@ -711,6 +755,15 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
 
 # ------------------------------------------------------------------ diagnostics zip (real responses for fixtures)
 
+PROBES = [
+    "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNSA",                  # US CPI fallback
+    "https://data.snb.ch/api/cube/rendeiduebd/lastUpdate",                           # CHF curve publish cadence
+    "https://data.snb.ch/api/cube/rendoeid/lastUpdate",                              # CHF individual bonds
+    "https://data.snb.ch/api/cube/rendoeid/dimensions/en",
+    f"https://data.snb.ch/api/cube/rendoeid/data/csv/en?fromDate={(pd.Timestamp.today() - pd.Timedelta(days=10)):%Y-%m-%d}",
+]
+
+
 def capture_sources(now: pd.Timestamp, data_dir: Path, version: str = "") -> bytes:
     """Run the full live build with raw-response capture on, and return a zip: report.json (HTTP status,
     content type, size, final URL, SHA-256, time, error, audit rows) + raw/ with every response body.
@@ -719,6 +772,11 @@ def capture_sources(now: pd.Timestamp, data_dir: Path, version: str = "") -> byt
     _CAPTURE = []
     try:
         mb = build(now, data_dir)
+        for url in PROBES:            # candidate/fallback endpoints, captured for inspection only
+            try:
+                _get(url)
+            except Exception:  # noqa: BLE001 — recorded by _capture
+                pass
     finally:
         cap, _CAPTURE = _CAPTURE, None
     buf = io.BytesIO()

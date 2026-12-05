@@ -230,3 +230,51 @@ def test_capture_zip_has_report_and_raw_files(monkeypatch, tmp_path):
     assert all(not a["use"] for a in rep["audit"] if a["factor"] in ("F-2Y", "F-POS"))
     assert all("authorization" not in json.dumps(x).lower() for x in rep["responses"])
     assert md._CAPTURE is None                                  # capture switched off afterwards
+
+
+# ---------------------------------------------------------------- REAL fixtures (captured 5 Dec 2026, see tests/fixtures/README.md)
+
+FIX = __import__("pathlib").Path(__file__).parent / "fixtures"
+
+
+def test_real_rba_f2(monkeypatch):
+    patch_get(monkeypatch, {"f2-data.csv": Resp(content=(FIX / "rba/f2-data_20261205.csv").read_bytes())})
+    s = md.aud_2y()
+    assert s.index[-1] == pd.Timestamp("2026-12-02") and s.iloc[-1] == pytest.approx(4.668)
+    assert s.loc["2026-11-25"] == pytest.approx(4.586)              # 2Y column, not 3Y (4.474)
+    v, _ = md.validate(s, "y2", at("2026-12-05 15:00"))
+    # RBA's 2-business-day lag: on Monday 7 Dec a 2 Dec value is still DELAYED (scored), not STALE
+    assert md.daily_status(s.index[-1], at("2026-12-07 06:45"), md.LAG_BD["AUD"], "AUD") == "DELAYED"
+
+
+def test_real_abs_monthly_cpi(monkeypatch):
+    patch_get(monkeypatch, {"3.10001.10.50.M": Resp((FIX / "abs/cpi_3.10001.10.50.M_20261205.csv").read_text())})
+    s = md.aud_cpi()
+    assert s.index[-1] == pd.Timestamp("2026-10-01") and s.iloc[-1] == pytest.approx(4.9) and s.iloc[-2] == pytest.approx(4.3)
+
+
+def test_real_snb_new_curve_is_published_monthly(monkeypatch):
+    patch_get(monkeypatch, {"rendeiduebd": Resp((FIX / "snb/rendeiduebd_CHF_2J_20261205.csv").read_text(encoding="utf-8-sig"))})
+    s = md.chf_2y()
+    assert s.index[-1] == pd.Timestamp("2026-11-30") and s.iloc[-1] == pytest.approx(0.376)
+    # published 1 Dec with data to 30 Nov: on 5 Dec it is STALE under §1 -> CHF DATA BLOCKED (fail-closed)
+    assert md.daily_status(s.index[-1], at("2026-12-05 15:00"), md.LAG_BD["CHF"], "CHF") == "STALE"
+
+
+def test_real_bls_threshold_falls_back_to_fred(monkeypatch):
+    fred = "observation_date,CPIAUCNSA\n" + "".join(
+        f"{y}-{m:02d}-01,{'' if (y, m) == (2025, 10) else 300 + (y - 2024) * 12 + m}\n" for y in (2024, 2025, 2026) for m in range(1, 13)
+        if (y, m) <= (2026, 10))
+    patch_get(monkeypatch, {"api.bls.gov": Resp(js=__import__("json").loads((FIX / "bls/v1_threshold_reached_20261205.json").read_text())),
+                            "fredgraph": Resp(fred)})
+    with pytest.raises(md.RateLimited, match="threshold"):
+        md.us_cpi_bls()
+    s = md.us_cpi()
+    assert "FRED" in s.attrs["dataset"] and "threshold" in s.attrs["dataset"]
+    assert s.index[-1] == pd.Timestamp("2026-09-01") and s.attrs["latest_release"] == pd.Timestamp("2026-10-01")
+    assert md.classify(md.RateLimited("x")) == "SOURCE_ERROR"
+
+
+def test_keys_never_stored(monkeypatch):
+    assert "REDACTED" in md._redact("https://api.bls.gov/x?registrationkey=abc123&y=1") and "abc123" not in md._redact(
+        "https://api.bls.gov/x?registrationkey=abc123&y=1")
