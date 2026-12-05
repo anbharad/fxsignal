@@ -73,7 +73,11 @@ class Pos:
     scan_k: int = field(default=0)
 
 
-def run(m5_by_pair: dict[str, pd.DataFrame], yields: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
+def run(m5_by_pair: dict[str, pd.DataFrame], yields: pd.DataFrame, start: str, end: str, mode: str = "v13",
+        exclude_ccy: tuple = (), credit_carry: bool = False, markup: float = MARKUP) -> pd.DataFrame:
+    """mode: "v13" (pre-registered) or diagnostic benchmarks "ema_only" (direction = D1 close vs EMA20, no yields),
+    "yield_only" (no EMA20 filter). exclude_ccy drops currencies' yields (e.g. CHF point-in-time audit).
+    credit_carry / markup: financing sensitivity only."""
     ps = {p: PairSeries(m) for p, m in m5_by_pair.items()}
     days = [x.date() for x in pd.bdate_range(start, end)]
     open_: dict[str, Pos] = {}
@@ -113,11 +117,18 @@ def run(m5_by_pair: dict[str, pd.DataFrame], yields: pd.DataFrame, start: str, e
 
     for di, d in enumerate(days):
         t = berlin_dt(d, "09:00")
-        ys = yield_state(yields, d)
+        ys = {c: v for c, v in yield_state(yields, d).items() if c not in exclude_ccy}
         sig = {}
         for p in ps:
             b, q = p.split("/")
-            if b in ys and q in ys:
+            if mode == "ema_only":
+                s_ = ps[p]
+                j = s_.d1_asof(t)
+                if j >= 20:
+                    S = 2 if s_.d1_close[j] > s_.ema20[j] else -2
+                    lvl = (ys[b][1] - ys[q][1]) if (b in ys and q in ys) else 0.0
+                    sig[p] = (S, 0.0, lvl)
+            elif b in ys and q in ys:
                 S = score_2y(ys[b][0]) - score_2y(ys[q][0])
                 sig[p] = (S, abs(ys[b][0] - ys[q][0]), ys[b][1] - ys[q][1])
         # 1) manage open positions up to 09:00 today, then 09:00 exits
@@ -149,7 +160,7 @@ def run(m5_by_pair: dict[str, pd.DataFrame], yields: pd.DataFrame, start: str, e
             if j < 20 or not np.isfinite(s.atr[j]):
                 continue
             direction = 1 if S > 0 else -1
-            if (s.d1_close[j] - s.ema20[j]) * direction <= 0:
+            if mode != "yield_only" and (s.d1_close[j] - s.ema20[j]) * direction <= 0:
                 continue
             cands.append((abs(S), spread_bp, p, direction, S, lvl_diff, j))
         cands.sort(key=lambda c: (-c[0], -c[1]))
@@ -163,7 +174,7 @@ def run(m5_by_pair: dict[str, pd.DataFrame], yields: pd.DataFrame, start: str, e
             slip = SLIP.get(p, 0.5) * pip_size(p)
             entry = (s.ao[k] + slip) if direction > 0 else (s.bo[k] - slip)
             risk = ATR_MULT * float(s.atr[j])
-            carry = max(0.0, MARKUP - direction * lvl_diff / 100)
+            carry = (markup - direction * lvl_diff / 100) if credit_carry else max(0.0, markup - direction * lvl_diff / 100)
             open_[p] = Pos(p, direction, k, entry, entry - direction * risk, risk, di, d, carry, S,
                            float(s.ao[k] - s.bo[k]), scan_k=k)
     # close anything still open at the end of data
