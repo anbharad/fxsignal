@@ -1,0 +1,39 @@
+{
+ "pair_day_directions": 9372,
+ "setups": 14671,
+ "sweep": 4139,
+ "died_waiting_for_bos_window_end": 3483,
+ "bos_clock_expired": 20,
+ "opposite_sweep_inval": 322,
+ "no_displacement": 126,
+ "no_fvg": 96,
+ "reached_checks": 37,
+ "rejected_codes": {
+  "RR": 18,
+  "STOP_BOUNDS": 14,
+  "NO_TARGET": 4,
+  "SPREAD": 1
+ },
+ "executable": 0,
+ "missed": 10,
+ "rejected_rr_values": [
+  0.09,
+  0.35,
+  0.36,
+  0.4,
+  0.59,
+  0.62,
+  0.63,
+  0.67,
+  0.73,
+  0.79,
+  0.81,
+  0.92,
+  1.03,
+  1.11,
+  1.16,
+  1.49,
+  1.66,
+  1.83
+ ]
+}
