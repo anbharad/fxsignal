@@ -147,7 +147,13 @@ def aud_cpi_q():
 def jpy_cpi_best():
     """Take the candidate that reaches Dec 2023; if none, splice (earliest source first), logged."""
     cands = []
-    for label, fn in (("FRED CPALTT01JPM659N", lambda: fred("CPALTT01JPM659N")),
+    def bis():
+        df = pd.read_csv(io.StringIO(md._get("https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.JP.771?format=csv&startPeriod=2011-01").text))
+        tcol = next(c for c in df.columns if c.upper() == "TIME_PERIOD")
+        vcol = next(c for c in df.columns if c.upper() == "OBS_VALUE")
+        return pd.Series(pd.to_numeric(df[vcol], errors="coerce").values, index=pd.to_datetime(df[tcol])).dropna().round(1)
+
+    for label, fn in (("BIS WS_LONG_CPI M.JP.771", bis), ("FRED CPALTT01JPM659N", lambda: fred("CPALTT01JPM659N")),
                       ("FRED JPNCPIALLMINMEI yoy", lambda: (lambda i: (i / i.shift(12) - 1).mul(100).round(1).dropna())(fred("JPNCPIALLMINMEI"))),
                       ("OECD", jpy_cpi_oecd)):
         try:
