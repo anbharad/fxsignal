@@ -37,6 +37,43 @@ fundamentals, momentum, carry and value, held for weeks to months across many cu
 | C1 | Meese & Rogoff (1983) | Random walk hard to beat out of sample | — | Background | Sets the bar |
 | C2 | Rogoff & Stavrakeva (2008) — critique of short-horizon forecasting evidence *(to verify)* | Taylor-rule/fundamental predictability fragile to sample and test choice | — | Contradictory | Caution for R05 |
 
+### 2a. Verified from the full texts (5 Dec 2026, update 1)
+
+**Menkhoff, Sarno, Schmeling, Schrimpf (2012)** — free full text read:
+- Excess return ≈ forward discount − realised spot change (f_t − s_{t+1}); end-of-month spot and 1-month forwards,
+  Jan 1976 – Jan 2010, 48 countries (≤ 40 at any time); developed subsample 15 countries.
+- Six portfolios sorted on lagged return over f ∈ {1, 3, 6, 9, 12} months, held h ∈ {1, 3, 6, 9, 12}; WML = high − low.
+- Costs: bid–ask on forwards always, on spot only when a position changes; full quoted spreads (Table 8) likely
+  overstate true costs; 75% / 50% variants.
+- MOM(1,1): ~10% p.a. and Sharpe 0.95 before costs; ~4% p.a. after full spreads. **Developed countries: momentum much
+  smaller and essentially disappears after costs.** Profits rise with the number of currencies, peaking around 36.
+- → For G10 retail: a weak candidate on its own; useful as benchmark/diversifier.
+
+**De Zwart, Markwat, Swinkels, Van Dijk (2009)** — free working paper read:
+- Universe: 21 floating EM currencies, Jan 1997 – Jun 2007; **9 developed controls (AUD, CAD, GBP, JPY, EUR, CHF, NOK,
+  SEK, NZD) vs USD** — exactly our G10.
+- Fundamental (monthly): RID = sign of (short rate − inflation, lagged 6 m, measured t−18…t−6) vs US; GDP = sign of
+  annual GDP growth (lagged 6 m) vs US; combined = average of the two (±1 or 0).
+- Technical (daily): 144 MA rules (fast 5–20, slow 25–65 days) averaged; Donchian channel N = 25–65 averaged;
+  chartist = average of MA and channel. Naive combo = average of fundamental and chartist; dynamic combo = softmax of
+  trailing 12-m returns (γ = 30), flagged by the authors as parameter-sensitive.
+- Portfolios: ±1 per currency, equal weight or inverse 52-week vol. Fundamental trades ~0.5–1×/year per currency,
+  chartist ~5×/year. Returns before costs; break-even costs reported.
+- **Developed results:** technical MA Sharpe 0.25 (t 0.81), channel 0.15, chartist 0.21 — insignificant (profits faded
+  since mid-1990s). **Fundamental: RID 0.75, GDP 0.63, combined 1.02 (t 3.30).** Naive fundamental + chartist 0.64.
+- → **Strongest candidate for our universe:** fully specified, low turnover (retail-cost friendly), G9-vs-USD
+  structure, and its 2010–2023 performance would be a genuine **post-publication** test of a published rule.
+
+**Dahlquist & Hasseltoft (2020)** — full text not accessible to me (JFE paywall; the free Zurich copy is behind a bot
+wall). Exact horizons list, weight formula and publication-lag handling still ▲. If you can open
+https://www.zora.uzh.ch/server/api/core/bitstreams/4025c7cf-b1a9-4aa0-8788-207d18c122ca/content in your browser and
+upload the PDF, R01 becomes an approximate replication instead of an adaptation.
+
+Additional contradictory/meta evidence to add (from the second review, not yet read by me): Engel et al. (2019)
+challenge Taylor-rule out-of-sample results; Rossi (2013, JEL) — predictability depends on model, horizon and sample;
+2024 JIMF meta-study of 8,413 forecast errors. Hsu–Taylor–Wang (2016) is summarised there as finding technical
+predictability *in certain periods* even in developed markets — my earlier "declined" summary is marked to verify.
+
 Common thread: published edges are **cross-sectional portfolio** strategies (rank 10–48 currencies, rebalance monthly),
 gross Sharpe ≈ 0.5–1.0 historically, **lower after 2008 and after costs.** None are intraday.
 
@@ -114,7 +151,14 @@ Institutional layer and retail layer reported separately. Pass for further work 
 leave-one-currency-out never turns negative; max drawdown ≤ 3 × annual vol; Holm-adjusted significance across the
 R-family tests run. Then 2021–2023 comparison; holdout only for one frozen final candidate.
 
-## 7. Plan and effort (after approval)
+## 7. Plan and effort (after approval) — revised after reading the full texts
 
-1. Data job (OECD MEI 10 countries, 3M rates, Dukascopy CAD/NZD/NOK/SEK): ~2 h.
-2. R01 build + run + report: ~4 h. 3. R02/R03 benchmarks reuse the same engine: ~2 h. R04–R06 later.
+Proposed order (each pre-registered before running, paper parameters only, no tuning):
+1. **Data job** (~2 h): OECD MEI for 10 countries (IP, retail sales, unemployment, CPI, PPI, GDP, 3M interbank rates),
+   Dukascopy daily/H1 for CAD, NZD, NOK, SEK pairs from 2005.
+2. **R04-F: De Zwart fundamental model on G9 vs USD** (RID + GDP, ±1, monthly) — fully specified, low turnover.
+   Windows: 2010–2020 development-style replication, 2021–2023 comparison; plus the paper's own 1997–2007 window for a
+   replication check if data allow. (~3 h)
+3. **R02: Menkhoff MOM(f,h)** for f, h ∈ {1, 3, 6, 9, 12} on G10 — benchmark (~2 h, same engine).
+4. **R01: Dahlquist–Hasseltoft** as soon as the full text is available (or as a labelled adaptation).
+5. R03 carry with realistic retail financing (reuses v14 code), then R05/R06.
