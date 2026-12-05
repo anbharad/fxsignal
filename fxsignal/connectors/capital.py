@@ -103,15 +103,32 @@ class CapitalClient:
         return float(snap["bid"]), float(snap["offer"]), pd.Timestamp.now(tz="UTC")
 
     def candles(self, pair: str, tf: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFrame:
-        """Mid OHLC plus bid_open/ask_open, indexed by candle open time UTC (snapshotTimeUTC; verify on first use)."""
+        """Mid OHLC plus bid_open/ask_open, indexed by candle open time UTC (snapshotTimeUTC).
+
+        Capital.com caps the from-to span per request (undocumented, error.invalid.max.daterange), so the
+        span starts at 1,000 candles and halves on that error; the working span is remembered per timeframe."""
         rows = []
         step = STEP[tf]
+        if not hasattr(self, "_span"):
+            self._span = {}
+        span = self._span.get(tf, step * 1000)
         cur = start
         while cur < end:
-            chunk_end = min(end, cur + step * 1000)
+            chunk_end = min(end, cur + span)
             params = {"resolution": RES[tf], "max": 1000,
                       "from": cur.strftime("%Y-%m-%dT%H:%M:%S"), "to": chunk_end.strftime("%Y-%m-%dT%H:%M:%S")}
-            data = self._request("GET", f"/api/v1/prices/{epic_for(pair)}", params=params).json()
+            try:
+                data = self._request("GET", f"/api/v1/prices/{epic_for(pair)}", params=params).json()
+            except requests.HTTPError as e:
+                msg = str(e)
+                if "invalid.max.daterange" in msg and span > step * 12:
+                    span = max(step * 12, span / 2)
+                    self._span[tf] = span
+                    continue
+                if "prices.not.found" in msg:      # no candles in this window (weekend/holiday)
+                    cur = chunk_end
+                    continue
+                raise
             for p in data.get("prices", []):
                 rows.append({
                     "time": pd.Timestamp(p["snapshotTimeUTC"], tz="UTC"),

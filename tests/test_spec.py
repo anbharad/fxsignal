@@ -254,3 +254,30 @@ def test_daily_plan_and_evaluate_on_demo_market():
     assert rep["status"] == "EXECUTABLE" and rep["pool"] == "ASIAN_LOW" and rep["diagnostic"]
     late = inspect("EUR/USD", 1, berlin_dt(D, "15:05"), data, Account(), [])
     assert late["status"] == "EXPIRED"                 # older than next M5 open + 60 s
+
+
+def test_capital_candles_adapts_to_max_daterange():
+    """Simulated server that rejects spans > 1 day: client halves the span and still returns every candle."""
+    import requests as rq
+    c = CapitalClient("k", "u", "p")
+    calls = []
+
+    class R:
+        def __init__(self, j): self._j = j
+        def json(self): return self._j
+
+    def fake(method, path, params=None, **kw):
+        a, b = pd.Timestamp(params["from"], tz="UTC"), pd.Timestamp(params["to"], tz="UTC")
+        calls.append((a, b))
+        if b - a > pd.Timedelta(days=1):
+            raise rq.HTTPError('400 on GET: {"errorCode":"error.invalid.max.daterange"}')
+        idx = pd.date_range(a, b, freq="5min", inclusive="left")
+        px = {"bid": 1.1, "ask": 1.1001}
+        return R({"prices": [{"snapshotTimeUTC": t.strftime("%Y-%m-%dT%H:%M:%S"), "openPrice": px, "highPrice": px,
+                              "lowPrice": px, "closePrice": px} for t in idx]})
+
+    c._request = fake
+    s, e = pd.Timestamp("2026-12-01", tz="UTC"), pd.Timestamp("2026-12-05", tz="UTC")
+    df = c.candles("EUR/USD", "M5", s, e)
+    assert len(df) == 4 * 288 and df.index[0] == s and df.index[-1] == e - pd.Timedelta(minutes=5)
+    assert all(b - a <= pd.Timedelta(days=1) for a, b in calls[-3:])
