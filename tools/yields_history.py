@@ -61,7 +61,8 @@ def jpy():
     hdr = next(i for i, l in enumerate(lines) if l.startswith("Date"))
     df = pd.read_csv(io.StringIO("\n".join(lines[hdr:])))
     d = pd.to_datetime(df["Date"], format="%Y/%m/%d", errors="coerce")
-    return pd.Series(pd.to_numeric(df["2Y"], errors="coerce").values, index=d)[d.notna()].dropna()
+    s = pd.Series(pd.to_numeric(df["2Y"], errors="coerce").values, index=d.values)
+    return s[s.index.notna()].dropna()
 
 
 def chf():
