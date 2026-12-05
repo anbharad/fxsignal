@@ -17,12 +17,20 @@ from fxsignal.timeutil import BERLIN, berlin_dt
 
 st.set_page_config(page_title="v11.1 Signals", layout="wide")
 DATA = Path(__file__).parent / "data"
+def cap_secrets():
+    """[capital] section; a [capital.com] header is TOML for capital -> com, so accept that too."""
+    c = cap_secrets()
+    if "api_key" not in c and "com" in c:
+        c = c["com"]
+    return c
+
+
 LIVE, LIVE_WHY = False, ""
 try:
     if "capital" not in st.secrets:
         LIVE_WHY = "Secrets found, but no [capital] section."
     else:
-        missing = [k for k in ("api_key", "identifier", "password") if not st.secrets["capital"].get(k)]
+        missing = [k for k in ("api_key", "identifier", "password") if not cap_secrets().get(k)]
         if missing:
             LIVE_WHY = "Missing in [capital]: " + ", ".join(missing)
         else:
@@ -70,7 +78,7 @@ with st.sidebar:
 def live_data(now_key: str):
     from fxsignal.connectors.capital import CapitalClient
     from fxsignal.live import load_live
-    c = st.secrets["capital"]
+    c = cap_secrets()
     client = CapitalClient(c["api_key"], c["identifier"], c["password"], demo=c.get("demo", True))
     client.login()
     return load_live(client, pd.Timestamp(now_key))
@@ -80,7 +88,7 @@ def connection_check():
     """Login-only diagnosis (no secrets shown): input sanity + which environment accepts the credentials."""
     import time
     from fxsignal.connectors.capital import CapitalClient
-    c = st.secrets["capital"]
+    c = cap_secrets()
     ident, pw, key = str(c["identifier"]), str(c["password"]), str(c["api_key"])
     st.subheader("Connection check")
     st.write({
