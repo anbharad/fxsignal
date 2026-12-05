@@ -1,0 +1,97 @@
+{
+ "net_base": {
+  "months": 122,
+  "ann_return": 0.15,
+  "ann_vol": 2.81,
+  "sharpe": 0.05,
+  "max_dd": 7.34,
+  "worst_month": -2.0,
+  "dd_over_vol": 2.61
+ },
+ "net_ci95_sharpe": [
+  -0.52,
+  0.59
+ ],
+ "net_fee_2.5": {
+  "months": 122,
+  "ann_return": -0.63,
+  "ann_vol": 2.81,
+  "sharpe": -0.22,
+  "max_dd": 11.31,
+  "worst_month": -2.06,
+  "dd_over_vol": 4.03
+ },
+ "gross": {
+  "months": 122,
+  "ann_return": 1.32,
+  "ann_vol": 2.8,
+  "sharpe": 0.47,
+  "max_dd": 3.86,
+  "worst_month": -1.9,
+  "dd_over_vol": 1.38
+ },
+ "pre_2013_2020": {
+  "months": 86,
+  "ann_return": -0.54,
+  "ann_vol": 2.81,
+  "sharpe": -0.19,
+  "max_dd": 7.34,
+  "worst_month": -1.87,
+  "dd_over_vol": 2.61
+ },
+ "dev_2021_2023": {
+  "months": 36,
+  "ann_return": 1.81,
+  "ann_vol": 2.78,
+  "sharpe": 0.65,
+  "max_dd": 3.55,
+  "worst_month": -2.0,
+  "dd_over_vol": 1.28
+ },
+ "by_year_net_pct": {
+  "2013": 0.47,
+  "2014": 0.85,
+  "2015": -0.89,
+  "2016": 0.99,
+  "2017": -2.27,
+  "2018": -0.76,
+  "2019": 0.15,
+  "2020": -2.42,
+  "2021": 0.87,
+  "2022": 0.65,
+  "2023": 3.89
+ },
+ "components_ann_pct": {
+  "spot": 0.26,
+  "carry": 1.06,
+  "fee": 1.17,
+  "cost": 0.0
+ },
+ "contribution_pct": {
+  "AUD": -10.44,
+  "GBP": -1.0,
+  "JPY": 7.0,
+  "CHF": 0.95,
+  "EUR": 5.02,
+  "USD": 0.0
+ },
+ "random_sharpe_p50_p95": [
+  -0.43,
+  0.08
+ ],
+ "baskets_most_common": {
+  "L:AUD,USD S:EUR,CHF": 35,
+  "L:USD,AUD S:EUR,CHF": 34,
+  "L:USD,GBP S:CHF,JPY": 11,
+  "L:AUD,GBP S:JPY,CHF": 7,
+  "L:AUD,USD S:CHF,EUR": 6,
+  "L:AUD,GBP S:CHF,EUR": 5
+ },
+ "pass": {
+  "sharpe>=0.5": "False",
+  "pre>0": "False",
+  "dev>0": "True",
+  "beats_random_p95": "False",
+  "dd<=2.5vol": "False"
+ }
+}
