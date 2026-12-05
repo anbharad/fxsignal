@@ -21,7 +21,9 @@ jobs:
           done
           ls -la out/fx; head -3 out/fx/*bid.csv
       - uses: actions/upload-artifact@v4
-        with: { name: fx-${{ matrix.pair }}, path: out/fx/ }
+        with:
+          name: fx-${{ matrix.pair }}
+          path: out/fx/
   commit:
     needs: dl
     runs-on: ubuntu-latest
