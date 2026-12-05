@@ -133,6 +133,24 @@ else:
     now = berlin_dt(pd.Timestamp("2026-02-10").date(), hhmm) + pd.Timedelta(seconds=30)
 
 st.write(f"Evaluation time: **{now.tz_convert(BERLIN):%a %d %b %Y %H:%M:%S} Berlin**")
+if now.tz_convert("America/New_York").dayofweek == 5 or (now.tz_convert("America/New_York").dayofweek == 4 and now.tz_convert("America/New_York").hour >= 17) \
+        or (now.tz_convert("America/New_York").dayofweek == 6 and now.tz_convert("America/New_York").hour < 17):
+    st.info("FX market is closed (Fri 17:00 – Sun 17:00 New York). Signals resume Monday; data below is from Friday.")
+
+with st.expander("Data check (candles received per pair)"):
+    rows = []
+    for pr, pdx in data.items():
+        r = {"pair": pr}
+        for tf in ("m5", "m15", "h1"):
+            df = getattr(pdx, tf)
+            r[f"{tf} candles"] = len(df)
+            r[f"{tf} last open (Berlin)"] = df.index[-1].tz_convert(BERLIN).strftime("%a %d %b %H:%M") if len(df) else "—"
+        step = {"m5": 5, "m15": 15}
+        r["grid aligned"] = all((getattr(pdx, tf).index.minute % m == 0).all() for tf, m in step.items())
+        r["bid/ask"] = "bid_open" in pdx.m5 and pdx.m5["bid_open"].notna().all()
+        r["first M5 (Berlin)"] = pdx.m5.index[0].tz_convert(BERLIN).strftime("%d %b") if len(pdx.m5) else "—"
+        rows.append(r)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
 # ------------------------------------------------------------------ evaluate
 out = evaluate(now, data, macro, events, holidays, account)
