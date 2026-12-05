@@ -28,7 +28,7 @@ for subj in SUBJ:
         s = pd.DataFrame({"period": per, "value": val})
         s["value"] = pd.to_numeric(s["value"], errors="coerce")
         s = s.dropna()
-        if s.empty:
+        if s.empty or code[-1] not in ("M", "Q"):
             continue
         s["date"] = pd.PeriodIndex(s["period"].str.replace("-Q", "Q", regex=False), freq=code[-1]).to_timestamp()
         s = s[s["date"] < "2024-01-01"][["date", "value"]]
