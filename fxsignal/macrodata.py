@@ -9,8 +9,10 @@ Monthly data are stale if a newer release should exist. Weekly COT is stale afte
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
+import re
 import time
 import zipfile
 from dataclasses import dataclass, field
@@ -18,6 +20,7 @@ from datetime import date
 from pathlib import Path
 from typing import Callable, Optional
 
+import holidays
 import numpy as np
 import pandas as pd
 import requests
@@ -35,10 +38,45 @@ LAG_BD = {"USD": 1, "EUR": 1, "GBP": 1, "JPY": 1, "CHF": 1, "AUD": 1, "VIX": 0}
 COT_CODES = {"EUR": "099741", "GBP": "096742", "JPY": "097741", "CHF": "092741", "AUD": "232741", "USD": "098662"}
 
 
+# Source business calendars: a source does not publish on its own holidays (Treasury follows the US federal /
+# bond-market calendar, ECB the TARGET calendar, VIX the NYSE calendar).
+_CAL = {"USD": lambda y: holidays.US(years=y), "EUR": lambda y: holidays.financial_holidays("XECB", years=y),
+        "GBP": lambda y: holidays.UK(subdiv="ENG", years=y), "JPY": lambda y: holidays.JP(years=y, language="en_US"),
+        "CHF": lambda y: holidays.CH(subdiv="ZH", years=y), "AUD": lambda y: holidays.AU(subdiv="NSW", years=y),
+        "VIX": lambda y: holidays.financial_holidays("NYSE", years=y)}
+
+# Status taxonomy (data quality, kept separate from macro scores and signals).
+USABLE = {"FRESH", "DELAYED", "KNOWN_GAP"}          # scored
+BLOCKING = {"STALE", "MISSING", "SOURCE_ERROR", "SCHEMA_CHANGED", "INVALID"}   # currency -> DATA BLOCKED
+
+
+class ValidationError(ValueError):
+    """Data arrived but fails a semantic check (units, range, dates). Blocks scoring."""
+
+
+_TRACE: Optional[list] = None   # provenance of every HTTP response inside the current run()
+
+
 def _get(url: str, **kw) -> requests.Response:
-    r = requests.get(url, headers={**UA, **kw.pop("headers", {})}, timeout=TIMEOUT, **kw)
-    r.raise_for_status()
-    return r
+    """GET with retry on 5xx/429/connection errors (ECB and others return transient 503s)."""
+    headers = {**UA, **kw.pop("headers", {})}
+    last: Exception = RuntimeError("no attempt")
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers=headers, timeout=TIMEOUT, **kw)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = e
+            time.sleep(1.5 * (attempt + 1))
+            continue
+        if r.status_code >= 500 or r.status_code == 429:
+            last = requests.HTTPError(f"{r.status_code} {r.reason} (after {attempt + 1} tries)", response=r)
+            time.sleep(1.5 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        if _TRACE is not None:
+            _TRACE.append({"url": url, "bytes": len(r.content), "sha256": hashlib.sha256(r.content).hexdigest()[:12]})
+        return r
+    raise last
 
 
 @dataclass
@@ -46,22 +84,81 @@ class Fetch:
     name: str
     source: str
     ok: bool = False
+    status: str = "MISSING"                 # MISSING / SOURCE_ERROR / SCHEMA_CHANGED / INVALID until it succeeds
     error: Optional[str] = None
-    series: Optional[pd.Series] = None      # daily: index = date, values = float
+    series: Optional[pd.Series] = None      # index = observation date, values = float
+    notes: list = field(default_factory=list)
+    fetched_at: Optional[str] = None
+    trace: list = field(default_factory=list)
     extra: dict = field(default_factory=dict)
 
 
-def run(name: str, source: str, fn: Callable[[], pd.Series], **extra) -> Fetch:
+# Plausible ranges per input kind. A breach means wrong unit / maturity / series, not a market move.
+LIMITS = {"y2": (-3.0, 25.0), "cpi": (-10.0, 40.0), "vix": (5.0, 150.0), "cot": (-5e6, 5e6)}
+MAX_DAILY_JUMP_PP = {"y2": 1.0}         # >100bp in one day on a 2Y yield -> almost surely a units/series mix-up
+
+
+def validate(s: pd.Series, kind: Optional[str], now: Optional[pd.Timestamp] = None) -> tuple[pd.Series, list]:
+    """Clean and check a fetched series. Drops duplicates, NaNs and future-dated rows (noted); raises
+    ValidationError when recent values break the plausible range or jump implausibly."""
+    notes = []
+    attrs = dict(s.attrs)
+    s = pd.to_numeric(s, errors="coerce")
+    s.index = pd.to_datetime(s.index)
+    s = s.sort_index()
+    n_dup = int(s.index.duplicated(keep="last").sum())
+    if n_dup:
+        s = s[~s.index.duplicated(keep="last")]
+        notes.append(f"{n_dup} duplicate dates dropped")
+    s = s.dropna()
+    if now is not None:
+        lim = now.tz_convert("UTC").tz_localize(None).normalize() + pd.Timedelta(days=1)
+        fut = s.index > lim
+        if fut.any():
+            notes.append(f"{int(fut.sum())} future-dated rows dropped")
+            s = s[~fut]
+    if kind in LIMITS and len(s):
+        lo, hi = LIMITS[kind]
+        recent = s.iloc[-25:]
+        bad = recent[(recent < lo) | (recent > hi)]
+        if len(bad):
+            raise ValidationError(f"{len(bad)} recent values outside [{lo}, {hi}] (e.g. {bad.iloc[-1]} on "
+                                  f"{bad.index[-1].date()}) — wrong unit/series?")
+        if kind in MAX_DAILY_JUMP_PP and len(recent) > 1:
+            jump = recent.diff().abs().max()
+            if jump > MAX_DAILY_JUMP_PP[kind]:
+                raise ValidationError(f"one-day move of {jump:.2f}pp in the last 25 obs — wrong unit/maturity?")
+    s.attrs.update(attrs)
+    return s, notes
+
+
+def classify(e: Exception) -> str:
+    if isinstance(e, ValidationError):
+        return "INVALID"
+    if isinstance(e, (requests.RequestException, ConnectionError, TimeoutError, OSError)):
+        return "SOURCE_ERROR"
+    return "SCHEMA_CHANGED"     # it downloaded but the parser could not find what it expects
+
+
+def run(name: str, source: str, fn: Callable[[], pd.Series], kind: Optional[str] = None,
+        now: Optional[pd.Timestamp] = None, **extra) -> Fetch:
+    global _TRACE
     f = Fetch(name, source, extra=extra)
+    _TRACE = []
     try:
         s = fn()
         if s is None or len(s) == 0:
-            raise ValueError("no observations returned")
-        attrs = dict(s.attrs)
-        f.series, f.ok = s.sort_index(), True
-        f.series.attrs.update(attrs)
-    except Exception as e:  # noqa: BLE001 — every failure becomes MISSING with its reason
-        f.error = f"{type(e).__name__}: {str(e)[:180]}"
+            raise ValidationError("no observations returned")
+        s, notes = validate(s, kind, now)
+        if len(s) == 0:
+            raise ValidationError("no valid observations after cleaning")
+        f.series, f.notes, f.ok, f.status = s, notes, True, "FRESH"
+    except Exception as e:  # noqa: BLE001 — every failure becomes a blocking status with its reason
+        f.status = classify(e)
+        f.error = f"{type(e).__name__}: {str(e)[:320]}"
+    finally:
+        f.trace, _TRACE = _TRACE or [], None
+        f.fetched_at = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC")
     return f
 
 
@@ -131,27 +228,41 @@ def jpy_2y() -> pd.Series:
     return cur[~cur.index.duplicated(keep="last")]
 
 
-def chf_2y() -> pd.Series:
-    text = _get("https://data.snb.ch/api/cube/rendoblid/data/csv/en").text
+def _snb_csv(text: str) -> pd.DataFrame:
     lines = text.splitlines()
     hdr = next(i for i, l in enumerate(lines) if l.replace('"', "").startswith("Date;"))
-    df = pd.read_csv(io.StringIO("\n".join(lines[hdr:])), sep=";")
-    dims = [c for c in df.columns if c not in ("Date", "Value")]
-    key = dims[-1] if dims else None
-    mask = df[key].astype(str).str.fullmatch(r"(2J|2Y|J2|2|02J|2y)") if key else pd.Series(True, index=df.index)
-    sel = df[mask]
-    if sel.empty:
-        raise ValueError(f"2-year code not found; codes seen: {sorted(df[key].astype(str).unique())[:15]}")
-    return pd.Series(pd.to_numeric(sel["Value"], errors="coerce").values, index=pd.to_datetime(sel["Date"])).dropna()
+    return pd.read_csv(io.StringIO("\n".join(lines[hdr:])), sep=";", dtype=str)
+
+
+def chf_2y() -> pd.Series:
+    """Spot rate on Swiss Confederation bonds, 2 years. Since Aug 2025 the SNB publishes the new-methodology
+    (Nelson-Siegel-Svensson) curve in cube rendeiduebd; the old cube rendoblid stopped at 2025-07-31."""
+    start = (pd.Timestamp.today() - pd.Timedelta(days=150)).strftime("%Y-%m-%d")
+    df = _snb_csv(_get(f"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?dimSel=D0(CHF),D1(2J)&fromDate={start}").text)
+    for col, want in (("D0", "CHF"), ("D1", "2J")):
+        if col in df.columns:
+            df = df[df[col].astype(str).str.strip() == want]
+    if df.empty or df["Date"].duplicated().any():
+        raise ValueError(f"CHF/2J series not isolated in rendeiduebd; columns {list(df.columns)}")
+    return pd.Series(pd.to_numeric(df["Value"], errors="coerce").values, index=pd.to_datetime(df["Date"])).dropna()
 
 
 def aud_2y() -> pd.Series:
+    """RBA F2 daily. The daily table's IDs differ from the monthly F2.1 (FCMYGBAG2) — usually FCMYGBAG2D — so the
+    column is found by ID pattern, then by title; on failure the IDs seen are reported."""
     raw = _get("https://www.rba.gov.au/statistics/tables/csv/f2-data.csv").content.decode("latin-1")
     rows = list(csv_rows(raw))
-    sid = next(r for r in rows if r and r[0].strip().lower() == "series id")
-    col = sid.index("FCMYGBAG2")
-    data = [(r[0], r[col]) for r in rows if r and _date_ok(r[0]) and len(r) > col and r[col].strip()]
-    return pd.Series([float(v) for _, v in data], index=pd.to_datetime([d for d, _ in data], format="%d-%b-%Y"))
+    sid = [x.strip() for x in next(r for r in rows if r and r[0].strip().lower() == "series id")]
+    title = next((r for r in rows if r and r[0].strip().lower() == "title"), [])
+    cols = [j for j, x in enumerate(sid) if re.fullmatch(r"FCMYGBAG2D?", x)]
+    if not cols:
+        cols = [j for j, t in enumerate(title) if re.search(r"\b2[ -]?(year|yr)", t, re.I) and "index" not in t.lower()
+                and re.search(r"australian government|commonwealth", t, re.I)]
+    if not cols:
+        raise ValueError(f"2-year column not found; IDs seen: {[x for x in sid[1:] if x][:12]}")
+    col = cols[0]
+    data = [(d, r[col]) for r in rows if r and (d := _parse_date(r[0])) is not None and len(r) > col and r[col].strip()]
+    return pd.Series([float(v) for _, v in data], index=pd.DatetimeIndex([d for d, _ in data]))
 
 
 def vix() -> pd.Series:
@@ -261,22 +372,54 @@ def chf_cpi() -> pd.Series:
                      index=pd.to_datetime(cand["Date"])).dropna()
 
 
+def _code(v) -> str:
+    return str(v).split(":", 1)[0].strip()
+
+
 def aud_cpi() -> pd.Series:
-    url = "https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/all?lastNObservations=4"
-    df = pd.read_csv(io.StringIO(_get(url, headers={"Accept": "application/vnd.sdmx.data+csv;labels=both"}).text))
-    txt = df.astype(str)
-    m = (txt.apply(lambda c: c.str.contains("Percentage change from corresponding month of previous year", case=False)).any(axis=1)
-         & txt.apply(lambda c: c.str.contains("All groups CPI", case=False)).any(axis=1)
-         & txt.apply(lambda c: c.str.contains("Weighted average of eight capital cities", case=False)).any(axis=1))
+    """ABS monthly CPI (complete monthly CPI since Nov 2025), All groups, weighted average of eight capital
+    cities, original, % change from corresponding period of previous year. Key MEASURE.INDEX.TSEST.REGION.FREQ
+    = 3.10001.10.50.M. Falls back to a filtered wildcard query; on failure reports the dimension values seen."""
+    hdr = {"Accept": "application/vnd.sdmx.data+csv;labels=both"}
+    start = (pd.Timestamp.today() - pd.DateOffset(months=18)).strftime("%Y-%m")
+    errors = []
+
+    def to_series(df: pd.DataFrame) -> pd.Series:
+        tp = next(c for c in df.columns if c.startswith("TIME_PERIOD"))
+        ov = next(c for c in df.columns if c.startswith("OBS_VALUE"))
+        return pd.Series(pd.to_numeric(df[ov], errors="coerce").values,
+                         index=pd.to_datetime(df[tp].astype(str).str[:7])).dropna().sort_index()
+
+    for flow in ("CPI", "CPI_M"):
+        url = f"https://data.api.abs.gov.au/rest/data/ABS,{flow}/3.10001.10.50.M?startPeriod={start}"
+        try:
+            df = pd.read_csv(io.StringIO(_get(url, headers=hdr).text), dtype=str)
+            s = to_series(df)
+            if len(s) >= 2:
+                s.attrs["dataset"] = f"{flow} 3.10001.10.50.M"
+                return s
+            errors.append(f"{flow}: {len(s)} obs")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{flow}: {type(e).__name__} {str(e)[:60]}")
+
+    url = f"https://data.api.abs.gov.au/rest/data/ABS,CPI/all?startPeriod={start}"
+    df = pd.read_csv(io.StringIO(_get(url, headers=hdr).text), dtype=str)
+    col = {k: next((c for c in df.columns if c.startswith(k)), None) for k in ("MEASURE", "INDEX", "TSEST", "REGION", "FREQ")}
+
+    def has(k, codes, words):
+        if col[k] is None:
+            return pd.Series(True, index=df.index)
+        v = df[col[k]].astype(str)
+        return v.map(_code).isin(codes) | v.str.contains("|".join(words), case=False, regex=True)
+    m = (has("MEASURE", {"3"}, ["corresponding"]) & has("INDEX", {"10001"}, ["all groups cpi$", "^all groups cpi"])
+         & has("TSEST", {"10"}, ["original"]) & has("REGION", {"50"}, ["eight capital"]) & has("FREQ", {"M"}, ["monthly"]))
     sel = df[m]
-    if "TSEST" in "".join(df.columns):
-        tcol = next(c for c in df.columns if c.startswith("TSEST"))
-        orig = sel[sel[tcol].astype(str).str.contains("Original", case=False)]
-        sel = orig if len(orig) else sel
-    if sel.empty:
-        raise ValueError("headline YoY series not found in ABS CPI 2.0.0")
-    tp = next(c for c in df.columns if c.startswith("TIME_PERIOD"))
-    return pd.Series(sel["OBS_VALUE"].astype(float).values, index=pd.to_datetime(sel[tp])).sort_index()
+    if sel.empty or sel[next(c for c in df.columns if c.startswith("TIME_PERIOD"))].duplicated().any():
+        seen = "; ".join(f"{k}={sorted(df[c].astype(str).unique())[:5]}" for k, c in col.items() if c)
+        raise ValueError(f"headline YoY not isolated ({' | '.join(errors)}); seen: {seen}"[:400])
+    s = to_series(sel)
+    s.attrs["dataset"] = "CPI wildcard"
+    return s
 
 
 CPI_FETCHERS = {"USD": ("BLS CPI-U", us_cpi), "EUR": ("Eurostat HICP", eur_cpi), "GBP": ("ONS D7G7", gbp_cpi),
@@ -308,12 +451,18 @@ def csv_rows(text: str):
     return csv.reader(io.StringIO(text))
 
 
+def _parse_date(s: str) -> Optional[pd.Timestamp]:
+    s = str(s).strip()
+    for fmt in ("%d-%b-%Y", "%d/%m/%Y", "%Y-%m-%d", "%d-%b-%y"):
+        try:
+            return pd.to_datetime(s, format=fmt)
+        except Exception:
+            continue
+    return None
+
+
 def _date_ok(s: str) -> bool:
-    try:
-        pd.to_datetime(s, format="%d-%b-%Y")
-        return True
-    except Exception:
-        return False
+    return _parse_date(s) is not None
 
 
 def _num(x):
@@ -334,9 +483,41 @@ def last_trading_day(now: pd.Timestamp) -> pd.Timestamp:
     return pd.Timestamp(d.date())
 
 
-def daily_stale(obs: pd.Timestamp, now: pd.Timestamp, lag_bd: int) -> bool:
-    need = last_trading_day(now) - pd.offsets.BDay(lag_bd)
-    return pd.Timestamp(obs.date()) < pd.Timestamp(need.date())
+def source_bday(ccy: Optional[str]) -> pd.offsets.CustomBusinessDay:
+    if ccy not in _CAL:
+        return pd.offsets.CustomBusinessDay()
+    y = pd.Timestamp.today().year
+    hol = [pd.Timestamp(d) for yr in range(y - 2, y + 2) for d in _CAL[ccy](yr).keys()]
+    return pd.offsets.CustomBusinessDay(holidays=hol)
+
+
+def expected_obs(now: pd.Timestamp, ccy: Optional[str] = None) -> pd.Timestamp:
+    """Latest date the source could have an observation for: the last completed trading day, rolled back to the
+    source's own business day (weekends and source holidays: no observation)."""
+    return pd.Timestamp(source_bday(ccy).rollback(last_trading_day(now)).date())
+
+
+def daily_status(obs: pd.Timestamp, now: pd.Timestamp, lag_bd: int, ccy: Optional[str] = None) -> str:
+    """FRESH: has the latest expected observation. DELAYED: within the source's normal publication lag
+    (counted in source business days). STALE: older than that."""
+    exp = expected_obs(now, ccy)
+    o = pd.Timestamp(obs.date())
+    if o >= exp:
+        return "FRESH"
+    return "DELAYED" if o >= pd.Timestamp((exp - lag_bd * source_bday(ccy)).date()) else "STALE"
+
+
+def daily_stale(obs: pd.Timestamp, now: pd.Timestamp, lag_bd: int, ccy: Optional[str] = None) -> bool:
+    return daily_status(obs, now, lag_bd, ccy) == "STALE"
+
+
+def cot_published(report: pd.Timestamp) -> pd.Timestamp:
+    """CFTC: positions as of Tuesday, released Friday 15:30 ET. Each US federal holiday Wed–Fri of that week
+    delays the release by one business day (Thanksgiving week -> Monday)."""
+    rep = pd.Timestamp(report.date())
+    days = [rep + pd.Timedelta(days=k) for k in range(1, 4)]
+    delay = sum(1 for d in days if d.date() in _CAL["USD"](d.year))
+    return pd.Timestamp((rep + pd.Timedelta(days=3) + delay * source_bday("USD")).date())
 
 
 def monthly_stale(ref: pd.Timestamp, now: pd.Timestamp, months: int = 2) -> bool:
@@ -372,67 +553,86 @@ class MacroBuild:
 
 
 def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
+    """Fetch, validate and grade every macro input. Each audit row carries the data-quality status and whether
+    it is scored (`use`); scores and signals are computed elsewhere and only from rows with use=True."""
     audit, fetches = [], []
     manual = load_manual(data_dir / "manual.json")
     decisions = load_decisions(data_dir / "cb_decisions.csv")
     cur: dict[str, CurrencyInputs] = {}
     y5: dict[str, Optional[float]] = {}
+    naive_now = now.tz_convert("UTC").tz_localize(None)
 
-    def row(ccy, factor, value, ref, status, source, note=""):
-        audit.append({"ccy": ccy, "factor": factor, "value": value, "ref": ref, "status": status,
-                      "source": source, "note": note})
+    def row(ccy, factor, value, obs, status, source, note="", released=None, f: Optional[Fetch] = None):
+        notes = [n for n in ([note] + (f.notes if f else [])) if n]
+        audit.append({"ccy": ccy, "factor": factor, "value": value, "obs": obs, "released": released,
+                      "status": status, "use": status in USABLE, "source": source, "note": "; ".join(notes),
+                      "fetched": f.fetched_at if f else None,
+                      "url": (f.trace[-1]["url"] if f and f.trace else None),
+                      "sha256": (f.trace[-1]["sha256"] if f and f.trace else None)})
+
+    def failed(ccy, factor, src, f: Fetch, why=None):
+        row(ccy, factor, None, None, f.status if not f.ok else "MISSING", src, why or f.error or "", f=f)
 
     for c in CURRENCIES:
         x = CurrencyInputs()
-        # F-CB: latest decision from cb_decisions.csv (maintained per meeting), hold-bias manual (default 0)
-        dc = decisions[(decisions["currency"] == c) & (decisions["meeting_date"] <= now.tz_localize(None))]
+        # F-CB: latest decision (announcement date) from cb_decisions.csv; hold-bias stays unclassified (0)
+        # until reviewed — the CB policy module (LLM proposal + your approval) will fill it.
+        dc = decisions[(decisions["currency"] == c) & (decisions["meeting_date"] <= naive_now)]
         if len(dc):
             last = dc.sort_values("meeting_date").iloc[-1]
             x.cb_decision = str(last["decision"]).strip().lower()
-            x.cb_hold_bias = int((manual.get("hold_bias") or {}).get(c, 0) or 0)
-            row(c, "F-CB", f"{x.cb_decision} (bias {x.cb_hold_bias:+d})", str(last["meeting_date"].date()), "A",
-                "cb_decisions.csv", "hold-bias not reviewed" if x.cb_decision == "hold" and c not in (manual.get("hold_bias") or {}) else "")
+            hb = manual.get("hold_bias") or {}
+            x.cb_hold_bias = int(hb.get(c, 0) or 0)
+            row(c, "F-CB", f"{x.cb_decision} (bias {x.cb_hold_bias:+d})", str(last["meeting_date"].date()), "FRESH",
+                "cb_decisions.csv (manual)", "hold-bias unclassified → 0" if x.cb_decision == "hold" and c not in hb else "",
+                released=str(last["meeting_date"].date()))
         else:
-            row(c, "F-CB", None, None, "MISSING", "cb_decisions.csv")
+            row(c, "F-CB", None, None, "MISSING", "cb_decisions.csv", "no decision on file")
         # F-2Y
         src, fn = Y2_FETCHERS[c]
-        f = run(f"2Y {c}", src, fn)
+        f = run(f"2Y {c}", src, fn, kind="y2", now=now)
         fetches.append(f)
         if f.ok and len(f.series) >= 21:
-            s = f.series.dropna()
-            stale = daily_stale(s.index[-1], now, LAG_BD[c])
+            s = f.series
+            st_ = daily_status(s.index[-1], now, LAG_BD[c], c)
             ch20 = round((s.iloc[-1] - s.iloc[-21]) * 100, 1)
             ch5 = round((s.iloc[-1] - s.iloc[-6]) * 100, 1)
+            stale = st_ not in USABLE
             x.y2_change_20d_bp = Obs(ch20, "A", stale, str(s.index[-1].date()), src)
             y5[c] = None if stale else ch5
-            row(c, "F-2Y", f"{s.iloc[-1]:.3f}% · 20D {ch20:+.1f}bp · 5D {ch5:+.1f}bp", str(s.index[-1].date()),
-                "STALE" if stale else "A", src)
+            row(c, "F-2Y", f"{s.iloc[-1]:.3f}% · 20D {ch20:+.1f}bp · 5D {ch5:+.1f}bp", str(s.index[-1].date()), st_, src,
+                f"expected {expected_obs(now, c).date()}, lag {LAG_BD[c]}bd" if st_ != "FRESH" else "", f=f)
         else:
             y5[c] = None
-            row(c, "F-2Y", None, None, "MISSING", src, f.error or "fewer than 21 observations")
+            failed(c, "F-2Y", src, f, None if not f.ok else "fewer than 21 observations")
         # F-INF
         mo = (manual.get("cpi") or {}).get(c)
         if c in CPI_FETCHERS:
             src, fn = CPI_FETCHERS[c]
-            f = run(f"CPI {c}", src, fn)
+            f = run(f"CPI {c}", src, fn, kind="cpi", now=now)
             fetches.append(f)
             if f.ok and len(f.series) >= 2:
                 s = f.series
-                rel = s.attrs.get("latest_release", s.index[-1])
+                rel = pd.Timestamp(s.attrs.get("latest_release", s.index[-1]))
                 stale = monthly_stale(rel, now)
+                gap = rel > s.index[-1]
+                st_ = "STALE" if stale else ("KNOWN_GAP" if gap else "FRESH")
                 x.cpi_latest = Obs(float(s.iloc[-1]), "A", stale, str(s.index[-1].date())[:7], src)
                 x.cpi_prior = Obs(float(s.iloc[-2]), "A", stale, str(s.index[-2].date())[:7], src)
-                gap = "" if rel == s.index[-1] else f"latest release {str(rel.date())[:7]} has no YoY (base month unpublished)"
-                row(c, "F-INF", f"{s.iloc[-1]:.1f}% (prior {s.iloc[-2]:.1f}%)", str(s.index[-1].date())[:7],
-                    "STALE" if stale else "A", src + (f" {s.attrs['dataset']}" if "dataset" in s.attrs else ""), gap)
+                note = (f"{str(rel.date())[:7]} released but its YoY needs a base month that was never published; "
+                        f"latest valid YoY {str(s.index[-1].date())[:7]} used, nothing imputed") if gap else ""
+                row(c, "F-INF", f"{s.iloc[-1]:.1f}% (prior {s.iloc[-2]:.1f}%)", str(s.index[-1].date())[:7], st_,
+                    src + (f" {s.attrs['dataset']}" if "dataset" in s.attrs else ""), note,
+                    released=str(rel.date())[:7], f=f)
             else:
-                row(c, "F-INF", None, None, "MISSING", src, f.error)
+                failed(c, "F-INF", src, f, None if not f.ok else "fewer than 2 observations")
         elif mo:
             ref = pd.Timestamp(mo["ref"] + "-01")
             stale = monthly_stale(ref, now)
             x.cpi_latest = Obs(float(mo["latest"]), "A", stale, mo["ref"], "manual")
             x.cpi_prior = Obs(float(mo["prior"]), "A", stale, mo["ref"], "manual")
-            row(c, "F-INF", f"{mo['latest']}% (prior {mo['prior']}%)", mo["ref"], "STALE" if stale else "A", "manual.json")
+            row(c, "F-INF", f"{mo['latest']}% (prior {mo['prior']}%)", mo["ref"], "STALE" if stale else "FRESH",
+                "manual.json")
         else:
             row(c, "F-INF", None, None, "MISSING", "manual.json", "enter CPI in data/manual.json")
         # F-GRO (manual PMI)
@@ -441,35 +641,35 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
             ref = pd.Timestamp(pm["ref"] + "-01")
             stale = monthly_stale(ref, now)
             x.pmi = Obs(float(pm["value"]), "A", stale, pm["ref"], pm.get("source", "manual"))
-            row(c, "F-GRO", pm["value"], pm["ref"], "STALE" if stale else "A", pm.get("source", "manual.json"))
+            row(c, "F-GRO", pm["value"], pm["ref"], "STALE" if stale else "FRESH", "manual.json · " + pm.get("source", ""))
         else:
             row(c, "F-GRO", None, None, "MISSING", "manual.json", "enter PMI in data/manual.json")
-        # F-POS
-        f = run(f"COT {c}", "CFTC legacy futures-only", lambda c=c: cot(c), code=COT_CODES[c])
+        # F-POS: positions as of Tuesday (obs) vs publication Friday (released)
+        f = run(f"COT {c}", "CFTC legacy futures-only", lambda c=c: cot(c), kind="cot", now=now, code=COT_CODES[c])
         fetches.append(f)
         if f.ok and len(f.series) >= 52:
             s = f.series
             pct = round(percentile_midrank(s), 1)
-            avail = s.index[-1] + pd.Timedelta(days=3, hours=21, minutes=30)  # Fri 15:30 ET ≈ 21:30 Berlin
-            stale = (now.tz_localize(None) - avail) > pd.Timedelta(days=8)
+            pub = cot_published(s.index[-1])
+            stale = (naive_now - (pub + pd.Timedelta(hours=21, minutes=30))) > pd.Timedelta(days=8)
             x.cot_pct = Obs(pct, "A", stale, str(s.index[-1].date()), "CFTC")
-            row(c, "F-POS", f"net {s.iloc[-1]:,.0f} · pct {pct}", str(s.index[-1].date()), "STALE" if stale else "A",
-                f"CFTC {COT_CODES[c]}", f"{min(len(s), 156)} weeks")
+            row(c, "F-POS", f"net {s.iloc[-1]:,.0f} · pct {pct}", str(s.index[-1].date()), "STALE" if stale else "FRESH",
+                f"CFTC {COT_CODES[c]}", f"{min(len(s), 156)} weeks", released=str(pub.date()), f=f)
         else:
-            row(c, "F-POS", None, None, "MISSING", f"CFTC {COT_CODES[c]}", f.error or "fewer than 52 weeks")
+            failed(c, "F-POS", f"CFTC {COT_CODES[c]}", f, None if not f.ok else "fewer than 52 weeks")
         cur[c] = x
 
     # F-RSK
-    f = run("VIX", "Cboe VIX history", vix)
+    f = run("VIX", "Cboe VIX history", vix, kind="vix", now=now)
     fetches.append(f)
     vclose = vchg = None
     if f.ok and len(f.series) >= 6:
         s = f.series
-        stale = daily_stale(s.index[-1], now, LAG_BD["VIX"])
-        if not stale:
+        st_ = daily_status(s.index[-1], now, LAG_BD["VIX"], "VIX")
+        if st_ in USABLE:
             vclose, vchg = float(s.iloc[-1]), round(float(s.iloc[-1] - s.iloc[-6]), 2)
-        row("ALL", "F-RSK", f"VIX {s.iloc[-1]:.2f} · 5D {s.iloc[-1] - s.iloc[-6]:+.2f}", str(s.index[-1].date()),
-            "STALE" if stale else "A", "Cboe")
+        row("ALL", "F-RSK", f"VIX {s.iloc[-1]:.2f} · 5D {s.iloc[-1] - s.iloc[-6]:+.2f}", str(s.index[-1].date()), st_,
+            "Cboe", f=f)
     else:
-        row("ALL", "F-RSK", None, None, "MISSING", "Cboe", f.error)
+        failed("ALL", "F-RSK", "Cboe", f, None if not f.ok else "fewer than 6 observations")
     return MacroBuild(cur, y5, vclose, vchg, audit, fetches)

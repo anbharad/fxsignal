@@ -204,16 +204,20 @@ if now.tz_convert("America/New_York").dayofweek == 5 or (now.tz_convert("America
     st.info("FX market is closed (Fri 17:00 – Sun 17:00 New York). Signals resume Monday; data below is from Friday.")
 
 if LIVE:
-    blocked = sorted({r["ccy"] for r in mb.audit if r["status"] != "A" and r["ccy"] != "ALL"})
-    vix_bad = any(r["ccy"] == "ALL" and r["status"] != "A" for r in mb.audit)
-    with st.expander(f"Macro check — blocked: {', '.join(blocked) or 'none'}{' · VIX missing (all blocked)' if vix_bad else ''}",
+    blocked = sorted({r["ccy"] for r in mb.audit if not r["use"] and r["ccy"] != "ALL"})
+    vix_bad = any(r["ccy"] == "ALL" and not r["use"] for r in mb.audit)
+    with st.expander(f"Data quality — blocked: {', '.join(blocked) or 'none'}{' · VIX unusable (all blocked)' if vix_bad else ''}",
                      expanded=bool(blocked) or vix_bad):
-        st.caption("A = actual & fresh (scored) · STALE / MISSING = not scored → that currency is DATA BLOCKED. "
-                   "Manual inputs live in data/manual.json and data/cb_decisions.csv.")
+        st.caption("Data quality only — not a score, not a signal. Scored: FRESH · DELAYED (within normal publication "
+                   "lag) · KNOWN_GAP (official gap, latest valid value used, nothing imputed). Blocked → currency DATA "
+                   "BLOCKED: STALE · MISSING · SOURCE_ERROR (site/HTTP) · SCHEMA_CHANGED (source format changed) · "
+                   "INVALID (failed unit/range/date checks). obs = period the value describes, released = when published.")
         aud = pd.DataFrame(mb.audit)
-        aud["_ok"] = aud["status"].eq("A")
-        aud = aud.sort_values(["_ok", "ccy"], kind="stable").drop(columns="_ok")   # problems first
-        st.dataframe(aud, hide_index=True, width="stretch",
+        aud = aud.sort_values(["use", "ccy"], kind="stable")   # problems first
+        cols = ["ccy", "factor", "status", "value", "obs", "released", "source", "note"]
+        if st.toggle("Show provenance (URL, fetch time, response hash)", value=False):
+            cols += ["fetched", "url", "sha256"]
+        st.dataframe(aud[cols], hide_index=True, width="stretch",
                      column_config={"note": st.column_config.TextColumn(width="large")})
 
 with st.expander("Data check (candles received per pair)"):

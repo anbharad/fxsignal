@@ -105,11 +105,11 @@ def test_build_end_to_end(monkeypatch, tmp_path):
         (tmp_path / f).write_text((data / f).read_text())
     mb = md.build(pd.Timestamp("2026-12-07 05:45", tz="UTC"), tmp_path)
     by = {(r["ccy"], r["factor"]): r for r in mb.audit}
-    assert all(r["status"] == "A" for r in mb.audit), [r for r in mb.audit if r["status"] != "A"]
+    assert all(r["use"] and r["status"] == "FRESH" for r in mb.audit), [r for r in mb.audit if r["status"] != "FRESH"]
     assert mb.currencies["GBP"].cb_decision == "hike" and mb.currencies["USD"].cb_decision == "hold"
     assert mb.currencies["JPY"].cpi_latest.value == 2.3                   # manual JPY CPI
     assert mb.currencies["EUR"].y2_change_20d_bp.value == pytest.approx(round((y.iloc[-1] - y.iloc[-21]) * 100, 1))
-    assert by[("ALL", "F-RSK")]["status"] == "A" and mb.vix_close == pytest.approx(15.0)
+    assert by[("ALL", "F-RSK")]["status"] == "FRESH" and mb.vix_close == pytest.approx(15.0)
     from fxsignal.macro import score_currency, vix_regime
     reg = vix_regime(mb.vix_close, mb.vix_5d_change)
     assert all(not score_currency(c, x, reg).blocked for c, x in mb.currencies.items())
@@ -128,3 +128,4 @@ def test_failed_fetch_is_missing_not_zero(monkeypatch, tmp_path):
     assert mb.vix_close is None
     assert all(x.y2_change_20d_bp is None for x in mb.currencies.values())
     assert any("source down" in (r["note"] or "") for r in mb.audit)
+    assert all(r["status"] == "SOURCE_ERROR" and not r["use"] for r in mb.audit if r["factor"] in ("F-2Y", "F-POS", "F-RSK"))
