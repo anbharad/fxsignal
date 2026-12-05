@@ -133,6 +133,7 @@ def objectives(f: DayFrames, d: date, t: pd.Timestamp, after_13: bool) -> list[L
 
 def nearest_objective(f: DayFrames, d: date, t: pd.Timestamp, ref_price: float, after_13: bool) -> Level | None:
     """Nearest unswept objective strictly above ref_price, registered at t (spec §12A)."""
+    kinds = P.get("X_objective_kinds")       # research-only override (Phase 0A variants); None = spec §12A
     cands = [o for o in objectives(f, d, t, after_13)
-             if o.price > ref_price and untouched_high(f.m15, o, t)]
+             if o.price > ref_price and untouched_high(f.m15, o, t) and (kinds is None or o.kind in kinds)]
     return min(cands, key=lambda o: o.price) if cands else None

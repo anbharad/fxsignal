@@ -1,0 +1,65 @@
+name: Phase 0A variants (dev 2021-2023)
+
+# Manual trigger. Runs the pre-registered research variants (fxsignal/variants.py) in parallel:
+# one job per (variant, pair) + one job for the price-only daily gates. Results -> branch results-phase0a.
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: "JSON list of variants"
+        default: '["A","B","C","D"]'
+
+permissions:
+  contents: write
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy pyarrow holidays requests
+      - run: |
+          git fetch -q --depth=1 origin data-dukascopy && mkdir -p data && git archive FETCH_HEAD m5 | tar -x -C data
+          python tools/phase0a.py --m5 data/m5 --out out --gates-only --workers 4
+      - uses: actions/upload-artifact@v4
+        with: { name: gates, path: out/ }
+
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJson(inputs.variants) }}
+        pair: ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "EUR/CHF", "EUR/AUD"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy pyarrow holidays requests
+      - run: |
+          git fetch -q --depth=1 origin data-dukascopy && mkdir -p data && git archive FETCH_HEAD m5 | tar -x -C data
+          python tools/phase0a.py --m5 data/m5 --out out --variant ${{ matrix.variant }} --pairs "${{ matrix.pair }}" --workers 1
+      - id: tag
+        run: echo "t=$(echo '${{ matrix.variant }}-${{ matrix.pair }}' | tr -d '/')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: "setups-${{ steps.tag.outputs.t }}", path: out/ }
+
+  collect:
+    needs: [gates, replay]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art, merge-multiple: true }
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan results-phase0a
+          mkdir -p out && cp ../art/* out/ && ls -la out
+          git add out && git commit -q -m "Phase 0A variants ${{ inputs.variants }} @ ${{ github.sha }}"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin results-phase0a

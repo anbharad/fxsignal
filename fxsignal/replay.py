@@ -152,13 +152,23 @@ def simulate(m5: pd.DataFrame, direction: int, order_time: pd.Timestamp, sl: flo
         last = path.iloc[-1]
         exit_px, exit_t, how = (last["bid_close"] if direction > 0 else last["ask_close"]), path.index[-1], "DATA_END"
     r_mult = (exit_px - entry) * direction / risk
+    held = path[path.index <= exit_t]
+    day = path[path.index < hard_exit]
+    def exc(df):
+        if df.empty:
+            return None, None
+        if direction > 0:
+            return (df["bid_high"].max() - entry) / risk, (entry - df["bid_low"].min()) / risk
+        return (entry - df["ask_low"].min()) / risk, (df["ask_high"].max() - entry) / risk
+    mfe, mae = exc(held)
+    mfe_day, mae_day = exc(day)
     return {"entry": float(entry), "exit": float(exit_px), "exit_time": exit_t, "exit_how": how, "r": float(r_mult),
-            "risk_price": float(risk)}
+            "risk_price": float(risk), "mfe_r": mfe, "mae_r": mae, "mfe_day_r": mfe_day, "mae_day_r": mae_day}
 
 
 # ------------------------------------------------------------------ one pair-day-direction
 
-def run_one(pair: str, d: date, direction: int, hist: dict[str, Hist], slip_pips: float = 0.0) -> list[dict]:
+def run_one(pair: str, d: date, direction: int, hist: dict[str, Hist], slip_pips: Optional[float] = None) -> list[dict]:
     hard_exit = berlin_dt(d, P["P12_hard_exit"])
     now = hard_exit
     data = {p: h.window(now + pd.Timedelta(minutes=5)) for p, h in hist.items()}
@@ -175,20 +185,32 @@ def run_one(pair: str, d: date, direction: int, hist: dict[str, Hist], slip_pips
     check = make_check(pair, direction, "A", acc, [], quote, median_spread_from_m5(data), conv_to_eur(data, now),
                        Instrument())
     setups = Engine(pair, d, data[pair].frames(now, direction < 0), check, now).run()
+    if slip_pips is None:
+        slip_pips = P["P32_slippage_pips"].get(pair, 0.5)
     rows = []
     for s in setups:
         reason = next((e.get("reason") for e in reversed(s.log) if e.get("reason")), None)
+        states = [e["to"] for e in s.log]
+        ev = s.ev
+        obj = ev.get("objective")
         row = {"pair": pair, "date": d, "direction": direction, "setup_id": s.setup_id, "state": s.state,
-               "code": s.code, "reason": reason, "window_start": s.window[1], "pool": s.ev.get("pool"),
-               "opp_sweep": bool(reason and reason.startswith("opposite-side sweep")),
-               "rr": s.ev.get("rr"), "entry_grade": s.ev.get("entry_grade"), "order_time": None}
-        if s.state == EXECUTABLE:
+               "code": s.code, "reason": reason, "window_start": s.window[1], "scan_open": s.window[0],
+               "pool": ev.get("pool"), "opp_sweep": bool(reason and reason.startswith("opposite-side sweep")),
+               "reached": "RETEST" if "RETEST ACTIVE" in states else "TRIGGER" if "TRIGGER CONFIRMED" in states
+               else "BOS" if ev.get("bos_time") is not None else "SWEEP" if ev.get("pool") else "NONE",
+               "sweep_time": ev.get("sweep_time"), "bos_time": ev.get("bos_time"), "touch_time": ev.get("touch_time"),
+               "conf_time": ev.get("conf_time"), "end_time": s.log[-1]["time"],
+               "disp_body_atr": ev.get("displacement_body_atr"), "fvg_size_atr": ev.get("fvg_size_atr"),
+               "retest_depth_pct": ev.get("retest_depth_pct"), "objective_kind": obj[0] if obj else None,
+               "rr": ev.get("rr"), "entry_grade": ev.get("entry_grade"), "stop_pips": ev.get("stop_pips"),
+               "sl_floor": ev.get("sl_floor_applied"), "spread": ev.get("spread"), "order_time": None,
+               "hypothetical": False}
+        if s.state == EXECUTABLE or (s.state == "REJECTED" and ev.get("sl") is not None and ev.get("tp") is not None):
             ot = s.log[-1].get("order_time") or s.log[-1]["time"]
-            sl_l, tp_l = s.ev["sl"], s.ev["tp"]
+            sl_l, tp_l = ev["sl"], ev["tp"]
             sl, tp = (sl_l, tp_l) if direction > 0 else (-sl_l, -tp_l)
-            slip = slip_pips * pip_size(pair)
-            tr = simulate(hist[pair].m5, direction, ot, sl, tp, hard_exit, slip)
-            row.update(order_time=ot, sl=sl, tp=tp, stop_pips=s.ev.get("stop_pips"), **(tr or {}))
+            tr = simulate(hist[pair].m5, direction, ot, sl, tp, hard_exit, slip_pips * pip_size(pair))
+            row.update(order_time=ot, sl=sl, tp=tp, hypothetical=s.state != EXECUTABLE, **(tr or {}))
         rows.append(row)
     return rows
 
