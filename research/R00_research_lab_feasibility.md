@@ -21,7 +21,7 @@ fundamentals, momentum, carry and value, held for weeks to months across many cu
 
 | # | Paper | Core finding | Data needed | Reproducibility | G10 / retail relevance |
 |---|---|---|---|---|---|
-| 1 | De Zwart et al. (2009) — fundamental + technical info, EM currencies | Combining fundamental and technical signals adds economic value in emerging currencies *(to verify details)* | EM spot/forward, macro | Adapted at best (EM data; not on Capital.com for many EM pairs) | Low: EM-focused |
+| 1 | De Zwart et al. (2009) — fundamental + technical info | EM: combination adds value; **developed controls (= our G9): fundamental Sharpe 1.02, technical ≈ 0.2 (insignificant)** — see 2a | Short rates, CPI, GDP, daily spot | **Approximately reproducible** (fully specified) | **High** for the fundamental part |
 | 2 | **Dahlquist & Hasseltoft (2020, JFE)** — Economic momentum | Long strong / short weak economic-trend currencies: Sharpe **0.70**, 1976–2017; alpha vs carry/momentum/value; subsumes carry alpha | IP, retail sales, unemployment, CPI, PPI (monthly), spot + forwards | **Approximately reproducible** (vintages missing) | **High** — monthly, G10, low turnover |
 | 3 | **Menkhoff, Sarno, Schmeling, Schrimpf (2012, JFE)** — Currency momentum | Winner–loser spread up to ~10% p.a.; 48 currencies 1976–2010; partly explained by transaction costs; strong limits to arbitrage | Spot + forwards (excess returns) | **Approximately reproducible** (forwards → CIP from short rates) | Medium: weaker in developed currencies *(to verify magnitude)* |
 | 4 | Out-of-sample EM predictability: fundamentals vs technical (2019) *(authors to verify)* | Compares fundamental vs technical forecasts in EM | EM macro + prices | Not reproducible until paper identified | Low |
