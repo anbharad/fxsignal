@@ -1,0 +1,135 @@
+{
+ "rate_USD": {
+  "source": "FRED DFEDTARU",
+  "n": 6564,
+  "first": "2008-12-16",
+  "last": "2026-12-05",
+  "errors": []
+ },
+ "rate_EUR": {
+  "source": "ECB DFR",
+  "n": 18,
+  "first": "2012-07-11",
+  "last": "2023-09-20",
+  "errors": []
+ },
+ "rate_GBP": {
+  "source": "BoE IUDBEDR",
+  "n": 3030,
+  "first": "2012-01-03",
+  "last": "2023-12-29",
+  "errors": []
+ },
+ "rate_AUD": {
+  "source": "RBA F1 FIRMMCRTD",
+  "n": 4031,
+  "first": "2011-01-04",
+  "last": "2026-12-03",
+  "errors": []
+ },
+ "rate_JPY": {
+  "source": "hand table (BoJ)",
+  "n": 3130,
+  "first": "2012-01-02",
+  "last": "2023-12-29",
+  "errors": []
+ },
+ "rate_CHF": {
+  "source": "hand table (SNB)",
+  "n": 3130,
+  "first": "2012-01-02",
+  "last": "2023-12-29",
+  "errors": []
+ },
+ "cpi_USD": {
+  "source": "FRED/BLS CPI-U NSA",
+  "n": 144,
+  "first": "2012-01-01",
+  "last": "2023-12-01",
+  "errors": []
+ },
+ "cpi_EUR": {
+  "source": "Eurostat HICP",
+  "n": 180,
+  "first": "2011-01-01",
+  "last": "2025-12-01",
+  "errors": []
+ },
+ "cpi_GBP": {
+  "source": "ONS D7G7",
+  "n": 454,
+  "first": "1989-01-01",
+  "last": "2026-10-01",
+  "errors": []
+ },
+ "cpi_CHF": {
+  "source": "SNB plkopr",
+  "n": 1258,
+  "first": "1922-01-01",
+  "last": "2026-10-01",
+  "errors": []
+ },
+ "cpi_JPY": {
+  "source": "best of FRED/OECD",
+  "n": 189,
+  "first": "2011-01-01",
+  "last": "2026-09-01",
+  "errors": []
+ },
+ "cpi_AUD_q": {
+  "source": "RBA G1 GCPIAGYP",
+  "n": 414,
+  "first": "1923-06-01",
+  "last": "2026-09-01",
+  "errors": []
+ },
+ "vix": {
+  "source": "Cboe",
+  "n": 9331,
+  "first": "1990-01-02",
+  "last": "2026-12-04",
+  "errors": []
+ },
+ "cot_EUR": {
+  "source": "CFTC",
+  "n": 782,
+  "first": "2009-01-06",
+  "last": "2023-12-26",
+  "errors": []
+ },
+ "cot_GBP": {
+  "source": "CFTC",
+  "n": 782,
+  "first": "2009-01-06",
+  "last": "2023-12-26",
+  "errors": []
+ },
+ "cot_JPY": {
+  "source": "CFTC",
+  "n": 782,
+  "first": "2009-01-06",
+  "last": "2023-12-26",
+  "errors": []
+ },
+ "cot_CHF": {
+  "source": "CFTC",
+  "n": 782,
+  "first": "2009-01-06",
+  "last": "2023-12-26",
+  "errors": []
+ },
+ "cot_AUD": {
+  "source": "CFTC",
+  "n": 782,
+  "first": "2009-01-06",
+  "last": "2023-12-26",
+  "errors": []
+ },
+ "cot_USD": {
+  "source": "CFTC",
+  "n": 782,
+  "first": "2009-01-06",
+  "last": "2023-12-26",
+  "errors": []
+ }
+}
