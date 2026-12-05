@@ -156,6 +156,12 @@ def connection_check():
                 st.error(f"{label} ({kind}): {str(e)[:160]}")
 
 
+@st.cache_data(ttl=3 * 3600, show_spinner="Fetching macro data from official sources…")
+def live_macro(hour_key: str):
+    from fxsignal.macrodata import build
+    return build(pd.Timestamp.now(tz="UTC"), DATA)
+
+
 def demo_macro() -> MacroInputs:
     def mk(**kw):
         base = dict(cb_decision="hold", y2_change_20d_bp=Obs(0.0), cpi_latest=Obs(2.0), cpi_prior=Obs(2.0),
@@ -181,7 +187,8 @@ if LIVE:
         else:
             connection_check()
         st.stop()
-    macro = load_macro(DATA / "macro.json")
+    mb = live_macro(now.strftime("%Y-%m-%d %H"))
+    macro = MacroInputs(mb.currencies, mb.y2_change_5d_bp, mb.vix_close, mb.vix_5d_change)
     events, holidays = load_events(DATA / "events.csv"), load_holidays(DATA / "holidays.csv")
 else:
     from fxsignal.synth import demo_data
@@ -195,6 +202,15 @@ st.write(f"Evaluation time: **{now.tz_convert(BERLIN):%a %d %b %Y %H:%M:%S} Berl
 if now.tz_convert("America/New_York").dayofweek == 5 or (now.tz_convert("America/New_York").dayofweek == 4 and now.tz_convert("America/New_York").hour >= 17) \
         or (now.tz_convert("America/New_York").dayofweek == 6 and now.tz_convert("America/New_York").hour < 17):
     st.info("FX market is closed (Fri 17:00 – Sun 17:00 New York). Signals resume Monday; data below is from Friday.")
+
+if LIVE:
+    blocked = sorted({r["ccy"] for r in mb.audit if r["status"] != "A" and r["ccy"] != "ALL"})
+    vix_bad = any(r["ccy"] == "ALL" and r["status"] != "A" for r in mb.audit)
+    with st.expander(f"Macro check — blocked: {', '.join(blocked) or 'none'}{' · VIX missing (all blocked)' if vix_bad else ''}",
+                     expanded=bool(blocked) or vix_bad):
+        st.caption("A = actual & fresh (scored) · STALE / MISSING = not scored → that currency is DATA BLOCKED. "
+                   "Manual inputs live in data/manual.json and data/cb_decisions.csv.")
+        st.dataframe(pd.DataFrame(mb.audit), hide_index=True, width="stretch")
 
 with st.expander("Data check (candles received per pair)"):
     rows = []

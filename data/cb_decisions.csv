@@ -1,0 +1,12 @@
+# Latest central-bank decisions (F-CB). One row per meeting; the app uses the most recent row per currency.
+# decision: hike | hold | cut. Update after each meeting (later: proposed automatically by the LLM statement module).
+# Next meetings (verify): RBA 8 Dec 2026, Fed 9 Dec 2026, BoE 17 Dec 2026, BoJ 17-18 Dec 2026, SNB and ECB December 2026.
+currency,bank,meeting_date,decision,rate_after,source
+USD,Fed,2026-09-16,hike,3.75-4.00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm
+USD,Fed,2026-10-28,hold,3.75-4.00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+EUR,ECB,2026-09-10,hike,2.50,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html
+EUR,ECB,2026-10-29,hold,2.50,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html
+GBP,BoE,2026-11-05,hike,4.00,https://www.bankofengland.co.uk/monetary-policy-report/2026/november-2026
+JPY,BoJ,2026-10-30,hold,1.25,https://www.boj.or.jp/en/mopo/mpmdeci/index.htm
+CHF,SNB,2026-09-24,hold,0.00,https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924
+AUD,RBA,2026-11-03,hike,4.85,https://www.rba.gov.au/media-releases/

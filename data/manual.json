@@ -1,0 +1,16 @@
+{
+  "_help": "Manual macro inputs. PMI: latest released composite (AUD = average of AU composite and China NBS manufacturing, computed below). Replace flash with final when published. hold_bias: +1/0/-1 after reading a HOLD statement; leave a currency out if not reviewed (counts as 0). cpi: only for currencies without an automatic source (JPY).",
+  "updated": "2026-12-05",
+  "pmi": {
+    "USD": {"value": 54.6, "ref": "2026-11", "source": "S&P Global US composite (flash; final due 3 Dec)"},
+    "EUR": {"value": 51.7, "ref": "2026-11", "source": "HCOB eurozone composite (flash)"},
+    "GBP": {"value": 52.3, "ref": "2026-11", "source": "S&P Global UK composite (flash)"},
+    "JPY": {"value": 51.5, "ref": "2026-11", "source": "S&P Global Japan composite (flash)"},
+    "CHF": {"value": 56.7, "ref": "2026-11", "source": "procure.ch/UBS manufacturing only (no Swiss composite exists; open decision)"},
+    "AUD": {"value": 47.75, "ref": "2026-11", "source": "avg of AU composite 46.1 (flash) and China NBS mfg 49.4"}
+  },
+  "cpi": {
+    "JPY": {"latest": 2.3, "prior": 2.1, "ref": "2026-10", "source": "Statistics Bureau of Japan, 2025-base, released 20 Nov 2026"}
+  },
+  "hold_bias": {}
+}
