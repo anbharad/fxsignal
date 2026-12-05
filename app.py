@@ -19,7 +19,7 @@ st.set_page_config(page_title="v11.1 Signals", layout="wide")
 DATA = Path(__file__).parent / "data"
 def cap_secrets():
     """[capital] section; a [capital.com] header is TOML for capital -> com, so accept that too."""
-    c = cap_secrets()
+    c = st.secrets["capital"]
     if "api_key" not in c and "com" in c:
         c = c["com"]
     return c
