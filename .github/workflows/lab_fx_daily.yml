@@ -1,0 +1,37 @@
+name: Research Lab daily FX (Dukascopy d1 bid/ask, 2004-2023)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: { pair: [EURUSD, GBPUSD, AUDUSD, USDJPY, USDCHF] }
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: |
+          set -e
+          P=$(echo ${{ matrix.pair }} | tr 'A-Z' 'a-z'); mkdir -p out/fx
+          for side in bid ask; do
+            npx --yes dukascopy-node@1 -i $P -from 2004-01-01 -to 2024-01-01 -t d1 -p $side -v -f csv \
+              -dir out/fx -fn "$P-d1-$side" -bs 10 -bp 1000 -r 5 -s
+          done
+          ls -la out/fx; head -3 out/fx/*bid.csv
+      - uses: actions/upload-artifact@v4
+        with: { name: fx-${{ matrix.pair }}, path: out/fx/ }
+  commit:
+    needs: dl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out/fx, merge-multiple: true }
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-lab-fx
+          cp -r ../out ./out && git add out && git commit -q -m "daily FX d1 bid/ask 2004-2023"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-lab-fx
