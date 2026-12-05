@@ -1,0 +1,59 @@
+name: v10-R forward prediction journal
+# Weekdays ~06:50 Berlin (two UTC slots cover CET/CEST; the script enforces the 06:40–07:40 Berlin window).
+on:
+  schedule:
+    - cron: "50 4 * * 1-5"
+    - cron: "50 5 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "record even outside the cutoff window / if already recorded today"
+        default: "false"
+permissions:
+  contents: write
+concurrency:
+  group: v10r-journal
+  cancel-in-progress: false
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: H1 prices (journal start - 45 days .. tomorrow)
+        run: |
+          set -e
+          START=$(python -c "import pandas as pd,os;p='data/journal/v10r_predictions.csv';s=pd.read_csv(p).ts_utc.min() if os.path.exists(p) else pd.Timestamp.now(tz='UTC');print((pd.Timestamp(s)-pd.Timedelta(days=45)).strftime('%Y-%m-%d'))")
+          END=$(date -u -d tomorrow +%Y-%m-%d)
+          mkdir -p h1
+          for P in eurusd gbpusd audusd usdjpy usdchf; do
+            for side in bid ask; do
+              npx --yes dukascopy-node@1 -i $P -from $START -to $END -t h1 -p $side -v -f csv -dir h1 -fn "$P-h1-$side" -bs 10 -bp 500 -r 3 -s
+            done
+          done
+          ls -la h1
+      - name: Record (frozen models) and evaluate matured outcomes
+        env:
+          BLS_KEY: ${{ secrets.BLS_KEY }}
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then F="--force"; else F=""; fi
+          python tools/v10r_journal.py record h1 $F
+          python tools/v10r_journal.py evaluate h1
+      - name: Commit journal to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/journal || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "v10-R journal $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
