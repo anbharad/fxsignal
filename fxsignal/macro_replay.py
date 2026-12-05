@@ -107,7 +107,8 @@ def plan_day(d: date, hist: dict, mh: MacroHistory) -> dict:
 
 # ------------------------------------------------------------------ E5: swing on the macro plan
 
-def run_swing(px: dict, plans: list[dict], rates: pd.DataFrame, fee_pa: float = 0.015, random_dirs: dict | None = None):
+def run_swing(px: dict, plans: list[dict], rates: pd.DataFrame, fee_pa: float = 0.015, random_dirs: dict | None = None,
+              keep_tiers: tuple = ("A", "A+")):
     """Pre-registered E5. px: pair -> swing.PairSeries. plans: output of plan_day for consecutive days.
     random_dirs: {(date, pair): dir} for the matched random baseline (exits keep the macro timing)."""
     from .params import pip_size
@@ -158,7 +159,7 @@ def run_swing(px: dict, plans: list[dict], rates: pd.DataFrame, fee_pa: float = 
             if k is None:
                 continue
             pl = rec["plans"].get(p, {})
-            flip = pl.get("dir") != pos["plan_dir"] or pl.get("tier") not in ("A", "A+")
+            flip = pl.get("dir") != pos["plan_dir"] or pl.get("tier") not in keep_tiers
             if flip or di - pos["di"] >= TIME_STOP_DAYS:
                 slip = SLIP.get(p, 0.5) * pip_size(p)
                 close(p, pos, k, (s.bo[k] - slip) if pos["dir"] > 0 else (s.ao[k] + slip), "SIGNAL_EXIT" if flip else "TIME_STOP")
