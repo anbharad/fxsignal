@@ -1,0 +1,59 @@
+name: Pre-sample data 2013-2020 (H1 bid/ask + 2Y yields) for v13 robustness check
+# Manual trigger. Pre-sample only (before the 2021-2023 dev period). 2024+ is never downloaded here.
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [EURUSD, GBPUSD, AUDUSD, USDJPY, USDCHF, EURCHF, EURAUD]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas pyarrow
+      - run: |
+          set -e
+          P=$(echo ${{ matrix.pair }} | tr 'A-Z' 'a-z'); mkdir -p raw
+          for side in bid ask; do
+            for y in 2013 2014 2015 2016 2017 2018 2019 2020; do
+              F=$y-01-01; T=$((y+1))-01-01; [ $y = 2013 ] && F=2013-06-01
+              npx --yes dukascopy-node@1 -i $P -from $F -to $T -t h1 -p $side -v -f csv -dir raw -fn "$P-h1-$side-$F" -bs 10 -bp 500 -r 5 -s
+            done
+          done
+          python tools/dukascopy_merge.py raw data_out ${{ matrix.pair }} h1
+      - uses: actions/upload-artifact@v4
+        with: { name: "h1-${{ matrix.pair }}", path: data_out/ }
+  yields:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy pyarrow openpyxl requests holidays
+      - run: Y_START=2013-06-01 Y_END=2020-12-31 python tools/yields_history.py yout
+      - uses: actions/upload-artifact@v4
+        with: { name: yields-pre, path: yout/ }
+  commit:
+    needs: [prices, yields]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-presample
+          mkdir -p h1 y2
+          cp ../art/h1-*/*.parquet h1/ || true
+          cp ../art/yields-pre/* y2/ || true
+          ls -la h1 y2
+          git add h1 y2 && git commit -q -m "Pre-sample 2013-2020: H1 bid/ask + 2Y yields"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-presample

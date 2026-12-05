@@ -13,12 +13,13 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from fxsignal import macrodata as md  # noqa: E402
 
-START, END = "2020-06-01", "2023-12-31"
+import os
+START, END = os.environ.get("Y_START", "2020-06-01"), os.environ.get("Y_END", "2023-12-31")
 
 
 def usd():
     out = []
-    for yr in range(2020, 2024):
+    for yr in range(int(START[:4]), int(END[:4]) + 1):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
                f"{yr}/all?type=daily_treasury_yield_curve&field_tdr_date_value={yr}&page&_format=csv")
         df = pd.read_csv(io.StringIO(md._get(url).text))
