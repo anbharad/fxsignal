@@ -1,0 +1,4818 @@
+[
+ {
+  "code": "AUS.IR3TIB01.ST.M",
+  "file": "AUS_IR3TIB01_ST_M",
+  "start": "1968-01-01",
+  "end": "2023-12-01",
+  "n": 672,
+  "name": "Australia \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national curr"
+ },
+ {
+  "code": "AUS.IR3TIB01.ST.Q",
+  "file": "AUS_IR3TIB01_ST_Q",
+  "start": "1968-01-01",
+  "end": "2023-10-01",
+  "n": 224,
+  "name": "Australia \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national curr"
+ },
+ {
+  "code": "CHE.IR3TIB01.ST.M",
+  "file": "CHE_IR3TIB01_ST_M",
+  "start": "1999-07-01",
+  "end": "2023-12-01",
+  "n": 294,
+  "name": "Switzerland \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national cu"
+ },
+ {
+  "code": "CHE.IR3TIB01.ST.Q",
+  "file": "CHE_IR3TIB01_ST_Q",
+  "start": "1999-07-01",
+  "end": "2023-10-01",
+  "n": 98,
+  "name": "Switzerland \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national cu"
+ },
+ {
+  "code": "EA19.IR3TIB01.ST.M",
+  "file": "EA19_IR3TIB01_ST_M",
+  "start": "1994-01-01",
+  "end": "2023-12-01",
+  "n": 360,
+  "name": "Euro area (19 countries) \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate o"
+ },
+ {
+  "code": "EA19.IR3TIB01.ST.Q",
+  "file": "EA19_IR3TIB01_ST_Q",
+  "start": "1994-01-01",
+  "end": "2023-10-01",
+  "n": 120,
+  "name": "Euro area (19 countries) \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate o"
+ },
+ {
+  "code": "GBR.IR3TIB01.ST.M",
+  "file": "GBR_IR3TIB01_ST_M",
+  "start": "1986-01-01",
+  "end": "2023-12-01",
+  "n": 456,
+  "name": "United Kingdom \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national"
+ },
+ {
+  "code": "GBR.IR3TIB01.ST.Q",
+  "file": "GBR_IR3TIB01_ST_Q",
+  "start": "1986-01-01",
+  "end": "2023-10-01",
+  "n": 152,
+  "name": "United Kingdom \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national"
+ },
+ {
+  "code": "JPN.IR3TIB01.ST.M",
+  "file": "JPN_IR3TIB01_ST_M",
+  "start": "2002-04-01",
+  "end": "2023-12-01",
+  "n": 261,
+  "name": "Japan \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national currency"
+ },
+ {
+  "code": "JPN.IR3TIB01.ST.Q",
+  "file": "JPN_IR3TIB01_ST_Q",
+  "start": "2002-04-01",
+  "end": "2023-10-01",
+  "n": 87,
+  "name": "Japan \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national currency"
+ },
+ {
+  "code": "USA.IR3TIB01.ST.M",
+  "file": "USA_IR3TIB01_ST_M",
+  "start": "1964-06-01",
+  "end": "2023-12-01",
+  "n": 714,
+  "name": "United States \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national "
+ },
+ {
+  "code": "USA.IR3TIB01.ST.Q",
+  "file": "USA_IR3TIB01_ST_Q",
+  "start": "1964-07-01",
+  "end": "2023-10-01",
+  "n": 238,
+  "name": "United States \u2013 Interest Rates > 3-month or 90-day rates and yields > Interbank rates > Total \u2013 Level, rate or national "
+ },
+ {
+  "code": "AUS.IRLTLT01.ST.M",
+  "file": "AUS_IRLTLT01_ST_M",
+  "start": "1969-07-01",
+  "end": "2023-12-01",
+  "n": 654,
+  "name": "Australia \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate or na"
+ },
+ {
+  "code": "AUS.IRLTLT01.ST.Q",
+  "file": "AUS_IRLTLT01_ST_Q",
+  "start": "1969-07-01",
+  "end": "2023-10-01",
+  "n": 218,
+  "name": "Australia \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate or na"
+ },
+ {
+  "code": "CHE.IRLTLT01.ST.M",
+  "file": "CHE_IRLTLT01_ST_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 827,
+  "name": "Switzerland \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate or "
+ },
+ {
+  "code": "CHE.IRLTLT01.ST.Q",
+  "file": "CHE_IRLTLT01_ST_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Switzerland \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate or "
+ },
+ {
+  "code": "EA19.IRLTLT01.ST.M",
+  "file": "EA19_IRLTLT01_ST_M",
+  "start": "1970-01-01",
+  "end": "2023-12-01",
+  "n": 648,
+  "name": "Euro area (19 countries) \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Le"
+ },
+ {
+  "code": "EA19.IRLTLT01.ST.Q",
+  "file": "EA19_IRLTLT01_ST_Q",
+  "start": "1970-01-01",
+  "end": "2023-10-01",
+  "n": 216,
+  "name": "Euro area (19 countries) \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Le"
+ },
+ {
+  "code": "GBR.IRLTLT01.ST.M",
+  "file": "GBR_IRLTLT01_ST_M",
+  "start": "1960-01-01",
+  "end": "2023-12-01",
+  "n": 768,
+  "name": "United Kingdom \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate "
+ },
+ {
+  "code": "GBR.IRLTLT01.ST.Q",
+  "file": "GBR_IRLTLT01_ST_Q",
+  "start": "1960-01-01",
+  "end": "2023-10-01",
+  "n": 256,
+  "name": "United Kingdom \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate "
+ },
+ {
+  "code": "JPN.IRLTLT01.ST.M",
+  "file": "JPN_IRLTLT01_ST_M",
+  "start": "1989-01-01",
+  "end": "2023-12-01",
+  "n": 418,
+  "name": "Japan \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate or nation"
+ },
+ {
+  "code": "JPN.IRLTLT01.ST.Q",
+  "file": "JPN_IRLTLT01_ST_Q",
+  "start": "1989-01-01",
+  "end": "2023-10-01",
+  "n": 140,
+  "name": "Japan \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate or nation"
+ },
+ {
+  "code": "USA.IRLTLT01.ST.M",
+  "file": "USA_IRLTLT01_ST_M",
+  "start": "1953-04-01",
+  "end": "2023-12-01",
+  "n": 849,
+  "name": "United States \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate o"
+ },
+ {
+  "code": "USA.IRLTLT01.ST.Q",
+  "file": "USA_IRLTLT01_ST_Q",
+  "start": "1953-04-01",
+  "end": "2023-10-01",
+  "n": 283,
+  "name": "United States \u2013 Interest Rates > Long-term government bond yields > 10-year > Main (including benchmark) \u2013 Level, rate o"
+ },
+ {
+  "code": "AUS.CPALTT01.GP.Q",
+  "file": "AUS_CPALTT01_GP_Q",
+  "start": "1948-10-01",
+  "end": "2023-10-01",
+  "n": 259,
+  "name": "Australia \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.CPALTT01.GY.M",
+  "file": "AUS_CPALTT01_GY_M",
+  "start": "1949-08-01",
+  "end": "2023-11-01",
+  "n": 288,
+  "name": "Australia \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Monthly"
+ },
+ {
+  "code": "AUS.CPALTT01.GY.Q",
+  "file": "AUS_CPALTT01_GY_Q",
+  "start": "1949-07-01",
+  "end": "2023-10-01",
+  "n": 288,
+  "name": "Australia \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.CPALTT01.IXNB.Q",
+  "file": "AUS_CPALTT01_IXNB_Q",
+  "start": "1948-07-01",
+  "end": "2023-10-01",
+  "n": 302,
+  "name": "Australia \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.CPALTT01.IXOB.Q",
+  "file": "AUS_CPALTT01_IXOB_Q",
+  "start": "1948-07-01",
+  "end": "2023-10-01",
+  "n": 302,
+  "name": "Australia \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.CPALTT01.IXOBSA.Q",
+  "file": "AUS_CPALTT01_IXOBSA_Q",
+  "start": "1986-10-01",
+  "end": "2023-10-01",
+  "n": 149,
+  "name": "Australia \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.CPALTT01.CTGY.M",
+  "file": "CHE_CPALTT01_CTGY_M",
+  "start": "2010-01-01",
+  "end": "2023-12-01",
+  "n": 168,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Contribution to annual inflation \u2013 Monthly"
+ },
+ {
+  "code": "CHE.CPALTT01.GP.M",
+  "file": "CHE_CPALTT01_GP_M",
+  "start": "1955-02-01",
+  "end": "2023-12-01",
+  "n": 806,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "CHE.CPALTT01.GP.Q",
+  "file": "CHE_CPALTT01_GP_Q",
+  "start": "1955-04-01",
+  "end": "2023-10-01",
+  "n": 275,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.CPALTT01.GY.M",
+  "file": "CHE_CPALTT01_GY_M",
+  "start": "1956-01-01",
+  "end": "2023-12-01",
+  "n": 816,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Monthly"
+ },
+ {
+  "code": "CHE.CPALTT01.GY.Q",
+  "file": "CHE_CPALTT01_GY_Q",
+  "start": "1956-01-01",
+  "end": "2023-10-01",
+  "n": 272,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.CPALTT01.IXNB.M",
+  "file": "CHE_CPALTT01_IXNB_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "CHE.CPALTT01.IXNB.Q",
+  "file": "CHE_CPALTT01_IXNB_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.CPALTT01.IXOB.M",
+  "file": "CHE_CPALTT01_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.CPALTT01.IXOB.Q",
+  "file": "CHE_CPALTT01_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Switzerland \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.CPALTT01.GP.M",
+  "file": "EA20_CPALTT01_GP_M",
+  "start": "1991-01-01",
+  "end": "2023-12-01",
+  "n": 372,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "EA20.CPALTT01.GP.Q",
+  "file": "EA20_CPALTT01_GP_Q",
+  "start": "1990-04-01",
+  "end": "2023-10-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.CPALTT01.GY.M",
+  "file": "EA20_CPALTT01_GY_M",
+  "start": "1991-01-01",
+  "end": "2023-12-01",
+  "n": 394,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Mo"
+ },
+ {
+  "code": "EA20.CPALTT01.GY.Q",
+  "file": "EA20_CPALTT01_GY_Q",
+  "start": "1991-01-01",
+  "end": "2023-10-01",
+  "n": 132,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Qu"
+ },
+ {
+  "code": "EA20.CPALTT01.IXNB.M",
+  "file": "EA20_CPALTT01_IXNB_M",
+  "start": "1990-01-01",
+  "end": "2023-12-01",
+  "n": 408,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "EA20.CPALTT01.IXNB.Q",
+  "file": "EA20_CPALTT01_IXNB_Q",
+  "start": "1990-01-01",
+  "end": "2023-10-01",
+  "n": 136,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.CPALTT01.IXOB.M",
+  "file": "EA20_CPALTT01_IXOB_M",
+  "start": "1990-01-01",
+  "end": "2023-12-01",
+  "n": 408,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "EA20.CPALTT01.IXOB.Q",
+  "file": "EA20_CPALTT01_IXOB_Q",
+  "start": "1990-01-01",
+  "end": "2023-10-01",
+  "n": 136,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.CPALTT01.CTGY.M",
+  "file": "GBR_CPALTT01_CTGY_M",
+  "start": "2010-01-01",
+  "end": "2023-12-01",
+  "n": 168,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Contribution to annual inflation \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPALTT01.GP.M",
+  "file": "GBR_CPALTT01_GP_M",
+  "start": "1955-04-01",
+  "end": "2023-12-01",
+  "n": 761,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPALTT01.GP.Q",
+  "file": "GBR_CPALTT01_GP_Q",
+  "start": "1955-04-01",
+  "end": "2023-10-01",
+  "n": 266,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.CPALTT01.GY.M",
+  "file": "GBR_CPALTT01_GY_M",
+  "start": "1956-01-01",
+  "end": "2023-12-01",
+  "n": 815,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPALTT01.GY.Q",
+  "file": "GBR_CPALTT01_GY_Q",
+  "start": "1956-01-01",
+  "end": "2023-10-01",
+  "n": 272,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.CPALTT01.IXNB.M",
+  "file": "GBR_CPALTT01_IXNB_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPALTT01.IXNB.Q",
+  "file": "GBR_CPALTT01_IXNB_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.CPALTT01.IXOB.M",
+  "file": "GBR_CPALTT01_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPALTT01.IXOB.Q",
+  "file": "GBR_CPALTT01_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United Kingdom \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.CPALTT01.CTGY.M",
+  "file": "JPN_CPALTT01_CTGY_M",
+  "start": "2011-01-01",
+  "end": "2021-06-01",
+  "n": 126,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Contribution to annual inflation \u2013 Monthly"
+ },
+ {
+  "code": "JPN.CPALTT01.GP.M",
+  "file": "JPN_CPALTT01_GP_M",
+  "start": "1955-03-01",
+  "end": "2021-06-01",
+  "n": 735,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "JPN.CPALTT01.GP.Q",
+  "file": "JPN_CPALTT01_GP_Q",
+  "start": "1955-04-01",
+  "end": "2021-04-01",
+  "n": 259,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.CPALTT01.GY.M",
+  "file": "JPN_CPALTT01_GY_M",
+  "start": "1956-01-01",
+  "end": "2021-06-01",
+  "n": 764,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Monthly"
+ },
+ {
+  "code": "JPN.CPALTT01.GY.Q",
+  "file": "JPN_CPALTT01_GY_Q",
+  "start": "1956-01-01",
+  "end": "2021-04-01",
+  "n": 261,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.CPALTT01.IXNB.M",
+  "file": "JPN_CPALTT01_IXNB_M",
+  "start": "1955-01-01",
+  "end": "2021-06-01",
+  "n": 798,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "JPN.CPALTT01.IXNB.Q",
+  "file": "JPN_CPALTT01_IXNB_Q",
+  "start": "1955-01-01",
+  "end": "2021-04-01",
+  "n": 266,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.CPALTT01.IXOB.M",
+  "file": "JPN_CPALTT01_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2021-06-01",
+  "n": 798,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "JPN.CPALTT01.IXOB.Q",
+  "file": "JPN_CPALTT01_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2021-04-01",
+  "n": 266,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.CPALTT01.IXOBSA.M",
+  "file": "JPN_CPALTT01_IXOBSA_M",
+  "start": "1985-01-01",
+  "end": "2021-06-01",
+  "n": 438,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.CPALTT01.IXOBSA.Q",
+  "file": "JPN_CPALTT01_IXOBSA_Q",
+  "start": "1985-01-01",
+  "end": "2021-04-01",
+  "n": 146,
+  "name": "Japan \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.CPALTT01.CTGY.M",
+  "file": "USA_CPALTT01_CTGY_M",
+  "start": "2010-01-01",
+  "end": "2023-12-01",
+  "n": 168,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Contribution to annual inflation \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPALTT01.GP.M",
+  "file": "USA_CPALTT01_GP_M",
+  "start": "1955-07-01",
+  "end": "2023-12-01",
+  "n": 723,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPALTT01.GP.Q",
+  "file": "USA_CPALTT01_GP_Q",
+  "start": "1955-07-01",
+  "end": "2023-10-01",
+  "n": 270,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate previous period \u2013 Quarterly"
+ },
+ {
+  "code": "USA.CPALTT01.GY.M",
+  "file": "USA_CPALTT01_GY_M",
+  "start": "1956-01-01",
+  "end": "2023-12-01",
+  "n": 816,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPALTT01.GY.Q",
+  "file": "USA_CPALTT01_GY_Q",
+  "start": "1956-01-01",
+  "end": "2023-10-01",
+  "n": 272,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Growth rate same period previous year \u2013 Quarterly"
+ },
+ {
+  "code": "USA.CPALTT01.IXNB.M",
+  "file": "USA_CPALTT01_IXNB_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPALTT01.IXNB.Q",
+  "file": "USA_CPALTT01_IXNB_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "USA.CPALTT01.IXOB.M",
+  "file": "USA_CPALTT01_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPALTT01.IXOB.Q",
+  "file": "USA_CPALTT01_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "USA.CPALTT01.IXOBSA.M",
+  "file": "USA_CPALTT01_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPALTT01.IXOBSA.Q",
+  "file": "USA_CPALTT01_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United States \u2013 Consumer Price Index > All items > Total > Total \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.CPHPTT01.GP.M",
+  "file": "CHE_CPHPTT01_GP_M",
+  "start": "2005-01-01",
+  "end": "2023-12-01",
+  "n": 200,
+  "name": "Switzerland \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "CHE.CPHPTT01.GY.M",
+  "file": "CHE_CPHPTT01_GY_M",
+  "start": "2005-12-01",
+  "end": "2023-12-01",
+  "n": 211,
+  "name": "Switzerland \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate same period previous year \u2013 Mon"
+ },
+ {
+  "code": "CHE.CPHPTT01.IXEB.M",
+  "file": "CHE_CPHPTT01_IXEB_M",
+  "start": "2004-12-01",
+  "end": "2023-12-01",
+  "n": 229,
+  "name": "Switzerland \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index Eurostat base \u2013 Monthly"
+ },
+ {
+  "code": "CHE.CPHPTT01.IXOB.M",
+  "file": "CHE_CPHPTT01_IXOB_M",
+  "start": "2004-12-01",
+  "end": "2023-12-01",
+  "n": 229,
+  "name": "Switzerland \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "EA20.CPHPTT01.GP.M",
+  "file": "EA20_CPHPTT01_GP_M",
+  "start": "1991-01-01",
+  "end": "2023-12-01",
+  "n": 372,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate previous period \u2013 "
+ },
+ {
+  "code": "EA20.CPHPTT01.GY.M",
+  "file": "EA20_CPHPTT01_GY_M",
+  "start": "1991-01-01",
+  "end": "2023-12-01",
+  "n": 394,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate same period previo"
+ },
+ {
+  "code": "EA20.CPHPTT01.IXEB.M",
+  "file": "EA20_CPHPTT01_IXEB_M",
+  "start": "1990-01-01",
+  "end": "2023-12-01",
+  "n": 408,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index Eurostat base \u2013 Monthly"
+ },
+ {
+  "code": "EA20.CPHPTT01.IXOB.M",
+  "file": "EA20_CPHPTT01_IXOB_M",
+  "start": "1990-01-01",
+  "end": "2023-12-01",
+  "n": 408,
+  "name": "Euro area (20 countries) \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPHPTT01.GP.M",
+  "file": "GBR_CPHPTT01_GP_M",
+  "start": "1996-02-01",
+  "end": "2023-12-01",
+  "n": 301,
+  "name": "United Kingdom \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPHPTT01.GY.M",
+  "file": "GBR_CPHPTT01_GY_M",
+  "start": "1989-01-01",
+  "end": "2023-12-01",
+  "n": 416,
+  "name": "United Kingdom \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate same period previous year \u2013 "
+ },
+ {
+  "code": "GBR.CPHPTT01.GY.Q",
+  "file": "GBR_CPHPTT01_GY_Q",
+  "start": "1989-01-01",
+  "end": "2023-10-01",
+  "n": 138,
+  "name": "United Kingdom \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate same period previous year \u2013 "
+ },
+ {
+  "code": "GBR.CPHPTT01.IXEB.M",
+  "file": "GBR_CPHPTT01_IXEB_M",
+  "start": "1988-01-01",
+  "end": "2023-12-01",
+  "n": 432,
+  "name": "United Kingdom \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index Eurostat base \u2013 Monthly"
+ },
+ {
+  "code": "GBR.CPHPTT01.IXEB.Q",
+  "file": "GBR_CPHPTT01_IXEB_Q",
+  "start": "1988-01-01",
+  "end": "2023-10-01",
+  "n": 144,
+  "name": "United Kingdom \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index Eurostat base \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.CPHPTT01.IXOB.M",
+  "file": "GBR_CPHPTT01_IXOB_M",
+  "start": "1988-01-01",
+  "end": "2023-12-01",
+  "n": 432,
+  "name": "United Kingdom \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPHPTT01.GP.M",
+  "file": "USA_CPHPTT01_GP_M",
+  "start": "2002-01-01",
+  "end": "2023-12-01",
+  "n": 244,
+  "name": "United States \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPHPTT01.GY.M",
+  "file": "USA_CPHPTT01_GY_M",
+  "start": "2002-12-01",
+  "end": "2023-12-01",
+  "n": 250,
+  "name": "United States \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Growth rate same period previous year \u2013 M"
+ },
+ {
+  "code": "USA.CPHPTT01.IXEB.M",
+  "file": "USA_CPHPTT01_IXEB_M",
+  "start": "2001-12-01",
+  "end": "2023-12-01",
+  "n": 265,
+  "name": "United States \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index Eurostat base \u2013 Monthly"
+ },
+ {
+  "code": "USA.CPHPTT01.IXOB.M",
+  "file": "USA_CPHPTT01_IXOB_M",
+  "start": "2001-12-01",
+  "end": "2023-12-01",
+  "n": 265,
+  "name": "United States \u2013 Consumer Price Index > Harmonised prices > All items > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "AUS.PRINTO01.GPSA.Q",
+  "file": "AUS_PRINTO01_GPSA_Q",
+  "start": "1974-10-01",
+  "end": "2023-07-01",
+  "n": 196,
+  "name": "Australia \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous period"
+ },
+ {
+  "code": "AUS.PRINTO01.GYSA.Q",
+  "file": "AUS_PRINTO01_GYSA_Q",
+  "start": "1975-07-01",
+  "end": "2023-07-01",
+  "n": 193,
+  "name": "Australia \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same period pre"
+ },
+ {
+  "code": "AUS.PRINTO01.IXOB.Q",
+  "file": "AUS_PRINTO01_IXOB_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.PRINTO01.IXOBSA.Q",
+  "file": "AUS_PRINTO01_IXOBSA_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013 Quar"
+ },
+ {
+  "code": "AUS.PRINTO01.QL.Q",
+  "file": "AUS_PRINTO01_QL_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Quarterly level \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.PRINTO01.QLSA.Q",
+  "file": "AUS_PRINTO01_QLSA_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Quarterly level, s.a. \u2013 Qua"
+ },
+ {
+  "code": "CHE.PRINTO01.GPSA.M",
+  "file": "CHE_PRINTO01_GPSA_M",
+  "start": "2010-12-01",
+  "end": "2023-09-01",
+  "n": 150,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous peri"
+ },
+ {
+  "code": "CHE.PRINTO01.GPSA.Q",
+  "file": "CHE_PRINTO01_GPSA_Q",
+  "start": "1959-04-01",
+  "end": "2023-07-01",
+  "n": 256,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous peri"
+ },
+ {
+  "code": "CHE.PRINTO01.GYSA.M",
+  "file": "CHE_PRINTO01_GYSA_M",
+  "start": "2011-10-01",
+  "end": "2023-09-01",
+  "n": 144,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same period p"
+ },
+ {
+  "code": "CHE.PRINTO01.GYSA.Q",
+  "file": "CHE_PRINTO01_GYSA_Q",
+  "start": "1960-01-01",
+  "end": "2023-07-01",
+  "n": 255,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same period p"
+ },
+ {
+  "code": "CHE.PRINTO01.IXOB.M",
+  "file": "CHE_PRINTO01_IXOB_M",
+  "start": "2010-10-01",
+  "end": "2023-09-01",
+  "n": 156,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.PRINTO01.IXOB.Q",
+  "file": "CHE_PRINTO01_IXOB_Q",
+  "start": "1959-01-01",
+  "end": "2023-07-01",
+  "n": 259,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Quarterl"
+ },
+ {
+  "code": "CHE.PRINTO01.IXOBSA.M",
+  "file": "CHE_PRINTO01_IXOBSA_M",
+  "start": "2010-10-01",
+  "end": "2023-09-01",
+  "n": 156,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013 Mo"
+ },
+ {
+  "code": "CHE.PRINTO01.IXOBSA.Q",
+  "file": "CHE_PRINTO01_IXOBSA_Q",
+  "start": "1959-01-01",
+  "end": "2023-07-01",
+  "n": 259,
+  "name": "Switzerland \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013 Qu"
+ },
+ {
+  "code": "EA19.PRINTO01.GPSA.M",
+  "file": "EA19_PRINTO01_GPSA_M",
+  "start": "1975-08-01",
+  "end": "2023-10-01",
+  "n": 555,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA19.PRINTO01.GPSA.Q",
+  "file": "EA19_PRINTO01_GPSA_Q",
+  "start": "1975-10-01",
+  "end": "2023-07-01",
+  "n": 191,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA19.PRINTO01.GYSA.M",
+  "file": "EA19_PRINTO01_GYSA_M",
+  "start": "1976-07-01",
+  "end": "2023-10-01",
+  "n": 563,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA19.PRINTO01.GYSA.Q",
+  "file": "EA19_PRINTO01_GYSA_Q",
+  "start": "1976-07-01",
+  "end": "2023-07-01",
+  "n": 188,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA19.PRINTO01.IXNB.M",
+  "file": "EA19_PRINTO01_IXNB_M",
+  "start": "1980-01-01",
+  "end": "2022-12-01",
+  "n": 516,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA19.PRINTO01.IXNB.Q",
+  "file": "EA19_PRINTO01_IXNB_Q",
+  "start": "1980-01-01",
+  "end": "2022-10-01",
+  "n": 172,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA19.PRINTO01.IXNBSA.M",
+  "file": "EA19_PRINTO01_IXNBSA_M",
+  "start": "1975-07-01",
+  "end": "2023-10-01",
+  "n": 580,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA19.PRINTO01.IXNBSA.Q",
+  "file": "EA19_PRINTO01_IXNBSA_Q",
+  "start": "1975-07-01",
+  "end": "2023-07-01",
+  "n": 193,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA19.PRINTO01.IXOB.M",
+  "file": "EA19_PRINTO01_IXOB_M",
+  "start": "1980-01-01",
+  "end": "2022-12-01",
+  "n": 516,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "EA19.PRINTO01.IXOB.Q",
+  "file": "EA19_PRINTO01_IXOB_Q",
+  "start": "1980-01-01",
+  "end": "2022-10-01",
+  "n": 172,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "EA19.PRINTO01.IXOBSA.M",
+  "file": "EA19_PRINTO01_IXOBSA_M",
+  "start": "1975-07-01",
+  "end": "2023-10-01",
+  "n": 580,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "EA19.PRINTO01.IXOBSA.Q",
+  "file": "EA19_PRINTO01_IXOBSA_Q",
+  "start": "1975-07-01",
+  "end": "2023-07-01",
+  "n": 193,
+  "name": "Euro area (19 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "EA20.PRINTO01.GPSA.M",
+  "file": "EA20_PRINTO01_GPSA_M",
+  "start": "1975-08-01",
+  "end": "2023-11-01",
+  "n": 558,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA20.PRINTO01.GPSA.Q",
+  "file": "EA20_PRINTO01_GPSA_Q",
+  "start": "1975-10-01",
+  "end": "2023-07-01",
+  "n": 191,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA20.PRINTO01.GYSA.M",
+  "file": "EA20_PRINTO01_GYSA_M",
+  "start": "1976-07-01",
+  "end": "2023-11-01",
+  "n": 563,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA20.PRINTO01.GYSA.Q",
+  "file": "EA20_PRINTO01_GYSA_Q",
+  "start": "1976-07-01",
+  "end": "2023-07-01",
+  "n": 188,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate "
+ },
+ {
+  "code": "EA20.PRINTO01.IXNB.M",
+  "file": "EA20_PRINTO01_IXNB_M",
+  "start": "1980-01-01",
+  "end": "2022-12-01",
+  "n": 516,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA20.PRINTO01.IXNB.Q",
+  "file": "EA20_PRINTO01_IXNB_Q",
+  "start": "1980-01-01",
+  "end": "2022-10-01",
+  "n": 172,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA20.PRINTO01.IXNBSA.M",
+  "file": "EA20_PRINTO01_IXNBSA_M",
+  "start": "1975-07-01",
+  "end": "2023-11-01",
+  "n": 581,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA20.PRINTO01.IXNBSA.Q",
+  "file": "EA20_PRINTO01_IXNBSA_Q",
+  "start": "1975-07-01",
+  "end": "2023-07-01",
+  "n": 193,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source"
+ },
+ {
+  "code": "EA20.PRINTO01.IXOB.M",
+  "file": "EA20_PRINTO01_IXOB_M",
+  "start": "1980-01-01",
+  "end": "2022-12-01",
+  "n": 516,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "EA20.PRINTO01.IXOB.Q",
+  "file": "EA20_PRINTO01_IXOB_Q",
+  "start": "1980-01-01",
+  "end": "2022-10-01",
+  "n": 172,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "EA20.PRINTO01.IXOBSA.M",
+  "file": "EA20_PRINTO01_IXOBSA_M",
+  "start": "1975-07-01",
+  "end": "2023-11-01",
+  "n": 581,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "EA20.PRINTO01.IXOBSA.Q",
+  "file": "EA20_PRINTO01_IXOBSA_Q",
+  "start": "1975-07-01",
+  "end": "2023-07-01",
+  "n": 193,
+  "name": "Euro area (20 countries) \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=1"
+ },
+ {
+  "code": "GBR.PRINTO01.GPSA.M",
+  "file": "GBR_PRINTO01_GPSA_M",
+  "start": "1948-04-01",
+  "end": "2023-11-01",
+  "n": 831,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous p"
+ },
+ {
+  "code": "GBR.PRINTO01.GPSA.Q",
+  "file": "GBR_PRINTO01_GPSA_Q",
+  "start": "1948-04-01",
+  "end": "2023-07-01",
+  "n": 298,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous p"
+ },
+ {
+  "code": "GBR.PRINTO01.GYSA.M",
+  "file": "GBR_PRINTO01_GYSA_M",
+  "start": "1949-01-01",
+  "end": "2023-11-01",
+  "n": 886,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same perio"
+ },
+ {
+  "code": "GBR.PRINTO01.GYSA.Q",
+  "file": "GBR_PRINTO01_GYSA_Q",
+  "start": "1949-01-01",
+  "end": "2023-07-01",
+  "n": 298,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same perio"
+ },
+ {
+  "code": "GBR.PRINTO01.IXOB.M",
+  "file": "GBR_PRINTO01_IXOB_M",
+  "start": "1997-01-01",
+  "end": "2023-11-01",
+  "n": 323,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Month"
+ },
+ {
+  "code": "GBR.PRINTO01.IXOB.Q",
+  "file": "GBR_PRINTO01_IXOB_Q",
+  "start": "1997-01-01",
+  "end": "2023-07-01",
+  "n": 107,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Quart"
+ },
+ {
+  "code": "GBR.PRINTO01.IXOBSA.M",
+  "file": "GBR_PRINTO01_IXOBSA_M",
+  "start": "1948-01-01",
+  "end": "2023-11-01",
+  "n": 911,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013"
+ },
+ {
+  "code": "GBR.PRINTO01.IXOBSA.Q",
+  "file": "GBR_PRINTO01_IXOBSA_Q",
+  "start": "1948-01-01",
+  "end": "2023-07-01",
+  "n": 303,
+  "name": "United Kingdom \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013"
+ },
+ {
+  "code": "JPN.PRINTO01.GPSA.M",
+  "file": "JPN_PRINTO01_GPSA_M",
+  "start": "1955-02-01",
+  "end": "2023-11-01",
+  "n": 772,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous period, s."
+ },
+ {
+  "code": "JPN.PRINTO01.GYSA.M",
+  "file": "JPN_PRINTO01_GYSA_M",
+  "start": "1956-01-01",
+  "end": "2023-11-01",
+  "n": 809,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same period previou"
+ },
+ {
+  "code": "JPN.PRINTO01.IXNB.M",
+  "file": "JPN_PRINTO01_IXNB_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "JPN.PRINTO01.IXNB.Q",
+  "file": "JPN_PRINTO01_IXNB_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.PRINTO01.IXNBSA.M",
+  "file": "JPN_PRINTO01_IXNBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source base, s.a. \u2013 Month"
+ },
+ {
+  "code": "JPN.PRINTO01.IXNBSA.Q",
+  "file": "JPN_PRINTO01_IXNBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index source base, s.a. \u2013 Quart"
+ },
+ {
+  "code": "JPN.PRINTO01.IXOB.M",
+  "file": "JPN_PRINTO01_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "JPN.PRINTO01.IXOB.Q",
+  "file": "JPN_PRINTO01_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.PRINTO01.IXOBSA.M",
+  "file": "JPN_PRINTO01_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.PRINTO01.IXOBSA.Q",
+  "file": "JPN_PRINTO01_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013 Quarterl"
+ },
+ {
+  "code": "USA.PRINTO01.GPSA.M",
+  "file": "USA_PRINTO01_GPSA_M",
+  "start": "1919-02-01",
+  "end": "2023-11-01",
+  "n": 1230,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous pe"
+ },
+ {
+  "code": "USA.PRINTO01.GPSA.Q",
+  "file": "USA_PRINTO01_GPSA_Q",
+  "start": "1919-04-01",
+  "end": "2023-07-01",
+  "n": 418,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate previous pe"
+ },
+ {
+  "code": "USA.PRINTO01.GYSA.M",
+  "file": "USA_PRINTO01_GYSA_M",
+  "start": "1920-01-01",
+  "end": "2023-11-01",
+  "n": 1245,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same period"
+ },
+ {
+  "code": "USA.PRINTO01.GYSA.Q",
+  "file": "USA_PRINTO01_GYSA_Q",
+  "start": "1920-01-01",
+  "end": "2023-07-01",
+  "n": 415,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Growth rate same period"
+ },
+ {
+  "code": "USA.PRINTO01.IXOB.M",
+  "file": "USA_PRINTO01_IXOB_M",
+  "start": "1919-01-01",
+  "end": "2023-11-01",
+  "n": 1259,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Monthl"
+ },
+ {
+  "code": "USA.PRINTO01.IXOB.Q",
+  "file": "USA_PRINTO01_IXOB_Q",
+  "start": "1919-01-01",
+  "end": "2023-07-01",
+  "n": 419,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100 \u2013 Quarte"
+ },
+ {
+  "code": "USA.PRINTO01.IXOBSA.M",
+  "file": "USA_PRINTO01_IXOBSA_M",
+  "start": "1919-01-01",
+  "end": "2023-11-01",
+  "n": 1259,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013 "
+ },
+ {
+  "code": "USA.PRINTO01.IXOBSA.Q",
+  "file": "USA_PRINTO01_IXOBSA_Q",
+  "start": "1919-01-01",
+  "end": "2023-07-01",
+  "n": 419,
+  "name": "United States \u2013 Production > Industry > Total industry > Total industry excluding construction \u2013 Index 2015=100, s.a. \u2013 "
+ },
+ {
+  "code": "AUS.PRMNTO01.GPSA.Q",
+  "file": "AUS_PRMNTO01_GPSA_Q",
+  "start": "1974-10-01",
+  "end": "2023-07-01",
+  "n": 196,
+  "name": "Australia \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s.a. \u2013"
+ },
+ {
+  "code": "AUS.PRMNTO01.GYSA.Q",
+  "file": "AUS_PRMNTO01_GYSA_Q",
+  "start": "1975-07-01",
+  "end": "2023-07-01",
+  "n": 193,
+  "name": "Australia \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previous ye"
+ },
+ {
+  "code": "AUS.PRMNTO01.IXOB.Q",
+  "file": "AUS_PRMNTO01_IXOB_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.PRMNTO01.IXOBSA.Q",
+  "file": "AUS_PRMNTO01_IXOBSA_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.PRMNTO01.QL.Q",
+  "file": "AUS_PRMNTO01_QL_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Quarterly level \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.PRMNTO01.QLSA.Q",
+  "file": "AUS_PRMNTO01_QLSA_Q",
+  "start": "1974-07-01",
+  "end": "2023-07-01",
+  "n": 197,
+  "name": "Australia \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Quarterly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.PRMNTO01.GPSA.M",
+  "file": "CHE_PRMNTO01_GPSA_M",
+  "start": "2010-11-01",
+  "end": "2023-09-01",
+  "n": 149,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s.a."
+ },
+ {
+  "code": "CHE.PRMNTO01.GPSA.Q",
+  "file": "CHE_PRMNTO01_GPSA_Q",
+  "start": "2004-04-01",
+  "end": "2023-07-01",
+  "n": 76,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s.a."
+ },
+ {
+  "code": "CHE.PRMNTO01.GYSA.M",
+  "file": "CHE_PRMNTO01_GYSA_M",
+  "start": "2011-10-01",
+  "end": "2023-09-01",
+  "n": 142,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previous "
+ },
+ {
+  "code": "CHE.PRMNTO01.GYSA.Q",
+  "file": "CHE_PRMNTO01_GYSA_Q",
+  "start": "2005-01-01",
+  "end": "2023-07-01",
+  "n": 74,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previous "
+ },
+ {
+  "code": "CHE.PRMNTO01.IXOB.M",
+  "file": "CHE_PRMNTO01_IXOB_M",
+  "start": "2010-10-01",
+  "end": "2023-09-01",
+  "n": 156,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.PRMNTO01.IXOB.Q",
+  "file": "CHE_PRMNTO01_IXOB_Q",
+  "start": "1959-01-01",
+  "end": "2023-07-01",
+  "n": 259,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.PRMNTO01.IXOBSA.M",
+  "file": "CHE_PRMNTO01_IXOBSA_M",
+  "start": "2010-10-01",
+  "end": "2023-09-01",
+  "n": 156,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.PRMNTO01.IXOBSA.Q",
+  "file": "CHE_PRMNTO01_IXOBSA_Q",
+  "start": "2004-01-01",
+  "end": "2023-07-01",
+  "n": 79,
+  "name": "Switzerland \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.PRMNTO01.GPSA.M",
+  "file": "EA19_PRMNTO01_GPSA_M",
+  "start": "1980-02-01",
+  "end": "2023-10-01",
+  "n": 508,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous"
+ },
+ {
+  "code": "EA19.PRMNTO01.GPSA.Q",
+  "file": "EA19_PRMNTO01_GPSA_Q",
+  "start": "1980-04-01",
+  "end": "2023-07-01",
+  "n": 172,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous"
+ },
+ {
+  "code": "EA19.PRMNTO01.GYSA.M",
+  "file": "EA19_PRMNTO01_GYSA_M",
+  "start": "1981-01-01",
+  "end": "2023-10-01",
+  "n": 509,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same per"
+ },
+ {
+  "code": "EA19.PRMNTO01.GYSA.Q",
+  "file": "EA19_PRMNTO01_GYSA_Q",
+  "start": "1981-01-01",
+  "end": "2023-07-01",
+  "n": 171,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same per"
+ },
+ {
+  "code": "EA19.PRMNTO01.IXNB.M",
+  "file": "EA19_PRMNTO01_IXNB_M",
+  "start": "1980-01-01",
+  "end": "2023-10-01",
+  "n": 526,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base \u2013 "
+ },
+ {
+  "code": "EA19.PRMNTO01.IXNB.Q",
+  "file": "EA19_PRMNTO01_IXNB_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base \u2013 "
+ },
+ {
+  "code": "EA19.PRMNTO01.IXNBSA.M",
+  "file": "EA19_PRMNTO01_IXNBSA_M",
+  "start": "1980-01-01",
+  "end": "2023-10-01",
+  "n": 526,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base, s"
+ },
+ {
+  "code": "EA19.PRMNTO01.IXNBSA.Q",
+  "file": "EA19_PRMNTO01_IXNBSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base, s"
+ },
+ {
+  "code": "EA19.PRMNTO01.IXOB.M",
+  "file": "EA19_PRMNTO01_IXOB_M",
+  "start": "1980-01-01",
+  "end": "2023-10-01",
+  "n": 526,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Mon"
+ },
+ {
+  "code": "EA19.PRMNTO01.IXOB.Q",
+  "file": "EA19_PRMNTO01_IXOB_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Qua"
+ },
+ {
+  "code": "EA19.PRMNTO01.IXOBSA.M",
+  "file": "EA19_PRMNTO01_IXOBSA_M",
+  "start": "1980-01-01",
+  "end": "2023-10-01",
+  "n": 526,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a."
+ },
+ {
+  "code": "EA19.PRMNTO01.IXOBSA.Q",
+  "file": "EA19_PRMNTO01_IXOBSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (19 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a."
+ },
+ {
+  "code": "EA20.PRMNTO01.GPSA.M",
+  "file": "EA20_PRMNTO01_GPSA_M",
+  "start": "1980-02-01",
+  "end": "2023-11-01",
+  "n": 511,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous"
+ },
+ {
+  "code": "EA20.PRMNTO01.GPSA.Q",
+  "file": "EA20_PRMNTO01_GPSA_Q",
+  "start": "1980-04-01",
+  "end": "2023-07-01",
+  "n": 172,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous"
+ },
+ {
+  "code": "EA20.PRMNTO01.GYSA.M",
+  "file": "EA20_PRMNTO01_GYSA_M",
+  "start": "1981-01-01",
+  "end": "2023-11-01",
+  "n": 510,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same per"
+ },
+ {
+  "code": "EA20.PRMNTO01.GYSA.Q",
+  "file": "EA20_PRMNTO01_GYSA_Q",
+  "start": "1981-01-01",
+  "end": "2023-07-01",
+  "n": 171,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same per"
+ },
+ {
+  "code": "EA20.PRMNTO01.IXNB.M",
+  "file": "EA20_PRMNTO01_IXNB_M",
+  "start": "1980-01-01",
+  "end": "2023-11-01",
+  "n": 527,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base \u2013 "
+ },
+ {
+  "code": "EA20.PRMNTO01.IXNB.Q",
+  "file": "EA20_PRMNTO01_IXNB_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base \u2013 "
+ },
+ {
+  "code": "EA20.PRMNTO01.IXNBSA.M",
+  "file": "EA20_PRMNTO01_IXNBSA_M",
+  "start": "1980-01-01",
+  "end": "2023-11-01",
+  "n": 527,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base, s"
+ },
+ {
+  "code": "EA20.PRMNTO01.IXNBSA.Q",
+  "file": "EA20_PRMNTO01_IXNBSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base, s"
+ },
+ {
+  "code": "EA20.PRMNTO01.IXOB.M",
+  "file": "EA20_PRMNTO01_IXOB_M",
+  "start": "1980-01-01",
+  "end": "2023-11-01",
+  "n": 527,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Mon"
+ },
+ {
+  "code": "EA20.PRMNTO01.IXOB.Q",
+  "file": "EA20_PRMNTO01_IXOB_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Qua"
+ },
+ {
+  "code": "EA20.PRMNTO01.IXOBSA.M",
+  "file": "EA20_PRMNTO01_IXOBSA_M",
+  "start": "1980-01-01",
+  "end": "2023-11-01",
+  "n": 527,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a."
+ },
+ {
+  "code": "EA20.PRMNTO01.IXOBSA.Q",
+  "file": "EA20_PRMNTO01_IXOBSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Euro area (20 countries) \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a."
+ },
+ {
+  "code": "GBR.PRMNTO01.GPSA.M",
+  "file": "GBR_PRMNTO01_GPSA_M",
+  "start": "1948-02-01",
+  "end": "2023-11-01",
+  "n": 820,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s"
+ },
+ {
+  "code": "GBR.PRMNTO01.GPSA.Q",
+  "file": "GBR_PRMNTO01_GPSA_Q",
+  "start": "1948-04-01",
+  "end": "2023-07-01",
+  "n": 296,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s"
+ },
+ {
+  "code": "GBR.PRMNTO01.GYSA.M",
+  "file": "GBR_PRMNTO01_GYSA_M",
+  "start": "1949-01-01",
+  "end": "2023-11-01",
+  "n": 881,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previo"
+ },
+ {
+  "code": "GBR.PRMNTO01.GYSA.Q",
+  "file": "GBR_PRMNTO01_GYSA_Q",
+  "start": "1949-01-01",
+  "end": "2023-07-01",
+  "n": 298,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previo"
+ },
+ {
+  "code": "GBR.PRMNTO01.IXOB.M",
+  "file": "GBR_PRMNTO01_IXOB_M",
+  "start": "1997-01-01",
+  "end": "2023-11-01",
+  "n": 323,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "GBR.PRMNTO01.IXOB.Q",
+  "file": "GBR_PRMNTO01_IXOB_Q",
+  "start": "1997-01-01",
+  "end": "2023-07-01",
+  "n": 107,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.PRMNTO01.IXOBSA.M",
+  "file": "GBR_PRMNTO01_IXOBSA_M",
+  "start": "1948-01-01",
+  "end": "2023-11-01",
+  "n": 911,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.PRMNTO01.IXOBSA.Q",
+  "file": "GBR_PRMNTO01_IXOBSA_Q",
+  "start": "1948-01-01",
+  "end": "2023-07-01",
+  "n": 303,
+  "name": "United Kingdom \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Quarter"
+ },
+ {
+  "code": "JPN.PRMNTO01.GPSA.M",
+  "file": "JPN_PRMNTO01_GPSA_M",
+  "start": "1955-02-01",
+  "end": "2023-11-01",
+  "n": 794,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s.a. \u2013 Mon"
+ },
+ {
+  "code": "JPN.PRMNTO01.GYSA.M",
+  "file": "JPN_PRMNTO01_GYSA_M",
+  "start": "1956-01-01",
+  "end": "2023-11-01",
+  "n": 811,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previous year, "
+ },
+ {
+  "code": "JPN.PRMNTO01.IXNB.M",
+  "file": "JPN_PRMNTO01_IXNB_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "JPN.PRMNTO01.IXNB.Q",
+  "file": "JPN_PRMNTO01_IXNB_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.PRMNTO01.IXNBSA.M",
+  "file": "JPN_PRMNTO01_IXNBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.PRMNTO01.IXNBSA.Q",
+  "file": "JPN_PRMNTO01_IXNBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index source base, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.PRMNTO01.IXOB.M",
+  "file": "JPN_PRMNTO01_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "JPN.PRMNTO01.IXOBSA.M",
+  "file": "JPN_PRMNTO01_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.PRMNTO01.IXOBSA.Q",
+  "file": "JPN_PRMNTO01_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.PRMNTO01.GPSA.M",
+  "file": "USA_PRMNTO01_GPSA_M",
+  "start": "1919-02-01",
+  "end": "2023-11-01",
+  "n": 1235,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s."
+ },
+ {
+  "code": "USA.PRMNTO01.GPSA.Q",
+  "file": "USA_PRMNTO01_GPSA_Q",
+  "start": "1919-04-01",
+  "end": "2023-07-01",
+  "n": 417,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate previous period, s."
+ },
+ {
+  "code": "USA.PRMNTO01.GYSA.M",
+  "file": "USA_PRMNTO01_GYSA_M",
+  "start": "1920-01-01",
+  "end": "2023-11-01",
+  "n": 1244,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previou"
+ },
+ {
+  "code": "USA.PRMNTO01.GYSA.Q",
+  "file": "USA_PRMNTO01_GYSA_Q",
+  "start": "1920-01-01",
+  "end": "2023-07-01",
+  "n": 415,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Growth rate same period previou"
+ },
+ {
+  "code": "USA.PRMNTO01.IXOB.M",
+  "file": "USA_PRMNTO01_IXOB_M",
+  "start": "1919-01-01",
+  "end": "2023-11-01",
+  "n": 1259,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "USA.PRMNTO01.IXOB.Q",
+  "file": "USA_PRMNTO01_IXOB_Q",
+  "start": "1919-01-01",
+  "end": "2023-07-01",
+  "n": 419,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "USA.PRMNTO01.IXOBSA.M",
+  "file": "USA_PRMNTO01_IXOBSA_M",
+  "start": "1919-01-01",
+  "end": "2023-11-01",
+  "n": 1259,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.PRMNTO01.IXOBSA.Q",
+  "file": "USA_PRMNTO01_IXOBSA_Q",
+  "start": "1919-01-01",
+  "end": "2023-07-01",
+  "n": 419,
+  "name": "United States \u2013 Production > Manufacturing > Total manufacturing > Total manufacturing \u2013 Index 2015=100, s.a. \u2013 Quarterl"
+ },
+ {
+  "code": "AUS.SLRTTO01.GPSA.Q",
+  "file": "AUS_SLRTTO01_GPSA_Q",
+  "start": "1983-10-01",
+  "end": "2023-07-01",
+  "n": 160,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.SLRTTO01.GYSA.Q",
+  "file": "AUS_SLRTTO01_GYSA_Q",
+  "start": "1984-07-01",
+  "end": "2023-07-01",
+  "n": 157,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.SLRTTO01.IXOB.Q",
+  "file": "AUS_SLRTTO01_IXOB_Q",
+  "start": "1983-07-01",
+  "end": "2023-07-01",
+  "n": 161,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.SLRTTO01.IXOBSA.Q",
+  "file": "AUS_SLRTTO01_IXOBSA_Q",
+  "start": "1983-07-01",
+  "end": "2023-07-01",
+  "n": 161,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.SLRTTO01.QL.Q",
+  "file": "AUS_SLRTTO01_QL_Q",
+  "start": "1983-07-01",
+  "end": "2023-07-01",
+  "n": 161,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Quarterly level \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.SLRTTO01.QLSA.Q",
+  "file": "AUS_SLRTTO01_QLSA_Q",
+  "start": "1983-07-01",
+  "end": "2023-07-01",
+  "n": 161,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Quarterly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.SLRTTO01.GPSA.M",
+  "file": "CHE_SLRTTO01_GPSA_M",
+  "start": "1955-02-01",
+  "end": "2023-11-01",
+  "n": 815,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO01.GPSA.Q",
+  "file": "CHE_SLRTTO01_GPSA_Q",
+  "start": "1955-04-01",
+  "end": "2023-07-01",
+  "n": 273,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.SLRTTO01.GYSA.M",
+  "file": "CHE_SLRTTO01_GYSA_M",
+  "start": "1956-01-01",
+  "end": "2023-11-01",
+  "n": 810,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO01.GYSA.Q",
+  "file": "CHE_SLRTTO01_GYSA_Q",
+  "start": "1956-01-01",
+  "end": "2023-07-01",
+  "n": 271,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Quarter"
+ },
+ {
+  "code": "CHE.SLRTTO01.IXOB.M",
+  "file": "CHE_SLRTTO01_IXOB_M",
+  "start": "2000-01-01",
+  "end": "2023-11-01",
+  "n": 287,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO01.IXOB.Q",
+  "file": "CHE_SLRTTO01_IXOB_Q",
+  "start": "2000-01-01",
+  "end": "2023-07-01",
+  "n": 95,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.SLRTTO01.IXOBSA.M",
+  "file": "CHE_SLRTTO01_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO01.IXOBSA.Q",
+  "file": "CHE_SLRTTO01_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.SLRTTO01.GPSA.M",
+  "file": "EA19_SLRTTO01_GPSA_M",
+  "start": "1995-02-01",
+  "end": "2023-10-01",
+  "n": 328,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Mont"
+ },
+ {
+  "code": "EA19.SLRTTO01.GPSA.Q",
+  "file": "EA19_SLRTTO01_GPSA_Q",
+  "start": "1995-04-01",
+  "end": "2023-07-01",
+  "n": 112,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Quar"
+ },
+ {
+  "code": "EA19.SLRTTO01.GYSA.M",
+  "file": "EA19_SLRTTO01_GYSA_M",
+  "start": "1996-01-01",
+  "end": "2023-10-01",
+  "n": 331,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s"
+ },
+ {
+  "code": "EA19.SLRTTO01.GYSA.Q",
+  "file": "EA19_SLRTTO01_GYSA_Q",
+  "start": "1996-01-01",
+  "end": "2023-07-01",
+  "n": 111,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s"
+ },
+ {
+  "code": "EA19.SLRTTO01.IXOB.M",
+  "file": "EA19_SLRTTO01_IXOB_M",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 346,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "EA19.SLRTTO01.IXOB.Q",
+  "file": "EA19_SLRTTO01_IXOB_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.SLRTTO01.IXOBSA.M",
+  "file": "EA19_SLRTTO01_IXOBSA_M",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 346,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "EA19.SLRTTO01.IXOBSA.Q",
+  "file": "EA19_SLRTTO01_IXOBSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.SLRTTO01.GPSA.M",
+  "file": "EA20_SLRTTO01_GPSA_M",
+  "start": "1995-02-01",
+  "end": "2023-11-01",
+  "n": 324,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Mont"
+ },
+ {
+  "code": "EA20.SLRTTO01.GPSA.Q",
+  "file": "EA20_SLRTTO01_GPSA_Q",
+  "start": "1995-04-01",
+  "end": "2023-07-01",
+  "n": 112,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Quar"
+ },
+ {
+  "code": "EA20.SLRTTO01.GYSA.M",
+  "file": "EA20_SLRTTO01_GYSA_M",
+  "start": "1996-01-01",
+  "end": "2023-11-01",
+  "n": 333,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s"
+ },
+ {
+  "code": "EA20.SLRTTO01.GYSA.Q",
+  "file": "EA20_SLRTTO01_GYSA_Q",
+  "start": "1996-01-01",
+  "end": "2023-07-01",
+  "n": 111,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s"
+ },
+ {
+  "code": "EA20.SLRTTO01.IXOB.M",
+  "file": "EA20_SLRTTO01_IXOB_M",
+  "start": "1995-01-01",
+  "end": "2023-11-01",
+  "n": 347,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "EA20.SLRTTO01.IXOB.Q",
+  "file": "EA20_SLRTTO01_IXOB_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.SLRTTO01.IXOBSA.M",
+  "file": "EA20_SLRTTO01_IXOBSA_M",
+  "start": "1995-01-01",
+  "end": "2023-11-01",
+  "n": 347,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "EA20.SLRTTO01.IXOBSA.Q",
+  "file": "EA20_SLRTTO01_IXOBSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.SLRTTO01.GPSA.M",
+  "file": "GBR_SLRTTO01_GPSA_M",
+  "start": "1957-02-01",
+  "end": "2023-12-01",
+  "n": 760,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.SLRTTO01.GPSA.Q",
+  "file": "GBR_SLRTTO01_GPSA_Q",
+  "start": "1957-04-01",
+  "end": "2023-10-01",
+  "n": 264,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.SLRTTO01.GYSA.M",
+  "file": "GBR_SLRTTO01_GYSA_M",
+  "start": "1958-01-01",
+  "end": "2023-12-01",
+  "n": 780,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Mont"
+ },
+ {
+  "code": "GBR.SLRTTO01.GYSA.Q",
+  "file": "GBR_SLRTTO01_GYSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-10-01",
+  "n": 263,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Quar"
+ },
+ {
+  "code": "GBR.SLRTTO01.IXOBSA.M",
+  "file": "GBR_SLRTTO01_IXOBSA_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.SLRTTO01.IXOBSA.Q",
+  "file": "GBR_SLRTTO01_IXOBSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.SLRTTO01.GPSA.M",
+  "file": "JPN_SLRTTO01_GPSA_M",
+  "start": "1955-02-01",
+  "end": "2023-10-01",
+  "n": 822,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.SLRTTO01.GPSA.Q",
+  "file": "JPN_SLRTTO01_GPSA_Q",
+  "start": "1955-04-01",
+  "end": "2023-07-01",
+  "n": 274,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.SLRTTO01.GYSA.M",
+  "file": "JPN_SLRTTO01_GYSA_M",
+  "start": "1956-01-01",
+  "end": "2023-10-01",
+  "n": 814,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.SLRTTO01.GYSA.Q",
+  "file": "JPN_SLRTTO01_GYSA_Q",
+  "start": "1956-01-01",
+  "end": "2023-07-01",
+  "n": 271,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.SLRTTO01.IXOBSA.M",
+  "file": "JPN_SLRTTO01_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 826,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.SLRTTO01.IXOBSA.Q",
+  "file": "JPN_SLRTTO01_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.SLRTTO01.GPSA.M",
+  "file": "USA_SLRTTO01_GPSA_M",
+  "start": "1955-02-01",
+  "end": "2023-11-01",
+  "n": 826,
+  "name": "United States \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.SLRTTO01.GYSA.M",
+  "file": "USA_SLRTTO01_GYSA_M",
+  "start": "1956-01-01",
+  "end": "2023-11-01",
+  "n": 815,
+  "name": "United States \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Growth rate same period previous year, s.a. \u2013 Month"
+ },
+ {
+  "code": "USA.SLRTTO01.IXOBSA.M",
+  "file": "USA_SLRTTO01_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 Sales > Retail trade > Total retail trade > Volume \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.SLRTTO02.ST.M",
+  "file": "AUS_SLRTTO02_ST_M",
+  "start": "1982-04-01",
+  "end": "2023-11-01",
+  "n": 500,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Level, rate or national currency \u2013 Monthly"
+ },
+ {
+  "code": "AUS.SLRTTO02.ST.Q",
+  "file": "AUS_SLRTTO02_ST_Q",
+  "start": "1982-04-01",
+  "end": "2023-07-01",
+  "n": 166,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Level, rate or national currency \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.SLRTTO02.STSA.M",
+  "file": "AUS_SLRTTO02_STSA_M",
+  "start": "1982-04-01",
+  "end": "2023-11-01",
+  "n": 500,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Level, rate or national currency, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.SLRTTO02.STSA.Q",
+  "file": "AUS_SLRTTO02_STSA_Q",
+  "start": "1982-04-01",
+  "end": "2023-07-01",
+  "n": 166,
+  "name": "Australia \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Level, rate or national currency, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXEB.M",
+  "file": "CHE_SLRTTO02_IXEB_M",
+  "start": "2000-01-01",
+  "end": "2023-11-01",
+  "n": 287,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index Eurostat base \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXEB.Q",
+  "file": "CHE_SLRTTO02_IXEB_Q",
+  "start": "2000-01-01",
+  "end": "2023-07-01",
+  "n": 95,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index Eurostat base \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXEBSA.M",
+  "file": "CHE_SLRTTO02_IXEBSA_M",
+  "start": "2000-01-01",
+  "end": "2023-11-01",
+  "n": 287,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index Eurostat base, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXEBSA.Q",
+  "file": "CHE_SLRTTO02_IXEBSA_Q",
+  "start": "2000-01-01",
+  "end": "2023-07-01",
+  "n": 95,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index Eurostat base, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXOB.M",
+  "file": "CHE_SLRTTO02_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXOB.Q",
+  "file": "CHE_SLRTTO02_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXOBSA.M",
+  "file": "CHE_SLRTTO02_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.SLRTTO02.IXOBSA.Q",
+  "file": "CHE_SLRTTO02_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Switzerland \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXNB.M",
+  "file": "EA19_SLRTTO02_IXNB_M",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 346,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXNB.Q",
+  "file": "EA19_SLRTTO02_IXNB_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXNBSA.M",
+  "file": "EA19_SLRTTO02_IXNBSA_M",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 346,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXNBSA.Q",
+  "file": "EA19_SLRTTO02_IXNBSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXOB.M",
+  "file": "EA19_SLRTTO02_IXOB_M",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 346,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXOB.Q",
+  "file": "EA19_SLRTTO02_IXOB_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXOBSA.M",
+  "file": "EA19_SLRTTO02_IXOBSA_M",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 346,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "EA19.SLRTTO02.IXOBSA.Q",
+  "file": "EA19_SLRTTO02_IXOBSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (19 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXNB.M",
+  "file": "EA20_SLRTTO02_IXNB_M",
+  "start": "1995-01-01",
+  "end": "2023-11-01",
+  "n": 347,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base \u2013 Monthly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXNB.Q",
+  "file": "EA20_SLRTTO02_IXNB_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXNBSA.M",
+  "file": "EA20_SLRTTO02_IXNBSA_M",
+  "start": "1995-01-01",
+  "end": "2023-11-01",
+  "n": 347,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXNBSA.Q",
+  "file": "EA20_SLRTTO02_IXNBSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index source base, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXOB.M",
+  "file": "EA20_SLRTTO02_IXOB_M",
+  "start": "1995-01-01",
+  "end": "2023-11-01",
+  "n": 347,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXOB.Q",
+  "file": "EA20_SLRTTO02_IXOB_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXOBSA.M",
+  "file": "EA20_SLRTTO02_IXOBSA_M",
+  "start": "1995-01-01",
+  "end": "2023-11-01",
+  "n": 347,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "EA20.SLRTTO02.IXOBSA.Q",
+  "file": "EA20_SLRTTO02_IXOBSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Euro area (20 countries) \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.SLRTTO02.IXOB.M",
+  "file": "GBR_SLRTTO02_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "GBR.SLRTTO02.IXOB.Q",
+  "file": "GBR_SLRTTO02_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.SLRTTO02.IXOBSA.M",
+  "file": "GBR_SLRTTO02_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.SLRTTO02.IXOBSA.Q",
+  "file": "GBR_SLRTTO02_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United Kingdom \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.SLRTTO02.IXOB.M",
+  "file": "JPN_SLRTTO02_IXOB_M",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 826,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "JPN.SLRTTO02.IXOB.Q",
+  "file": "JPN_SLRTTO02_IXOB_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.SLRTTO02.IXOBSA.M",
+  "file": "JPN_SLRTTO02_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 826,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.SLRTTO02.IXOBSA.Q",
+  "file": "JPN_SLRTTO02_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Japan \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.SLRTTO02.IXOBSA.M",
+  "file": "USA_SLRTTO02_IXOBSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Index 2015=100, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.SLRTTO02.ML.M",
+  "file": "USA_SLRTTO02_ML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Monthly level \u2013 Monthly"
+ },
+ {
+  "code": "USA.SLRTTO02.MLSA.M",
+  "file": "USA_SLRTTO02_MLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 Sales > Retail trade > Total retail trade > Value \u2013 Monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.LRHUTTTT.ST.M",
+  "file": "AUS_LRHUTTTT_ST_M",
+  "start": "1978-02-01",
+  "end": "2023-12-01",
+  "n": 551,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Leve"
+ },
+ {
+  "code": "AUS.LRHUTTTT.ST.Q",
+  "file": "AUS_LRHUTTTT_ST_Q",
+  "start": "1966-07-01",
+  "end": "2023-10-01",
+  "n": 230,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Leve"
+ },
+ {
+  "code": "AUS.LRHUTTTT.STSA.M",
+  "file": "AUS_LRHUTTTT_STSA_M",
+  "start": "1978-02-01",
+  "end": "2023-12-01",
+  "n": 551,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Leve"
+ },
+ {
+  "code": "AUS.LRHUTTTT.STSA.Q",
+  "file": "AUS_LRHUTTTT_STSA_Q",
+  "start": "1966-07-01",
+  "end": "2023-10-01",
+  "n": 230,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Leve"
+ },
+ {
+  "code": "CHE.LRHUTTTT.ST.Q",
+  "file": "CHE_LRHUTTTT_ST_Q",
+  "start": "1999-04-01",
+  "end": "2023-07-01",
+  "n": 66,
+  "name": "Switzerland \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Le"
+ },
+ {
+  "code": "CHE.LRHUTTTT.STSA.Q",
+  "file": "CHE_LRHUTTTT_STSA_Q",
+  "start": "1999-04-01",
+  "end": "2023-07-01",
+  "n": 66,
+  "name": "Switzerland \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Le"
+ },
+ {
+  "code": "EA20.LRHUTTTT.ST.M",
+  "file": "EA20_LRHUTTTT_ST_M",
+  "start": "1993-01-01",
+  "end": "2023-12-01",
+  "n": 372,
+  "name": "Euro area (20 countries) \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All"
+ },
+ {
+  "code": "EA20.LRHUTTTT.ST.Q",
+  "file": "EA20_LRHUTTTT_ST_Q",
+  "start": "1993-01-01",
+  "end": "2023-10-01",
+  "n": 124,
+  "name": "Euro area (20 countries) \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All"
+ },
+ {
+  "code": "EA20.LRHUTTTT.STSA.M",
+  "file": "EA20_LRHUTTTT_STSA_M",
+  "start": "1990-07-01",
+  "end": "2023-12-01",
+  "n": 402,
+  "name": "Euro area (20 countries) \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All"
+ },
+ {
+  "code": "EA20.LRHUTTTT.STSA.Q",
+  "file": "EA20_LRHUTTTT_STSA_Q",
+  "start": "1990-07-01",
+  "end": "2023-10-01",
+  "n": 134,
+  "name": "Euro area (20 countries) \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All"
+ },
+ {
+  "code": "GBR.LRHUTTTT.ST.M",
+  "file": "GBR_LRHUTTTT_ST_M",
+  "start": "1983-01-01",
+  "end": "2023-06-01",
+  "n": 486,
+  "name": "United Kingdom \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013"
+ },
+ {
+  "code": "GBR.LRHUTTTT.ST.Q",
+  "file": "GBR_LRHUTTTT_ST_Q",
+  "start": "1983-01-01",
+  "end": "2023-04-01",
+  "n": 162,
+  "name": "United Kingdom \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013"
+ },
+ {
+  "code": "GBR.LRHUTTTT.STSA.M",
+  "file": "GBR_LRHUTTTT_STSA_M",
+  "start": "1983-01-01",
+  "end": "2023-10-01",
+  "n": 490,
+  "name": "United Kingdom \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013"
+ },
+ {
+  "code": "GBR.LRHUTTTT.STSA.Q",
+  "file": "GBR_LRHUTTTT_STSA_Q",
+  "start": "1983-01-01",
+  "end": "2023-07-01",
+  "n": 163,
+  "name": "United Kingdom \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013"
+ },
+ {
+  "code": "JPN.LRHUTTTT.ST.M",
+  "file": "JPN_LRHUTTTT_ST_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Level, r"
+ },
+ {
+  "code": "JPN.LRHUTTTT.ST.Q",
+  "file": "JPN_LRHUTTTT_ST_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Level, r"
+ },
+ {
+  "code": "JPN.LRHUTTTT.STSA.M",
+  "file": "JPN_LRHUTTTT_STSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Level, r"
+ },
+ {
+  "code": "JPN.LRHUTTTT.STSA.Q",
+  "file": "JPN_LRHUTTTT_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 Level, r"
+ },
+ {
+  "code": "USA.LRHUTTTT.ST.M",
+  "file": "USA_LRHUTTTT_ST_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 "
+ },
+ {
+  "code": "USA.LRHUTTTT.ST.Q",
+  "file": "USA_LRHUTTTT_ST_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 "
+ },
+ {
+  "code": "USA.LRHUTTTT.STSA.M",
+  "file": "USA_LRHUTTTT_STSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 "
+ },
+ {
+  "code": "USA.LRHUTTTT.STSA.Q",
+  "file": "USA_LRHUTTTT_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Harmonised unemployment - monthly rates > Total > All persons \u2013 "
+ },
+ {
+  "code": "AUS.LRUNTTTT.ST.M",
+  "file": "AUS_LRUNTTTT_ST_M",
+  "start": "1978-02-01",
+  "end": "2023-12-01",
+  "n": 551,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or "
+ },
+ {
+  "code": "AUS.LRUNTTTT.ST.Q",
+  "file": "AUS_LRUNTTTT_ST_Q",
+  "start": "1966-07-01",
+  "end": "2023-10-01",
+  "n": 230,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or "
+ },
+ {
+  "code": "AUS.LRUNTTTT.STSA.M",
+  "file": "AUS_LRUNTTTT_STSA_M",
+  "start": "1978-02-01",
+  "end": "2023-12-01",
+  "n": 551,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or "
+ },
+ {
+  "code": "AUS.LRUNTTTT.STSA.Q",
+  "file": "AUS_LRUNTTTT_STSA_Q",
+  "start": "1966-07-01",
+  "end": "2023-10-01",
+  "n": 230,
+  "name": "Australia \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or "
+ },
+ {
+  "code": "CHE.LRUNTTTT.ST.Q",
+  "file": "CHE_LRUNTTTT_ST_Q",
+  "start": "1999-04-01",
+  "end": "2023-07-01",
+  "n": 66,
+  "name": "Switzerland \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate o"
+ },
+ {
+  "code": "CHE.LRUNTTTT.STSA.Q",
+  "file": "CHE_LRUNTTTT_STSA_Q",
+  "start": "1999-04-01",
+  "end": "2023-07-01",
+  "n": 66,
+  "name": "Switzerland \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate o"
+ },
+ {
+  "code": "EA20.LRUNTTTT.ST.Q",
+  "file": "EA20_LRUNTTTT_ST_Q",
+  "start": "1998-04-01",
+  "end": "2023-07-01",
+  "n": 82,
+  "name": "Euro area (20 countries) \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 "
+ },
+ {
+  "code": "EA20.LRUNTTTT.STSA.Q",
+  "file": "EA20_LRUNTTTT_STSA_Q",
+  "start": "2005-01-01",
+  "end": "2023-07-01",
+  "n": 75,
+  "name": "Euro area (20 countries) \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 "
+ },
+ {
+  "code": "GBR.LRUNTTTT.ST.Q",
+  "file": "GBR_LRUNTTTT_ST_Q",
+  "start": "1992-04-01",
+  "end": "2023-04-01",
+  "n": 125,
+  "name": "United Kingdom \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rat"
+ },
+ {
+  "code": "GBR.LRUNTTTT.STSA.Q",
+  "file": "GBR_LRUNTTTT_STSA_Q",
+  "start": "1971-01-01",
+  "end": "2023-07-01",
+  "n": 211,
+  "name": "United Kingdom \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rat"
+ },
+ {
+  "code": "JPN.LRUNTTTT.ST.M",
+  "file": "JPN_LRUNTTTT_ST_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or nati"
+ },
+ {
+  "code": "JPN.LRUNTTTT.ST.Q",
+  "file": "JPN_LRUNTTTT_ST_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or nati"
+ },
+ {
+  "code": "JPN.LRUNTTTT.STSA.M",
+  "file": "JPN_LRUNTTTT_STSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or nati"
+ },
+ {
+  "code": "JPN.LRUNTTTT.STSA.Q",
+  "file": "JPN_LRUNTTTT_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate or nati"
+ },
+ {
+  "code": "USA.LRUNTTTT.ST.M",
+  "file": "USA_LRUNTTTT_ST_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate"
+ },
+ {
+  "code": "USA.LRUNTTTT.ST.Q",
+  "file": "USA_LRUNTTTT_ST_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate"
+ },
+ {
+  "code": "USA.LRUNTTTT.STSA.M",
+  "file": "USA_LRUNTTTT_STSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate"
+ },
+ {
+  "code": "USA.LRUNTTTT.STSA.Q",
+  "file": "USA_LRUNTTTT_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "United States \u2013 Labour Force Survey - quarterly rates > Unemployment rate > Aged 15 and over > All persons \u2013 Level, rate"
+ },
+ {
+  "code": "CHE.LMUNRRTT.ST.M",
+  "file": "CHE_LMUNRRTT_ST_M",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 826,
+  "name": "Switzerland \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or national c"
+ },
+ {
+  "code": "CHE.LMUNRRTT.ST.Q",
+  "file": "CHE_LMUNRRTT_ST_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Switzerland \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or national c"
+ },
+ {
+  "code": "CHE.LMUNRRTT.STSA.M",
+  "file": "CHE_LMUNRRTT_STSA_M",
+  "start": "1970-01-01",
+  "end": "2023-10-01",
+  "n": 646,
+  "name": "Switzerland \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or national c"
+ },
+ {
+  "code": "CHE.LMUNRRTT.STSA.Q",
+  "file": "CHE_LMUNRRTT_STSA_Q",
+  "start": "1970-01-01",
+  "end": "2023-07-01",
+  "n": 215,
+  "name": "Switzerland \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or national c"
+ },
+ {
+  "code": "GBR.LMUNRRTT.ST.M",
+  "file": "GBR_LMUNRRTT_ST_M",
+  "start": "1983-06-01",
+  "end": "2023-10-01",
+  "n": 485,
+  "name": "United Kingdom \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or nationa"
+ },
+ {
+  "code": "GBR.LMUNRRTT.ST.Q",
+  "file": "GBR_LMUNRRTT_ST_Q",
+  "start": "1983-07-01",
+  "end": "2023-07-01",
+  "n": 161,
+  "name": "United Kingdom \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or nationa"
+ },
+ {
+  "code": "GBR.LMUNRRTT.STSA.M",
+  "file": "GBR_LMUNRRTT_STSA_M",
+  "start": "1955-01-01",
+  "end": "2021-08-01",
+  "n": 800,
+  "name": "United Kingdom \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or nationa"
+ },
+ {
+  "code": "GBR.LMUNRRTT.STSA.Q",
+  "file": "GBR_LMUNRRTT_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2021-04-01",
+  "n": 266,
+  "name": "United Kingdom \u2013 Labour - other labour market measures > Registered unemployment > Rate > Total \u2013 Level, rate or nationa"
+ },
+ {
+  "code": "AUS.XTEXVA01.CXML.M",
+  "file": "AUS_XTEXVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-11-01",
+  "n": 803,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTEXVA01.CXML.Q",
+  "file": "AUS_XTEXVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTEXVA01.CXMLSA.M",
+  "file": "AUS_XTEXVA01_CXMLSA_M",
+  "start": "1958-01-01",
+  "end": "2023-11-01",
+  "n": 791,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTEXVA01.CXMLSA.Q",
+  "file": "AUS_XTEXVA01_CXMLSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-07-01",
+  "n": 263,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTEXVA01.GPSA.M",
+  "file": "AUS_XTEXVA01_GPSA_M",
+  "start": "1958-02-01",
+  "end": "2023-11-01",
+  "n": 790,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTEXVA01.GPSA.Q",
+  "file": "AUS_XTEXVA01_GPSA_Q",
+  "start": "1958-04-01",
+  "end": "2023-07-01",
+  "n": 262,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTEXVA01.GYSA.M",
+  "file": "AUS_XTEXVA01_GYSA_M",
+  "start": "1959-01-01",
+  "end": "2023-11-01",
+  "n": 779,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Monthl"
+ },
+ {
+  "code": "AUS.XTEXVA01.GYSA.Q",
+  "file": "AUS_XTEXVA01_GYSA_Q",
+  "start": "1959-01-01",
+  "end": "2023-07-01",
+  "n": 259,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Quarte"
+ },
+ {
+  "code": "AUS.XTEXVA01.NCML.M",
+  "file": "AUS_XTEXVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTEXVA01.NCML.Q",
+  "file": "AUS_XTEXVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTEXVA01.NCMLSA.M",
+  "file": "AUS_XTEXVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTEXVA01.NCMLSA.Q",
+  "file": "AUS_XTEXVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTEXVA01.STSA.Q",
+  "file": "AUS_XTEXVA01_STSA_Q",
+  "start": "1959-07-01",
+  "end": "2023-07-01",
+  "n": 257,
+  "name": "Australia \u2013 International Trade > Exports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTEXVA01.CXML.M",
+  "file": "CHE_XTEXVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTEXVA01.CXML.Q",
+  "file": "CHE_XTEXVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTEXVA01.CXMLSA.M",
+  "file": "CHE_XTEXVA01_CXMLSA_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTEXVA01.CXMLSA.Q",
+  "file": "CHE_XTEXVA01_CXMLSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTEXVA01.GPSA.M",
+  "file": "CHE_XTEXVA01_GPSA_M",
+  "start": "1957-02-01",
+  "end": "2023-12-01",
+  "n": 803,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTEXVA01.GPSA.Q",
+  "file": "CHE_XTEXVA01_GPSA_Q",
+  "start": "1957-04-01",
+  "end": "2023-10-01",
+  "n": 267,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTEXVA01.GYSA.M",
+  "file": "CHE_XTEXVA01_GYSA_M",
+  "start": "1958-01-01",
+  "end": "2023-12-01",
+  "n": 792,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Mont"
+ },
+ {
+  "code": "CHE.XTEXVA01.GYSA.Q",
+  "file": "CHE_XTEXVA01_GYSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-10-01",
+  "n": 264,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Quar"
+ },
+ {
+  "code": "CHE.XTEXVA01.NCML.M",
+  "file": "CHE_XTEXVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTEXVA01.NCML.Q",
+  "file": "CHE_XTEXVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTEXVA01.NCMLSA.M",
+  "file": "CHE_XTEXVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTEXVA01.NCMLSA.Q",
+  "file": "CHE_XTEXVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTEXVA01.STSA.Q",
+  "file": "CHE_XTEXVA01_STSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Switzerland \u2013 International Trade > Exports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.XTEXVA01.CXML.M",
+  "file": "EA20_XTEXVA01_CXML_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "EA20.XTEXVA01.CXML.Q",
+  "file": "EA20_XTEXVA01_CXML_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.XTEXVA01.CXMLSA.M",
+  "file": "EA20_XTEXVA01_CXMLSA_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Mon"
+ },
+ {
+  "code": "EA20.XTEXVA01.CXMLSA.Q",
+  "file": "EA20_XTEXVA01_CXMLSA_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Qua"
+ },
+ {
+  "code": "EA20.XTEXVA01.GPSA.M",
+  "file": "EA20_XTEXVA01_GPSA_M",
+  "start": "1990-02-01",
+  "end": "2023-11-01",
+  "n": 406,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 M"
+ },
+ {
+  "code": "EA20.XTEXVA01.GPSA.Q",
+  "file": "EA20_XTEXVA01_GPSA_Q",
+  "start": "1990-04-01",
+  "end": "2023-07-01",
+  "n": 134,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Q"
+ },
+ {
+  "code": "EA20.XTEXVA01.GYSA.M",
+  "file": "EA20_XTEXVA01_GYSA_M",
+  "start": "1991-01-01",
+  "end": "2023-11-01",
+  "n": 395,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year"
+ },
+ {
+  "code": "EA20.XTEXVA01.GYSA.Q",
+  "file": "EA20_XTEXVA01_GYSA_Q",
+  "start": "1991-01-01",
+  "end": "2023-07-01",
+  "n": 131,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year"
+ },
+ {
+  "code": "EA20.XTEXVA01.NCML.M",
+  "file": "EA20_XTEXVA01_NCML_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Mo"
+ },
+ {
+  "code": "EA20.XTEXVA01.NCML.Q",
+  "file": "EA20_XTEXVA01_NCML_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Qu"
+ },
+ {
+  "code": "EA20.XTEXVA01.NCMLSA.M",
+  "file": "EA20_XTEXVA01_NCMLSA_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a"
+ },
+ {
+  "code": "EA20.XTEXVA01.NCMLSA.Q",
+  "file": "EA20_XTEXVA01_NCMLSA_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a"
+ },
+ {
+  "code": "GBR.XTEXVA01.CXML.M",
+  "file": "GBR_XTEXVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-11-01",
+  "n": 803,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTEXVA01.CXML.Q",
+  "file": "GBR_XTEXVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTEXVA01.CXMLSA.M",
+  "file": "GBR_XTEXVA01_CXMLSA_M",
+  "start": "1957-01-01",
+  "end": "2023-11-01",
+  "n": 803,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTEXVA01.CXMLSA.Q",
+  "file": "GBR_XTEXVA01_CXMLSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTEXVA01.GPSA.M",
+  "file": "GBR_XTEXVA01_GPSA_M",
+  "start": "1957-02-01",
+  "end": "2023-11-01",
+  "n": 802,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTEXVA01.GPSA.Q",
+  "file": "GBR_XTEXVA01_GPSA_Q",
+  "start": "1957-04-01",
+  "end": "2023-07-01",
+  "n": 266,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTEXVA01.GYSA.M",
+  "file": "GBR_XTEXVA01_GYSA_M",
+  "start": "1958-01-01",
+  "end": "2023-11-01",
+  "n": 791,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 M"
+ },
+ {
+  "code": "GBR.XTEXVA01.GYSA.Q",
+  "file": "GBR_XTEXVA01_GYSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-07-01",
+  "n": 263,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Q"
+ },
+ {
+  "code": "GBR.XTEXVA01.NCML.M",
+  "file": "GBR_XTEXVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTEXVA01.NCML.Q",
+  "file": "GBR_XTEXVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTEXVA01.NCMLSA.M",
+  "file": "GBR_XTEXVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthl"
+ },
+ {
+  "code": "GBR.XTEXVA01.NCMLSA.Q",
+  "file": "GBR_XTEXVA01_NCMLSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarte"
+ },
+ {
+  "code": "GBR.XTEXVA01.STSA.Q",
+  "file": "GBR_XTEXVA01_STSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "United Kingdom \u2013 International Trade > Exports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarte"
+ },
+ {
+  "code": "JPN.XTEXVA01.CXML.M",
+  "file": "JPN_XTEXVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTEXVA01.CXML.Q",
+  "file": "JPN_XTEXVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTEXVA01.CXMLSA.M",
+  "file": "JPN_XTEXVA01_CXMLSA_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTEXVA01.CXMLSA.Q",
+  "file": "JPN_XTEXVA01_CXMLSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTEXVA01.GPSA.M",
+  "file": "JPN_XTEXVA01_GPSA_M",
+  "start": "1957-02-01",
+  "end": "2023-12-01",
+  "n": 803,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTEXVA01.GPSA.Q",
+  "file": "JPN_XTEXVA01_GPSA_Q",
+  "start": "1957-04-01",
+  "end": "2023-10-01",
+  "n": 267,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTEXVA01.GYSA.M",
+  "file": "JPN_XTEXVA01_GYSA_M",
+  "start": "1958-01-01",
+  "end": "2023-12-01",
+  "n": 792,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTEXVA01.GYSA.Q",
+  "file": "JPN_XTEXVA01_GYSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-10-01",
+  "n": 264,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTEXVA01.NCML.M",
+  "file": "JPN_XTEXVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTEXVA01.NCML.Q",
+  "file": "JPN_XTEXVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTEXVA01.NCMLSA.M",
+  "file": "JPN_XTEXVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTEXVA01.NCMLSA.Q",
+  "file": "JPN_XTEXVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTEXVA01.STSA.Q",
+  "file": "JPN_XTEXVA01_STSA_Q",
+  "start": "1994-01-01",
+  "end": "2023-07-01",
+  "n": 119,
+  "name": "Japan \u2013 International Trade > Exports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTEXVA01.CXML.M",
+  "file": "USA_XTEXVA01_CXML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTEXVA01.CXML.Q",
+  "file": "USA_XTEXVA01_CXML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTEXVA01.CXMLSA.M",
+  "file": "USA_XTEXVA01_CXMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTEXVA01.CXMLSA.Q",
+  "file": "USA_XTEXVA01_CXMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTEXVA01.GPSA.M",
+  "file": "USA_XTEXVA01_GPSA_M",
+  "start": "1955-02-01",
+  "end": "2023-11-01",
+  "n": 825,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTEXVA01.GPSA.Q",
+  "file": "USA_XTEXVA01_GPSA_Q",
+  "start": "1955-04-01",
+  "end": "2023-07-01",
+  "n": 273,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTEXVA01.GYSA.M",
+  "file": "USA_XTEXVA01_GYSA_M",
+  "start": "1956-01-01",
+  "end": "2023-11-01",
+  "n": 815,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Mo"
+ },
+ {
+  "code": "USA.XTEXVA01.GYSA.Q",
+  "file": "USA_XTEXVA01_GYSA_Q",
+  "start": "1956-01-01",
+  "end": "2023-07-01",
+  "n": 271,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Qu"
+ },
+ {
+  "code": "USA.XTEXVA01.NCML.M",
+  "file": "USA_XTEXVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTEXVA01.NCML.Q",
+  "file": "USA_XTEXVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTEXVA01.NCMLSA.M",
+  "file": "USA_XTEXVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTEXVA01.NCMLSA.Q",
+  "file": "USA_XTEXVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarter"
+ },
+ {
+  "code": "USA.XTEXVA01.STSA.Q",
+  "file": "USA_XTEXVA01_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Exports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarter"
+ },
+ {
+  "code": "AUS.XTIMVA01.CXML.M",
+  "file": "AUS_XTIMVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-11-01",
+  "n": 803,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTIMVA01.CXML.Q",
+  "file": "AUS_XTIMVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTIMVA01.CXMLSA.M",
+  "file": "AUS_XTIMVA01_CXMLSA_M",
+  "start": "1958-01-01",
+  "end": "2023-11-01",
+  "n": 791,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTIMVA01.CXMLSA.Q",
+  "file": "AUS_XTIMVA01_CXMLSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-07-01",
+  "n": 263,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTIMVA01.GPSA.M",
+  "file": "AUS_XTIMVA01_GPSA_M",
+  "start": "1958-02-01",
+  "end": "2023-11-01",
+  "n": 790,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTIMVA01.GPSA.Q",
+  "file": "AUS_XTIMVA01_GPSA_Q",
+  "start": "1958-04-01",
+  "end": "2023-07-01",
+  "n": 262,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTIMVA01.GYSA.M",
+  "file": "AUS_XTIMVA01_GYSA_M",
+  "start": "1959-01-01",
+  "end": "2023-11-01",
+  "n": 779,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Monthl"
+ },
+ {
+  "code": "AUS.XTIMVA01.GYSA.Q",
+  "file": "AUS_XTIMVA01_GYSA_Q",
+  "start": "1959-01-01",
+  "end": "2023-07-01",
+  "n": 259,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Quarte"
+ },
+ {
+  "code": "AUS.XTIMVA01.NCML.M",
+  "file": "AUS_XTIMVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTIMVA01.NCML.Q",
+  "file": "AUS_XTIMVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTIMVA01.NCMLSA.M",
+  "file": "AUS_XTIMVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "AUS.XTIMVA01.NCMLSA.Q",
+  "file": "AUS_XTIMVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "AUS.XTIMVA01.STSA.Q",
+  "file": "AUS_XTIMVA01_STSA_Q",
+  "start": "1959-07-01",
+  "end": "2023-07-01",
+  "n": 257,
+  "name": "Australia \u2013 International Trade > Imports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTIMVA01.CXML.M",
+  "file": "CHE_XTIMVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTIMVA01.CXML.Q",
+  "file": "CHE_XTIMVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTIMVA01.CXMLSA.M",
+  "file": "CHE_XTIMVA01_CXMLSA_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTIMVA01.CXMLSA.Q",
+  "file": "CHE_XTIMVA01_CXMLSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTIMVA01.GPSA.M",
+  "file": "CHE_XTIMVA01_GPSA_M",
+  "start": "1957-02-01",
+  "end": "2023-12-01",
+  "n": 803,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTIMVA01.GPSA.Q",
+  "file": "CHE_XTIMVA01_GPSA_Q",
+  "start": "1957-04-01",
+  "end": "2023-10-01",
+  "n": 267,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTIMVA01.GYSA.M",
+  "file": "CHE_XTIMVA01_GYSA_M",
+  "start": "1958-01-01",
+  "end": "2023-12-01",
+  "n": 792,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Mont"
+ },
+ {
+  "code": "CHE.XTIMVA01.GYSA.Q",
+  "file": "CHE_XTIMVA01_GYSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-10-01",
+  "n": 264,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Quar"
+ },
+ {
+  "code": "CHE.XTIMVA01.NCML.M",
+  "file": "CHE_XTIMVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTIMVA01.NCML.Q",
+  "file": "CHE_XTIMVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTIMVA01.NCMLSA.M",
+  "file": "CHE_XTIMVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "CHE.XTIMVA01.NCMLSA.Q",
+  "file": "CHE_XTIMVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.XTIMVA01.STSA.Q",
+  "file": "CHE_XTIMVA01_STSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Switzerland \u2013 International Trade > Imports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.XTIMVA01.CXML.M",
+  "file": "EA20_XTIMVA01_CXML_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "EA20.XTIMVA01.CXML.Q",
+  "file": "EA20_XTIMVA01_CXML_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "EA20.XTIMVA01.CXMLSA.M",
+  "file": "EA20_XTIMVA01_CXMLSA_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Mon"
+ },
+ {
+  "code": "EA20.XTIMVA01.CXMLSA.Q",
+  "file": "EA20_XTIMVA01_CXMLSA_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Qua"
+ },
+ {
+  "code": "EA20.XTIMVA01.GPSA.M",
+  "file": "EA20_XTIMVA01_GPSA_M",
+  "start": "1990-02-01",
+  "end": "2023-11-01",
+  "n": 406,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 M"
+ },
+ {
+  "code": "EA20.XTIMVA01.GPSA.Q",
+  "file": "EA20_XTIMVA01_GPSA_Q",
+  "start": "1990-04-01",
+  "end": "2023-07-01",
+  "n": 134,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Q"
+ },
+ {
+  "code": "EA20.XTIMVA01.GYSA.M",
+  "file": "EA20_XTIMVA01_GYSA_M",
+  "start": "1991-01-01",
+  "end": "2023-11-01",
+  "n": 395,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year"
+ },
+ {
+  "code": "EA20.XTIMVA01.GYSA.Q",
+  "file": "EA20_XTIMVA01_GYSA_Q",
+  "start": "1991-01-01",
+  "end": "2023-07-01",
+  "n": 131,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year"
+ },
+ {
+  "code": "EA20.XTIMVA01.NCML.M",
+  "file": "EA20_XTIMVA01_NCML_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Mo"
+ },
+ {
+  "code": "EA20.XTIMVA01.NCML.Q",
+  "file": "EA20_XTIMVA01_NCML_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Qu"
+ },
+ {
+  "code": "EA20.XTIMVA01.NCMLSA.M",
+  "file": "EA20_XTIMVA01_NCMLSA_M",
+  "start": "1990-01-01",
+  "end": "2023-11-01",
+  "n": 407,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a"
+ },
+ {
+  "code": "EA20.XTIMVA01.NCMLSA.Q",
+  "file": "EA20_XTIMVA01_NCMLSA_Q",
+  "start": "1990-01-01",
+  "end": "2023-07-01",
+  "n": 135,
+  "name": "Euro area (20 countries) \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a"
+ },
+ {
+  "code": "GBR.XTIMVA01.CXML.M",
+  "file": "GBR_XTIMVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-11-01",
+  "n": 803,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTIMVA01.CXML.Q",
+  "file": "GBR_XTIMVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTIMVA01.CXMLSA.M",
+  "file": "GBR_XTIMVA01_CXMLSA_M",
+  "start": "1957-01-01",
+  "end": "2023-11-01",
+  "n": 803,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTIMVA01.CXMLSA.Q",
+  "file": "GBR_XTIMVA01_CXMLSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-07-01",
+  "n": 267,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTIMVA01.GPSA.M",
+  "file": "GBR_XTIMVA01_GPSA_M",
+  "start": "1957-02-01",
+  "end": "2023-11-01",
+  "n": 802,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTIMVA01.GPSA.Q",
+  "file": "GBR_XTIMVA01_GPSA_Q",
+  "start": "1957-04-01",
+  "end": "2023-07-01",
+  "n": 266,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTIMVA01.GYSA.M",
+  "file": "GBR_XTIMVA01_GYSA_M",
+  "start": "1958-01-01",
+  "end": "2023-11-01",
+  "n": 791,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 M"
+ },
+ {
+  "code": "GBR.XTIMVA01.GYSA.Q",
+  "file": "GBR_XTIMVA01_GYSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-07-01",
+  "n": 263,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Q"
+ },
+ {
+  "code": "GBR.XTIMVA01.NCML.M",
+  "file": "GBR_XTIMVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "GBR.XTIMVA01.NCML.Q",
+  "file": "GBR_XTIMVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "GBR.XTIMVA01.NCMLSA.M",
+  "file": "GBR_XTIMVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthl"
+ },
+ {
+  "code": "GBR.XTIMVA01.NCMLSA.Q",
+  "file": "GBR_XTIMVA01_NCMLSA_Q",
+  "start": "1956-01-01",
+  "end": "2023-07-01",
+  "n": 271,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarte"
+ },
+ {
+  "code": "GBR.XTIMVA01.STSA.Q",
+  "file": "GBR_XTIMVA01_STSA_Q",
+  "start": "1956-01-01",
+  "end": "2023-07-01",
+  "n": 271,
+  "name": "United Kingdom \u2013 International Trade > Imports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarte"
+ },
+ {
+  "code": "JPN.XTIMVA01.CXML.M",
+  "file": "JPN_XTIMVA01_CXML_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTIMVA01.CXML.Q",
+  "file": "JPN_XTIMVA01_CXML_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTIMVA01.CXMLSA.M",
+  "file": "JPN_XTIMVA01_CXMLSA_M",
+  "start": "1957-01-01",
+  "end": "2023-12-01",
+  "n": 804,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTIMVA01.CXMLSA.Q",
+  "file": "JPN_XTIMVA01_CXMLSA_Q",
+  "start": "1957-01-01",
+  "end": "2023-10-01",
+  "n": 268,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTIMVA01.GPSA.M",
+  "file": "JPN_XTIMVA01_GPSA_M",
+  "start": "1957-02-01",
+  "end": "2023-12-01",
+  "n": 803,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTIMVA01.GPSA.Q",
+  "file": "JPN_XTIMVA01_GPSA_Q",
+  "start": "1957-04-01",
+  "end": "2023-10-01",
+  "n": 267,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTIMVA01.GYSA.M",
+  "file": "JPN_XTIMVA01_GYSA_M",
+  "start": "1958-01-01",
+  "end": "2023-12-01",
+  "n": 792,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTIMVA01.GYSA.Q",
+  "file": "JPN_XTIMVA01_GYSA_Q",
+  "start": "1958-01-01",
+  "end": "2023-10-01",
+  "n": 264,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTIMVA01.NCML.M",
+  "file": "JPN_XTIMVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTIMVA01.NCML.Q",
+  "file": "JPN_XTIMVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTIMVA01.NCMLSA.M",
+  "file": "JPN_XTIMVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-12-01",
+  "n": 828,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "JPN.XTIMVA01.NCMLSA.Q",
+  "file": "JPN_XTIMVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-10-01",
+  "n": 276,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "JPN.XTIMVA01.STSA.Q",
+  "file": "JPN_XTIMVA01_STSA_Q",
+  "start": "1994-01-01",
+  "end": "2023-07-01",
+  "n": 119,
+  "name": "Japan \u2013 International Trade > Imports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTIMVA01.CXML.M",
+  "file": "USA_XTIMVA01_CXML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTIMVA01.CXML.Q",
+  "file": "USA_XTIMVA01_CXML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTIMVA01.CXMLSA.M",
+  "file": "USA_XTIMVA01_CXMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTIMVA01.CXMLSA.Q",
+  "file": "USA_XTIMVA01_CXMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 US Dollars, monthly level, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTIMVA01.GPSA.M",
+  "file": "USA_XTIMVA01_GPSA_M",
+  "start": "1955-02-01",
+  "end": "2023-11-01",
+  "n": 826,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTIMVA01.GPSA.Q",
+  "file": "USA_XTIMVA01_GPSA_Q",
+  "start": "1955-04-01",
+  "end": "2023-07-01",
+  "n": 274,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate previous period, s.a. \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTIMVA01.GYSA.M",
+  "file": "USA_XTIMVA01_GYSA_M",
+  "start": "1956-01-01",
+  "end": "2023-11-01",
+  "n": 815,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Mo"
+ },
+ {
+  "code": "USA.XTIMVA01.GYSA.Q",
+  "file": "USA_XTIMVA01_GYSA_Q",
+  "start": "1956-01-01",
+  "end": "2023-07-01",
+  "n": 271,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 Growth rate same period previous year, s.a. \u2013 Qu"
+ },
+ {
+  "code": "USA.XTIMVA01.NCML.M",
+  "file": "USA_XTIMVA01_NCML_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTIMVA01.NCML.Q",
+  "file": "USA_XTIMVA01_NCML_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level \u2013 Quarterly"
+ },
+ {
+  "code": "USA.XTIMVA01.NCMLSA.M",
+  "file": "USA_XTIMVA01_NCMLSA_M",
+  "start": "1955-01-01",
+  "end": "2023-11-01",
+  "n": 827,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Monthly"
+ },
+ {
+  "code": "USA.XTIMVA01.NCMLSA.Q",
+  "file": "USA_XTIMVA01_NCMLSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 National currency, monthly level, s.a. \u2013 Quarter"
+ },
+ {
+  "code": "USA.XTIMVA01.STSA.Q",
+  "file": "USA_XTIMVA01_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United States \u2013 International Trade > Imports > Value (goods) > Total \u2013 Level, rate or national currency, s.a. \u2013 Quarter"
+ },
+ {
+  "code": "AUS.NAEXKP01.GPSA.Q",
+  "file": "AUS_NAEXKP01_GPSA_Q",
+  "start": "1960-04-01",
+  "end": "2023-07-01",
+  "n": 254,
+  "name": "Australia \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate prev"
+ },
+ {
+  "code": "AUS.NAEXKP01.GYSA.Q",
+  "file": "AUS_NAEXKP01_GYSA_Q",
+  "start": "1961-01-01",
+  "end": "2023-07-01",
+  "n": 251,
+  "name": "Australia \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate same"
+ },
+ {
+  "code": "AUS.NAEXKP01.IXOBSA.Q",
+  "file": "AUS_NAEXKP01_IXOBSA_Q",
+  "start": "1960-01-01",
+  "end": "2023-07-01",
+  "n": 255,
+  "name": "Australia \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Index 2015=100, "
+ },
+ {
+  "code": "AUS.NAEXKP01.STSA.Q",
+  "file": "AUS_NAEXKP01_STSA_Q",
+  "start": "1959-07-01",
+  "end": "2023-07-01",
+  "n": 257,
+  "name": "Australia \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Level, rate or n"
+ },
+ {
+  "code": "CHE.NAEXKP01.GPSA.Q",
+  "file": "CHE_NAEXKP01_GPSA_Q",
+  "start": "1980-04-01",
+  "end": "2023-07-01",
+  "n": 174,
+  "name": "Switzerland \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate pr"
+ },
+ {
+  "code": "CHE.NAEXKP01.GYSA.Q",
+  "file": "CHE_NAEXKP01_GYSA_Q",
+  "start": "1981-01-01",
+  "end": "2023-07-01",
+  "n": 171,
+  "name": "Switzerland \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate sa"
+ },
+ {
+  "code": "CHE.NAEXKP01.IXOBSA.Q",
+  "file": "CHE_NAEXKP01_IXOBSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Switzerland \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Index 2015=100"
+ },
+ {
+  "code": "CHE.NAEXKP01.STSA.Q",
+  "file": "CHE_NAEXKP01_STSA_Q",
+  "start": "1980-01-01",
+  "end": "2023-07-01",
+  "n": 175,
+  "name": "Switzerland \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Level, rate or"
+ },
+ {
+  "code": "EA20.NAEXKP01.GPSA.Q",
+  "file": "EA20_NAEXKP01_GPSA_Q",
+  "start": "1995-04-01",
+  "end": "2023-10-01",
+  "n": 115,
+  "name": "Euro area (20 countries) \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 G"
+ },
+ {
+  "code": "EA20.NAEXKP01.GYSA.Q",
+  "file": "EA20_NAEXKP01_GYSA_Q",
+  "start": "1996-01-01",
+  "end": "2023-10-01",
+  "n": 112,
+  "name": "Euro area (20 countries) \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 G"
+ },
+ {
+  "code": "EA20.NAEXKP01.IXOBSA.Q",
+  "file": "EA20_NAEXKP01_IXOBSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 116,
+  "name": "Euro area (20 countries) \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 I"
+ },
+ {
+  "code": "EA20.NAEXKP01.STSA.Q",
+  "file": "EA20_NAEXKP01_STSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-10-01",
+  "n": 116,
+  "name": "Euro area (20 countries) \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 L"
+ },
+ {
+  "code": "GBR.NAEXKP01.GPSA.Q",
+  "file": "GBR_NAEXKP01_GPSA_Q",
+  "start": "1955-04-01",
+  "end": "2023-07-01",
+  "n": 274,
+  "name": "United Kingdom \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate"
+ },
+ {
+  "code": "GBR.NAEXKP01.GYSA.Q",
+  "file": "GBR_NAEXKP01_GYSA_Q",
+  "start": "1956-01-01",
+  "end": "2023-07-01",
+  "n": 271,
+  "name": "United Kingdom \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate"
+ },
+ {
+  "code": "GBR.NAEXKP01.IXOBSA.Q",
+  "file": "GBR_NAEXKP01_IXOBSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United Kingdom \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Index 2015="
+ },
+ {
+  "code": "GBR.NAEXKP01.STSA.Q",
+  "file": "GBR_NAEXKP01_STSA_Q",
+  "start": "1955-01-01",
+  "end": "2023-07-01",
+  "n": 275,
+  "name": "United Kingdom \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Level, rate"
+ },
+ {
+  "code": "JPN.NAEXKP01.GPSA.Q",
+  "file": "JPN_NAEXKP01_GPSA_Q",
+  "start": "1994-04-01",
+  "end": "2023-07-01",
+  "n": 118,
+  "name": "Japan \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate previous"
+ },
+ {
+  "code": "JPN.NAEXKP01.GYSA.Q",
+  "file": "JPN_NAEXKP01_GYSA_Q",
+  "start": "1995-01-01",
+  "end": "2023-07-01",
+  "n": 115,
+  "name": "Japan \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate same per"
+ },
+ {
+  "code": "JPN.NAEXKP01.IXOBSA.Q",
+  "file": "JPN_NAEXKP01_IXOBSA_Q",
+  "start": "1994-01-01",
+  "end": "2023-07-01",
+  "n": 119,
+  "name": "Japan \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Index 2015=100, s.a."
+ },
+ {
+  "code": "JPN.NAEXKP01.STSA.Q",
+  "file": "JPN_NAEXKP01_STSA_Q",
+  "start": "1994-01-01",
+  "end": "2023-07-01",
+  "n": 119,
+  "name": "Japan \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Level, rate or natio"
+ },
+ {
+  "code": "USA.NAEXKP01.GPSA.Q",
+  "file": "USA_NAEXKP01_GPSA_Q",
+  "start": "1947-04-01",
+  "end": "2023-10-01",
+  "n": 307,
+  "name": "United States \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate "
+ },
+ {
+  "code": "USA.NAEXKP01.GYSA.Q",
+  "file": "USA_NAEXKP01_GYSA_Q",
+  "start": "1948-01-01",
+  "end": "2023-10-01",
+  "n": 304,
+  "name": "United States \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Growth rate "
+ },
+ {
+  "code": "USA.NAEXKP01.IXOBSA.Q",
+  "file": "USA_NAEXKP01_IXOBSA_Q",
+  "start": "1947-01-01",
+  "end": "2023-10-01",
+  "n": 308,
+  "name": "United States \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Index 2015=1"
+ },
+ {
+  "code": "USA.NAEXKP01.STSA.Q",
+  "file": "USA_NAEXKP01_STSA_Q",
+  "start": "1947-01-01",
+  "end": "2023-10-01",
+  "n": 308,
+  "name": "United States \u2013 National Accounts > GDP by Expenditure > Constant Prices > Gross Domestic Product - Total \u2013 Level, rate "
+ },
+ {
+  "code": "AUS.PIEAMP01.GP.Q",
+  "file": "AUS_PIEAMP01_GP_Q",
+  "start": "1969-04-01",
+  "end": "2023-01-01",
+  "n": 214,
+  "name": "Australia \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous period \u2013 Quarterl"
+ },
+ {
+  "code": "AUS.PIEAMP01.GY.Q",
+  "file": "AUS_PIEAMP01_GY_Q",
+  "start": "1969-07-01",
+  "end": "2023-01-01",
+  "n": 213,
+  "name": "Australia \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period previous year "
+ },
+ {
+  "code": "AUS.PIEAMP01.IXOB.Q",
+  "file": "AUS_PIEAMP01_IXOB_Q",
+  "start": "1968-07-01",
+  "end": "2023-01-01",
+  "n": 219,
+  "name": "Australia \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.PIEAMP01.GP.M",
+  "file": "CHE_PIEAMP01_GP_M",
+  "start": "2002-06-01",
+  "end": "2022-12-01",
+  "n": 242,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous period \u2013 Monthl"
+ },
+ {
+  "code": "CHE.PIEAMP01.GP.Q",
+  "file": "CHE_PIEAMP01_GP_Q",
+  "start": "2002-07-01",
+  "end": "2022-10-01",
+  "n": 82,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous period \u2013 Quarte"
+ },
+ {
+  "code": "CHE.PIEAMP01.GY.M",
+  "file": "CHE_PIEAMP01_GY_M",
+  "start": "2002-06-01",
+  "end": "2022-12-01",
+  "n": 247,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period previous yea"
+ },
+ {
+  "code": "CHE.PIEAMP01.GY.Q",
+  "file": "CHE_PIEAMP01_GY_Q",
+  "start": "2002-07-01",
+  "end": "2022-10-01",
+  "n": 82,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period previous yea"
+ },
+ {
+  "code": "CHE.PIEAMP01.IXOB.M",
+  "file": "CHE_PIEAMP01_IXOB_M",
+  "start": "2002-06-01",
+  "end": "2022-12-01",
+  "n": 247,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.PIEAMP01.IXOB.Q",
+  "file": "CHE_PIEAMP01_IXOB_Q",
+  "start": "2002-07-01",
+  "end": "2022-10-01",
+  "n": 82,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.PIEAMP01.GP.M",
+  "file": "EA19_PIEAMP01_GP_M",
+  "start": "2000-02-01",
+  "end": "2022-12-01",
+  "n": 253,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous pe"
+ },
+ {
+  "code": "EA19.PIEAMP01.GP.Q",
+  "file": "EA19_PIEAMP01_GP_Q",
+  "start": "2000-04-01",
+  "end": "2022-10-01",
+  "n": 90,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous pe"
+ },
+ {
+  "code": "EA19.PIEAMP01.GY.M",
+  "file": "EA19_PIEAMP01_GY_M",
+  "start": "2001-01-01",
+  "end": "2022-12-01",
+  "n": 263,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period"
+ },
+ {
+  "code": "EA19.PIEAMP01.GY.Q",
+  "file": "EA19_PIEAMP01_GY_Q",
+  "start": "2001-01-01",
+  "end": "2022-10-01",
+  "n": 88,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period"
+ },
+ {
+  "code": "EA19.PIEAMP01.IXOB.M",
+  "file": "EA19_PIEAMP01_IXOB_M",
+  "start": "2000-01-01",
+  "end": "2022-12-01",
+  "n": 276,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Monthl"
+ },
+ {
+  "code": "EA19.PIEAMP01.IXOB.Q",
+  "file": "EA19_PIEAMP01_IXOB_Q",
+  "start": "2000-01-01",
+  "end": "2022-10-01",
+  "n": 92,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Quarte"
+ },
+ {
+  "code": "GBR.PIEAMP01.GP.M",
+  "file": "GBR_PIEAMP01_GP_M",
+  "start": "2009-01-01",
+  "end": "2022-12-01",
+  "n": 160,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous period \u2013 Mon"
+ },
+ {
+  "code": "GBR.PIEAMP01.GP.Q",
+  "file": "GBR_PIEAMP01_GP_Q",
+  "start": "2009-04-01",
+  "end": "2022-10-01",
+  "n": 54,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous period \u2013 Qua"
+ },
+ {
+  "code": "GBR.PIEAMP01.GY.M",
+  "file": "GBR_PIEAMP01_GY_M",
+  "start": "2009-12-01",
+  "end": "2022-12-01",
+  "n": 156,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period previous "
+ },
+ {
+  "code": "GBR.PIEAMP01.GY.Q",
+  "file": "GBR_PIEAMP01_GY_Q",
+  "start": "2010-01-01",
+  "end": "2022-10-01",
+  "n": 52,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period previous "
+ },
+ {
+  "code": "GBR.PIEAMP01.IXOB.M",
+  "file": "GBR_PIEAMP01_IXOB_M",
+  "start": "2008-12-01",
+  "end": "2022-12-01",
+  "n": 169,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "GBR.PIEAMP01.IXOB.Q",
+  "file": "GBR_PIEAMP01_IXOB_Q",
+  "start": "2009-01-01",
+  "end": "2022-10-01",
+  "n": 56,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "USA.PIEAMP01.GP.M",
+  "file": "USA_PIEAMP01_GP_M",
+  "start": "1947-02-01",
+  "end": "2022-12-01",
+  "n": 782,
+  "name": "United States \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous period \u2013 Mont"
+ },
+ {
+  "code": "USA.PIEAMP01.GP.Q",
+  "file": "USA_PIEAMP01_GP_Q",
+  "start": "1947-04-01",
+  "end": "2022-10-01",
+  "n": 295,
+  "name": "United States \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate previous period \u2013 Quar"
+ },
+ {
+  "code": "USA.PIEAMP01.GY.M",
+  "file": "USA_PIEAMP01_GY_M",
+  "start": "1948-01-01",
+  "end": "2022-12-01",
+  "n": 877,
+  "name": "United States \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period previous y"
+ },
+ {
+  "code": "USA.PIEAMP01.GY.Q",
+  "file": "USA_PIEAMP01_GY_Q",
+  "start": "1948-01-01",
+  "end": "2022-10-01",
+  "n": 297,
+  "name": "United States \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Growth rate same period previous y"
+ },
+ {
+  "code": "USA.PIEAMP01.IXOB.M",
+  "file": "USA_PIEAMP01_IXOB_M",
+  "start": "1947-01-01",
+  "end": "2022-12-01",
+  "n": 912,
+  "name": "United States \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "USA.PIEAMP01.IXOB.Q",
+  "file": "USA_PIEAMP01_IXOB_Q",
+  "start": "1947-01-01",
+  "end": "2022-10-01",
+  "n": 304,
+  "name": "United States \u2013 Producer Prices Index > Economic activities > Manufacturing > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.PITGIG01.GP.M",
+  "file": "CHE_PITGIG01_GP_M",
+  "start": "2003-06-01",
+  "end": "2022-12-01",
+  "n": 235,
+  "name": "Switzerland \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous period \u2013 Monthly"
+ },
+ {
+  "code": "CHE.PITGIG01.GP.Q",
+  "file": "CHE_PITGIG01_GP_Q",
+  "start": "2003-10-01",
+  "end": "2022-10-01",
+  "n": 77,
+  "name": "Switzerland \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous period \u2013 Quarter"
+ },
+ {
+  "code": "CHE.PITGIG01.GY.M",
+  "file": "CHE_PITGIG01_GY_M",
+  "start": "2004-05-01",
+  "end": "2022-12-01",
+  "n": 224,
+  "name": "Switzerland \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period previous year"
+ },
+ {
+  "code": "CHE.PITGIG01.GY.Q",
+  "file": "CHE_PITGIG01_GY_Q",
+  "start": "2004-07-01",
+  "end": "2022-10-01",
+  "n": 74,
+  "name": "Switzerland \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period previous year"
+ },
+ {
+  "code": "CHE.PITGIG01.IXOB.M",
+  "file": "CHE_PITGIG01_IXOB_M",
+  "start": "2003-05-01",
+  "end": "2022-12-01",
+  "n": 236,
+  "name": "Switzerland \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.PITGIG01.IXOB.Q",
+  "file": "CHE_PITGIG01_IXOB_Q",
+  "start": "2003-07-01",
+  "end": "2022-10-01",
+  "n": 78,
+  "name": "Switzerland \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.PITGIG01.GP.M",
+  "file": "EA19_PITGIG01_GP_M",
+  "start": "2000-02-01",
+  "end": "2022-12-01",
+  "n": 244,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous per"
+ },
+ {
+  "code": "EA19.PITGIG01.GP.Q",
+  "file": "EA19_PITGIG01_GP_Q",
+  "start": "2000-04-01",
+  "end": "2022-10-01",
+  "n": 91,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous per"
+ },
+ {
+  "code": "EA19.PITGIG01.GY.M",
+  "file": "EA19_PITGIG01_GY_M",
+  "start": "2001-01-01",
+  "end": "2022-12-01",
+  "n": 262,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period "
+ },
+ {
+  "code": "EA19.PITGIG01.GY.Q",
+  "file": "EA19_PITGIG01_GY_Q",
+  "start": "2001-01-01",
+  "end": "2022-10-01",
+  "n": 87,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period "
+ },
+ {
+  "code": "EA19.PITGIG01.IXOB.M",
+  "file": "EA19_PITGIG01_IXOB_M",
+  "start": "2000-01-01",
+  "end": "2022-12-01",
+  "n": 276,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "EA19.PITGIG01.IXOB.Q",
+  "file": "EA19_PITGIG01_IXOB_Q",
+  "start": "2000-01-01",
+  "end": "2022-10-01",
+  "n": 92,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Quarter"
+ },
+ {
+  "code": "GBR.PITGIG01.GP.M",
+  "file": "GBR_PITGIG01_GP_M",
+  "start": "2009-01-01",
+  "end": "2022-12-01",
+  "n": 159,
+  "name": "United Kingdom \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous period \u2013 Mont"
+ },
+ {
+  "code": "GBR.PITGIG01.GP.Q",
+  "file": "GBR_PITGIG01_GP_Q",
+  "start": "2009-04-01",
+  "end": "2022-10-01",
+  "n": 55,
+  "name": "United Kingdom \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous period \u2013 Quar"
+ },
+ {
+  "code": "GBR.PITGIG01.GY.M",
+  "file": "GBR_PITGIG01_GY_M",
+  "start": "2009-12-01",
+  "end": "2022-12-01",
+  "n": 155,
+  "name": "United Kingdom \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period previous y"
+ },
+ {
+  "code": "GBR.PITGIG01.GY.Q",
+  "file": "GBR_PITGIG01_GY_Q",
+  "start": "2010-01-01",
+  "end": "2022-10-01",
+  "n": 52,
+  "name": "United Kingdom \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period previous y"
+ },
+ {
+  "code": "GBR.PITGIG01.IXOB.M",
+  "file": "GBR_PITGIG01_IXOB_M",
+  "start": "2008-12-01",
+  "end": "2022-12-01",
+  "n": 169,
+  "name": "United Kingdom \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "GBR.PITGIG01.IXOB.Q",
+  "file": "GBR_PITGIG01_IXOB_Q",
+  "start": "2009-01-01",
+  "end": "2022-10-01",
+  "n": 56,
+  "name": "United Kingdom \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "USA.PITGIG01.GP.M",
+  "file": "USA_PITGIG01_GP_M",
+  "start": "1974-02-01",
+  "end": "2022-12-01",
+  "n": 542,
+  "name": "United States \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous period \u2013 Month"
+ },
+ {
+  "code": "USA.PITGIG01.GP.Q",
+  "file": "USA_PITGIG01_GP_Q",
+  "start": "1974-04-01",
+  "end": "2022-10-01",
+  "n": 193,
+  "name": "United States \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate previous period \u2013 Quart"
+ },
+ {
+  "code": "USA.PITGIG01.GY.M",
+  "file": "USA_PITGIG01_GY_M",
+  "start": "1975-01-01",
+  "end": "2022-12-01",
+  "n": 571,
+  "name": "United States \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period previous ye"
+ },
+ {
+  "code": "USA.PITGIG01.GY.Q",
+  "file": "USA_PITGIG01_GY_Q",
+  "start": "1975-01-01",
+  "end": "2022-10-01",
+  "n": 191,
+  "name": "United States \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Growth rate same period previous ye"
+ },
+ {
+  "code": "USA.PITGIG01.IXOB.M",
+  "file": "USA_PITGIG01_IXOB_M",
+  "start": "1974-01-01",
+  "end": "2022-12-01",
+  "n": 588,
+  "name": "United States \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "USA.PITGIG01.IXOB.Q",
+  "file": "USA_PITGIG01_IXOB_Q",
+  "start": "1974-01-01",
+  "end": "2022-10-01",
+  "n": 196,
+  "name": "United States \u2013 Producer Prices Index > Type of goods > Intermediate goods > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "CHE.PIEATI01.GP.M",
+  "file": "CHE_PIEATI01_GP_M",
+  "start": "2002-06-01",
+  "end": "2022-12-01",
+  "n": 246,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate previous period "
+ },
+ {
+  "code": "CHE.PIEATI01.GP.Q",
+  "file": "CHE_PIEATI01_GP_Q",
+  "start": "2002-07-01",
+  "end": "2022-10-01",
+  "n": 82,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate previous period "
+ },
+ {
+  "code": "CHE.PIEATI01.GY.M",
+  "file": "CHE_PIEATI01_GY_M",
+  "start": "2002-06-01",
+  "end": "2022-12-01",
+  "n": 247,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate same period prev"
+ },
+ {
+  "code": "CHE.PIEATI01.GY.Q",
+  "file": "CHE_PIEATI01_GY_Q",
+  "start": "2002-07-01",
+  "end": "2022-10-01",
+  "n": 82,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate same period prev"
+ },
+ {
+  "code": "CHE.PIEATI01.IXOB.M",
+  "file": "CHE_PIEATI01_IXOB_M",
+  "start": "2002-06-01",
+  "end": "2022-12-01",
+  "n": 247,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "CHE.PIEATI01.IXOB.Q",
+  "file": "CHE_PIEATI01_IXOB_Q",
+  "start": "2002-07-01",
+  "end": "2022-10-01",
+  "n": 82,
+  "name": "Switzerland \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Index 2015=100 \u2013 Quarterly"
+ },
+ {
+  "code": "EA19.PIEATI01.GP.M",
+  "file": "EA19_PIEATI01_GP_M",
+  "start": "2000-02-01",
+  "end": "2022-12-01",
+  "n": 253,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate pre"
+ },
+ {
+  "code": "EA19.PIEATI01.GP.Q",
+  "file": "EA19_PIEATI01_GP_Q",
+  "start": "2000-04-01",
+  "end": "2022-10-01",
+  "n": 90,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate pre"
+ },
+ {
+  "code": "EA19.PIEATI01.GY.M",
+  "file": "EA19_PIEATI01_GY_M",
+  "start": "2001-01-01",
+  "end": "2022-12-01",
+  "n": 264,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate sam"
+ },
+ {
+  "code": "EA19.PIEATI01.GY.Q",
+  "file": "EA19_PIEATI01_GY_Q",
+  "start": "2001-01-01",
+  "end": "2022-10-01",
+  "n": 88,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate sam"
+ },
+ {
+  "code": "EA19.PIEATI01.IXOB.M",
+  "file": "EA19_PIEATI01_IXOB_M",
+  "start": "2000-01-01",
+  "end": "2022-12-01",
+  "n": 276,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Index 2015=100 "
+ },
+ {
+  "code": "EA19.PIEATI01.IXOB.Q",
+  "file": "EA19_PIEATI01_IXOB_Q",
+  "start": "2000-01-01",
+  "end": "2022-10-01",
+  "n": 92,
+  "name": "Euro area (19 countries) \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Index 2015=100 "
+ },
+ {
+  "code": "GBR.PIEATI01.GP.M",
+  "file": "GBR_PIEATI01_GP_M",
+  "start": "2009-01-01",
+  "end": "2022-12-01",
+  "n": 161,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate previous peri"
+ },
+ {
+  "code": "GBR.PIEATI01.GP.Q",
+  "file": "GBR_PIEATI01_GP_Q",
+  "start": "2009-04-01",
+  "end": "2022-10-01",
+  "n": 55,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate previous peri"
+ },
+ {
+  "code": "GBR.PIEATI01.GY.M",
+  "file": "GBR_PIEATI01_GY_M",
+  "start": "2009-12-01",
+  "end": "2022-12-01",
+  "n": 157,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate same period p"
+ },
+ {
+  "code": "GBR.PIEATI01.GY.Q",
+  "file": "GBR_PIEATI01_GY_Q",
+  "start": "2010-01-01",
+  "end": "2022-10-01",
+  "n": 52,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Growth rate same period p"
+ },
+ {
+  "code": "GBR.PIEATI01.IXOB.M",
+  "file": "GBR_PIEATI01_IXOB_M",
+  "start": "2008-12-01",
+  "end": "2022-12-01",
+  "n": 169,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Index 2015=100 \u2013 Monthly"
+ },
+ {
+  "code": "GBR.PIEATI01.IXOB.Q",
+  "file": "GBR_PIEATI01_IXOB_Q",
+  "start": "2009-01-01",
+  "end": "2022-10-01",
+  "n": 56,
+  "name": "United Kingdom \u2013 Producer Prices Index > Economic activities > Industrial activities > Total \u2013 Index 2015=100 \u2013 Quarterl"
+ }
+]
