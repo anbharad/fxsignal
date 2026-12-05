@@ -39,7 +39,8 @@ except Exception as e:  # no secrets file, or invalid TOML
     LIVE_WHY = f"Secrets not readable: {type(e).__name__}. Check App settings → Secrets (TOML format)."
 
 st.title("v11.1 LS-FVG — manual signals")
-st.caption(f"P-set {P['parameter_set']} · hash {P['_hash']} · **PAPER MODE** · this app never places orders")
+import fxsignal as _fx
+st.caption(f"App {_fx.__version__} · P-set {P['parameter_set']} · hash {P['_hash']} · **PAPER MODE** · this app never places orders")
 
 # ------------------------------------------------------------------ sidebar: account (Gate 0 inputs)
 with st.sidebar:
@@ -82,6 +83,41 @@ def live_data(now_key: str):
     client = CapitalClient(c["api_key"], c["identifier"], c["password"], demo=c.get("demo", True))
     client.login(encrypted=bool(c.get("encrypted", False)))
     return load_live(client, pd.Timestamp(now_key))
+
+
+def price_probe():
+    """Find Capital.com's undocumented history rules with a few small read-only requests on EURUSD."""
+    import time
+    from fxsignal.connectors.capital import CapitalClient
+    c = cap_secrets()
+    cl = CapitalClient(c["api_key"], c["identifier"], c["password"], demo=c.get("demo", True))
+    cl.login(encrypted=bool(c.get("encrypted", False)))
+    st.subheader("Price API probe (EURUSD)")
+    fri = pd.Timestamp("2026-12-04 12:00", tz="UTC")       # a trading day, so windows contain candles
+    fmt = "%Y-%m-%dT%H:%M:%S"
+    tests = [
+        ("MINUTE_5, max=10, no dates", {"resolution": "MINUTE_5", "max": 10}),
+        ("MINUTE_5, max=1000, no dates", {"resolution": "MINUTE_5", "max": 1000}),
+        ("MINUTE_5, 1 h window (Fri)", {"resolution": "MINUTE_5", "max": 1000, "from": (fri - pd.Timedelta(hours=1)).strftime(fmt), "to": fri.strftime(fmt)}),
+        ("MINUTE_5, 1 day window (Fri)", {"resolution": "MINUTE_5", "max": 1000, "from": (fri - pd.Timedelta(days=1)).strftime(fmt), "to": fri.strftime(fmt)}),
+        ("MINUTE_5, 3 day window", {"resolution": "MINUTE_5", "max": 1000, "from": (fri - pd.Timedelta(days=3)).strftime(fmt), "to": fri.strftime(fmt)}),
+        ("MINUTE_5, 1 h window 30 days ago", {"resolution": "MINUTE_5", "max": 1000, "from": (fri - pd.Timedelta(days=30, hours=1)).strftime(fmt), "to": (fri - pd.Timedelta(days=30)).strftime(fmt)}),
+        ("MINUTE_5, only 'to' (Fri) + max=1000", {"resolution": "MINUTE_5", "max": 1000, "to": fri.strftime(fmt)}),
+        ("HOUR, 10 day window", {"resolution": "HOUR", "max": 1000, "from": (fri - pd.Timedelta(days=10)).strftime(fmt), "to": fri.strftime(fmt)}),
+        ("HOUR, 40 day window", {"resolution": "HOUR", "max": 1000, "from": (fri - pd.Timedelta(days=40)).strftime(fmt), "to": fri.strftime(fmt)}),
+        ("HOUR, 1 day window 130 days ago", {"resolution": "HOUR", "max": 1000, "from": (fri - pd.Timedelta(days=131)).strftime(fmt), "to": (fri - pd.Timedelta(days=130)).strftime(fmt)}),
+    ]
+    rows = []
+    for label, params in tests:
+        time.sleep(0.15)
+        try:
+            pr = cl._request("GET", "/api/v1/prices/EURUSD", params=params).json().get("prices", [])
+            rows.append({"test": label, "result": f"OK, {len(pr)} candles",
+                         "first": pr[0]["snapshotTimeUTC"] if pr else "", "last": pr[-1]["snapshotTimeUTC"] if pr else "",
+                         "last (local field)": pr[-1].get("snapshotTime", "") if pr else ""})
+        except Exception as ex:
+            rows.append({"test": label, "result": str(ex)[-90:], "first": "", "last": "", "last (local field)": ""})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
 
 def connection_check():
@@ -140,7 +176,10 @@ if LIVE:
         st.error(f"Capital.com connection failed: {type(e).__name__}: {str(e)[:300]}")
         st.info("Common causes: wrong API key/password, key created on the live account while demo = true "
                 "(or the reverse), 2FA not enabled, or the key has expired.")
-        connection_check()
+        if "/prices/" in str(e):
+            price_probe()
+        else:
+            connection_check()
         st.stop()
     macro = load_macro(DATA / "macro.json")
     events, holidays = load_events(DATA / "events.csv"), load_holidays(DATA / "holidays.csv")
