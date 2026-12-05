@@ -76,6 +76,30 @@ def live_data(now_key: str):
     return load_live(client, pd.Timestamp(now_key))
 
 
+def connection_check():
+    """Login-only diagnosis (no secrets shown): input sanity + which environment accepts the credentials."""
+    import time
+    from fxsignal.connectors.capital import CapitalClient
+    c = st.secrets["capital"]
+    ident, pw, key = str(c["identifier"]), str(c["password"]), str(c["api_key"])
+    st.subheader("Connection check")
+    st.write({
+        "identifier looks like an email": "@" in ident,
+        "identifier has leading/trailing spaces": ident != ident.strip(),
+        "password length": len(pw),
+        "password has leading/trailing spaces": pw != pw.strip(),
+        "api_key length": len(key),
+        "api_key has leading/trailing spaces": key != key.strip(),
+    })
+    for label, demo in (("DEMO server", True), ("LIVE server", False)):
+        time.sleep(1.2)  # POST /session allows 1 request per second per key
+        try:
+            CapitalClient(key.strip(), ident.strip(), pw, demo=demo).login()
+            st.success(f"{label}: login OK" + ("" if demo == c.get("demo", True) else " → set demo = " + str(demo).lower()))
+        except Exception as e:
+            st.error(f"{label}: {str(e)[:160]}")
+
+
 def demo_macro() -> MacroInputs:
     def mk(**kw):
         base = dict(cb_decision="hold", y2_change_20d_bp=Obs(0.0), cpi_latest=Obs(2.0), cpi_prior=Obs(2.0),
@@ -96,6 +120,7 @@ if LIVE:
         st.error(f"Capital.com connection failed: {type(e).__name__}: {str(e)[:300]}")
         st.info("Common causes: wrong API key/password, key created on the live account while demo = true "
                 "(or the reverse), 2FA not enabled, or the key has expired.")
+        connection_check()
         st.stop()
     macro = load_macro(DATA / "macro.json")
     events, holidays = load_events(DATA / "events.csv"), load_holidays(DATA / "holidays.csv")
