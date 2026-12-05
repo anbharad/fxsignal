@@ -35,22 +35,26 @@ def cands(var, c2, c3):
 
 def fetch(sid):
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
-    for k in range(3):
+    err = "failed"
+    for k in range(2):
         try:
-            r = requests.get(url, headers=H, timeout=60)
-            if r.status_code == 200 and r.text.lower().startswith("observation_date") or r.text.startswith("DATE"):
+            r = requests.get(url, headers=H, timeout=30)
+            head = r.text[:40].lower()
+            if r.status_code == 200 and (head.startswith("observation_date") or head.startswith("date")):
                 df = pd.read_csv(io.StringIO(r.text))
                 df.columns = ["date", "value"]
                 df["date"] = pd.to_datetime(df["date"])
                 df["value"] = pd.to_numeric(df["value"], errors="coerce")
                 df = df.dropna()
                 return df[df["date"] < "2024-01-01"], url
-            if r.status_code in (404, 400):
-                return None, f"HTTP {r.status_code}"
+            if r.status_code in (200, 400, 404):
+                return None, f"HTTP {r.status_code} not csv"
+            err = f"HTTP {r.status_code}"
         except Exception as e:
-            err = str(e)
-        time.sleep(2 + 3 * k)
-    return None, "failed"
+            err = type(e).__name__
+        time.sleep(3)
+    return None, err
+
 
 os.makedirs("out/macro", exist_ok=True)
 cat = {}
