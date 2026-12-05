@@ -1,0 +1,435 @@
+{
+ "USD:short3m": {
+  "primary": {
+   "id": "USA_IR3TIB01_ST_M",
+   "freq": "M",
+   "start": "1964-06-01",
+   "end": "2023-12-01"
+  }
+ },
+ "USD:rate10y": {
+  "primary": {
+   "id": "USA_IRLTLT01_ST_M",
+   "freq": "M",
+   "start": "1953-04-01",
+   "end": "2023-12-01"
+  }
+ },
+ "USD:cpi": {
+  "primary": {
+   "id": "USA_CPALTT01_IXOB_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "USD:ip": {
+  "primary": {
+   "id": "USA_PRINTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1919-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "USD:retail": {
+  "primary": {
+   "id": "USA_SLRTTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "USD:unemp": {
+  "primary": {
+   "id": "USA_LRHUTTTT_STSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "USD:exports": {
+  "primary": {
+   "id": "USA_XTEXVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "USD:imports": {
+  "primary": {
+   "id": "USA_XTIMVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "USD:gdp": {
+  "primary": {
+   "id": "USA_NAEXKP01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1947-01-01",
+   "end": "2023-10-01"
+  }
+ },
+ "EUR:short3m": {
+  "primary": {
+   "id": "EA19_IR3TIB01_ST_M",
+   "freq": "M",
+   "start": "1994-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "EUR:rate10y": {
+  "primary": {
+   "id": "EA19_IRLTLT01_ST_M",
+   "freq": "M",
+   "start": "1970-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "EUR:cpi": {
+  "primary": {
+   "id": "EA20_CPALTT01_IXOB_M",
+   "freq": "M",
+   "start": "1990-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "EUR:ip": {
+  "primary": {
+   "id": "EA20_PRINTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1975-07-01",
+   "end": "2023-11-01"
+  }
+ },
+ "EUR:retail": {
+  "primary": {
+   "id": "EA20_SLRTTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1995-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "EUR:unemp": {
+  "primary": {
+   "id": "EA20_LRHUTTTT_STSA_M",
+   "freq": "M",
+   "start": "1990-07-01",
+   "end": "2023-12-01"
+  }
+ },
+ "EUR:exports": {
+  "primary": {
+   "id": "EA20_XTEXVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1990-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "EUR:imports": {
+  "primary": {
+   "id": "EA20_XTIMVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1990-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "EUR:gdp": {
+  "primary": {
+   "id": "EA20_NAEXKP01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1995-01-01",
+   "end": "2023-10-01"
+  }
+ },
+ "GBP:short3m": {
+  "primary": {
+   "id": "GBR_IR3TIB01_ST_M",
+   "freq": "M",
+   "start": "1986-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "GBP:rate10y": {
+  "primary": {
+   "id": "GBR_IRLTLT01_ST_M",
+   "freq": "M",
+   "start": "1960-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "GBP:cpi": {
+  "primary": {
+   "id": "GBR_CPALTT01_IXOB_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "GBP:ip": {
+  "primary": {
+   "id": "GBR_PRINTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1948-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "GBP:retail": {
+  "primary": {
+   "id": "GBR_SLRTTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "GBP:unemp": {
+  "primary": {
+   "id": "GBR_LRHUTTTT_STSA_M",
+   "freq": "M",
+   "start": "1983-01-01",
+   "end": "2023-10-01"
+  }
+ },
+ "GBP:exports": {
+  "primary": {
+   "id": "GBR_XTEXVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "GBP:imports": {
+  "primary": {
+   "id": "GBR_XTIMVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "GBP:gdp": {
+  "primary": {
+   "id": "GBR_NAEXKP01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1955-01-01",
+   "end": "2023-07-01"
+  }
+ },
+ "JPY:short3m": {
+  "primary": {
+   "id": "JPN_IR3TIB01_ST_M",
+   "freq": "M",
+   "start": "2002-04-01",
+   "end": "2023-12-01"
+  }
+ },
+ "JPY:rate10y": {
+  "primary": {
+   "id": "JPN_IRLTLT01_ST_M",
+   "freq": "M",
+   "start": "1989-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "JPY:cpi": {
+  "primary": {
+   "id": "JPN_CPI_SPLICED",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-12-01",
+   "note": "MEI IXOB to 2021-06 + BIS YoY"
+  }
+ },
+ "JPY:ip": {
+  "primary": {
+   "id": "JPN_PRINTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "JPY:retail": {
+  "primary": {
+   "id": "JPN_SLRTTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-10-01"
+  }
+ },
+ "JPY:unemp": {
+  "primary": {
+   "id": "JPN_LRHUTTTT_STSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "JPY:exports": {
+  "primary": {
+   "id": "JPN_XTEXVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "JPY:imports": {
+  "primary": {
+   "id": "JPN_XTIMVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "JPY:gdp": {
+  "primary": {
+   "id": "JPN_NAEXKP01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1994-01-01",
+   "end": "2023-07-01"
+  }
+ },
+ "CHF:short3m": {
+  "primary": {
+   "id": "CHE_IR3TIB01_ST_M",
+   "freq": "M",
+   "start": "1999-07-01",
+   "end": "2023-12-01"
+  }
+ },
+ "CHF:rate10y": {
+  "primary": {
+   "id": "CHE_IRLTLT01_ST_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "CHF:cpi": {
+  "primary": {
+   "id": "CHE_CPALTT01_IXOB_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "CHF:ip": {
+  "primary": {
+   "id": "CHE_PRINTO01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1959-01-01",
+   "end": "2023-07-01"
+  }
+ },
+ "CHF:retail": {
+  "primary": {
+   "id": "CHE_SLRTTO01_IXOBSA_M",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "CHF:unemp": {
+  "primary": {
+   "id": "CHE_LMUNRRTT_STSA_M",
+   "freq": "M",
+   "start": "1970-01-01",
+   "end": "2023-10-01"
+  }
+ },
+ "CHF:exports": {
+  "primary": {
+   "id": "CHE_XTEXVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "CHF:imports": {
+  "primary": {
+   "id": "CHE_XTIMVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "CHF:gdp": {
+  "primary": {
+   "id": "CHE_NAEXKP01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1980-01-01",
+   "end": "2023-07-01"
+  }
+ },
+ "AUD:short3m": {
+  "primary": {
+   "id": "AUS_IR3TIB01_ST_M",
+   "freq": "M",
+   "start": "1968-01-01",
+   "end": "2023-12-01"
+  }
+ },
+ "AUD:rate10y": {
+  "primary": {
+   "id": "AUS_IRLTLT01_ST_M",
+   "freq": "M",
+   "start": "1969-07-01",
+   "end": "2023-12-01"
+  }
+ },
+ "AUD:cpi": {
+  "primary": {
+   "id": "AUS_CPALTT01_IXOB_Q",
+   "freq": "Q",
+   "start": "1948-07-01",
+   "end": "2023-10-01"
+  }
+ },
+ "AUD:ip": {
+  "primary": {
+   "id": "AUS_PRINTO01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1974-07-01",
+   "end": "2023-07-01"
+  }
+ },
+ "AUD:retail": {
+  "primary": {
+   "id": "AUS_SLRTTO01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1983-07-01",
+   "end": "2023-07-01"
+  }
+ },
+ "AUD:unemp": {
+  "primary": {
+   "id": "AUS_LRHUTTTT_STSA_M",
+   "freq": "M",
+   "start": "1978-02-01",
+   "end": "2023-12-01"
+  }
+ },
+ "AUD:exports": {
+  "primary": {
+   "id": "AUS_XTEXVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1958-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "AUD:imports": {
+  "primary": {
+   "id": "AUS_XTIMVA01_CXMLSA_M",
+   "freq": "M",
+   "start": "1958-01-01",
+   "end": "2023-11-01"
+  }
+ },
+ "AUD:gdp": {
+  "primary": {
+   "id": "AUS_NAEXKP01_IXOBSA_Q",
+   "freq": "Q",
+   "start": "1960-01-01",
+   "end": "2023-07-01"
+  }
+ }
+}

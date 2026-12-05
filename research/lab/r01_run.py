@@ -239,7 +239,8 @@ def verdict(name, st, rnd_p95, loo_vals, p_adj):
         "5_maxdd_le_3x_vol": d["dev"]["dd_over_vol"] <= 3,
         "6_holm_p_lt_0.05": p_adj < 0.05,
     }
-    return {"criteria": crit, "pass": all(crit.values())}
+    crit = {k: bool(v) for k, v in crit.items()}
+    return {"criteria": crit, "pass": bool(all(crit.values()))}
 
 
 res["verdict"] = {
