@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -342,6 +343,75 @@ with st.expander("Currency scores and market strength"):
                        for c, v in plan["currency_scores"].items()}).T
     st.dataframe(cs, width='stretch')
     st.dataframe(plan["strength"], width='stretch')
+
+# ------------------------------------------------------------------ v10-R currency intelligence (display only)
+from fxsignal import intelligence as INTEL  # noqa: E402
+
+
+def _heat(v):
+    if not isinstance(v, (int, float)) or pd.isna(v):
+        return "color: #888"
+    a = min(abs(v) / 2.0, 1.0)
+    rgb = "22,163,74" if v > 0 else "220,38,38"
+    return f"background-color: rgba({rgb},{0.15 + 0.55 * a:.2f})"
+
+
+st.header("Currency Intelligence (v10-R · research, display only)")
+st.warning(INTEL.VALIDATION_NOTE)
+mc1, mc2 = st.columns([2, 3])
+model = mc1.radio("Scoring model", list(INTEL.MODELS) + ["Custom (sensitivity only)"], index=0)
+if model.startswith("Custom"):
+    base = INTEL.MODELS["M02 Hybrid 50/35/15 (proposed)"]
+    with mc2:
+        st.caption("Custom weights are for sensitivity viewing only — never historically validated.")
+        raw = {k: st.slider(k, 0, 100, int(round(v * 100)), 5, key=f"w_{k}") for k, v in base.items()}
+    tot = sum(raw.values()) or 1
+    weights = {k: v / tot for k, v in raw.items()}
+else:
+    weights = INTEL.MODELS[model]
+    mc2.dataframe(pd.DataFrame({"weight": {k: f"{v:.0%}" for k, v in weights.items()}}).T, hide_index=True)
+
+price = INTEL.price_strength(data)
+tbl = INTEL.score_table(plan["currency_scores"], price, weights)
+tbl["Divergence"] = [INTEL.divergence(f, m) for f, m in zip(tbl["Fundamental"], tbl["Market"])]
+if tbl.attrs.get("structural_gaps"):
+    st.caption(f"Not available for any currency, weight removed and renormalised: {', '.join(tbl.attrs['structural_gaps'])}.")
+ok = tbl[tbl["status"] == "ok"].dropna(subset=["Combined"])
+k1, k2, k3, k4 = st.columns(4)
+if len(ok) >= 2:
+    top, bot = ok["Combined"].idxmax(), ok["Combined"].idxmin()
+    k1.metric("Strongest", top, f"{ok.loc[top, 'Combined']:+.2f}")
+    k2.metric("Weakest", bot, f"{ok.loc[bot, 'Combined']:+.2f}")
+    k3.metric("Max differential", f"{ok.loc[top, 'Combined'] - ok.loc[bot, 'Combined']:.2f}")
+    k4.metric("Research pair (not a signal)", f"{top}/{bot}")
+blk = tbl.index[tbl["status"] == "BLOCKED"].tolist()
+if blk:
+    st.caption(f"Combined score BLOCKED (missing inputs, no neutral fill): {', '.join(blk)} — market strength still shown.")
+
+show = tbl[["Fundamental", "Market", "Sentiment", "Combined", "status", "Divergence"]].sort_values("Combined", ascending=False, na_position="last")
+st.dataframe(show.style.map(_heat, subset=["Fundamental", "Market", "Sentiment", "Combined"]).format(
+    {c: "{:+.2f}" for c in ["Fundamental", "Market", "Sentiment", "Combined"]}, na_rep="—"), width="stretch")
+
+pm = INTEL.pair_matrix(tbl["Combined"])
+st.caption("Pair score matrix: row = base, column = quote, value = base − quote (positive = base stronger).")
+st.dataframe(pm.style.map(lambda v: _heat(v / 2) if isinstance(v, float) else "").format("{:+.2f}", na_rep="—"), width="stretch")
+prs = []
+for p in list(P["universe_execute"]) + [x for x in P.get("universe_observe", []) if x not in P["universe_execute"]]:
+    b, q = p.split("/")
+    v = pm.loc[b, q] if b in pm.index and q in pm.columns else np.nan
+    prs.append({"pair": p, "score": v, "class": INTEL.pair_class(v), "bias": "base stronger" if v > 0 else ("quote stronger" if v < 0 else "—")})
+st.dataframe(pd.DataFrame(prs).sort_values("score", key=lambda s: s.abs(), ascending=False), hide_index=True, width="stretch",
+             column_config={"score": st.column_config.NumberColumn(format="%+.2f")})
+
+with st.expander("Factor detail (−2 … +2) and price-strength inputs"):
+    det = tbl[list(INTEL.FUND) + list(INTEL.SENT) + ["PRICE", "missing"]].join(price.drop(columns=["PRICE"]), how="left")
+    st.dataframe(det, width="stretch")
+    st.caption("Price strength = 0.15·s1d + 0.35·s5d + 0.50·s20d; s = relative strength vs the six-currency mean ÷ "
+               "2013–2023 typical dispersion, clipped to ±2. Fundamental = mean of CB, 2Y, INF, GRO; Sentiment = mean of "
+               "RSK (VIX regime), POS (COT). The pillars are display aggregates; the combined score uses the model weights.")
+snap = INTEL.snapshot(tbl, model, now)
+st.download_button("Download today's snapshot (for the forward prediction log)", snap.to_csv(index=False).encode(),
+                   file_name=f"v10r_snapshot_{now.tz_convert('UTC'):%Y%m%d_%H%M}.csv", mime="text/csv")
 
 st.header("Inspect any pair (diagnostic)")
 ic1, ic2, ic3 = st.columns(3)
