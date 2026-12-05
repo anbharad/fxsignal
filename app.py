@@ -80,7 +80,7 @@ def live_data(now_key: str):
     from fxsignal.live import load_live
     c = cap_secrets()
     client = CapitalClient(c["api_key"], c["identifier"], c["password"], demo=c.get("demo", True))
-    client.login()
+    client.login(encrypted=bool(c.get("encrypted", False)))
     return load_live(client, pd.Timestamp(now_key))
 
 
@@ -100,12 +100,24 @@ def connection_check():
         "api_key has leading/trailing spaces": key != key.strip(),
     })
     for label, demo in (("DEMO server", True), ("LIVE server", False)):
-        time.sleep(1.2)  # POST /session allows 1 request per second per key
+        cl = CapitalClient(key.strip(), ident.strip(), pw, demo=demo)
+        time.sleep(1.2)
         try:
-            CapitalClient(key.strip(), ident.strip(), pw, demo=demo).login()
-            st.success(f"{label}: login OK" + ("" if demo == c.get("demo", True) else " → set demo = " + str(demo).lower()))
+            cl.encryption_key()
+            st.write(f"{label}: API key accepted ✅ (encryption key endpoint)")
         except Exception as e:
-            st.error(f"{label}: {str(e)[:160]}")
+            st.error(f"{label}: API key rejected: {str(e)[:160]}")
+            continue
+        for enc in (False, True):
+            time.sleep(1.2)  # POST /session allows 1 request per second per key
+            kind = "encrypted password" if enc else "plain password"
+            try:
+                cl.login(encrypted=enc)
+                st.success(f"{label} ({kind}): login OK" + ("" if demo == c.get("demo", True) else f" → set demo = {str(demo).lower()}")
+                           + (" → set encrypted = true" if enc else ""))
+                break
+            except Exception as e:
+                st.error(f"{label} ({kind}): {str(e)[:160]}")
 
 
 def demo_macro() -> MacroInputs:

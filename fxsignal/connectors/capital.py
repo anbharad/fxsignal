@@ -20,6 +20,7 @@ ALLOWED = {
     ("GET", "/api/v1/markets/"),    # prefix
     ("GET", "/api/v1/markets"),
     ("GET", "/api/v1/ping"),
+    ("GET", "/api/v1/session/encryptionKey"),
 }
 RES = {"M5": "MINUTE_5", "M15": "MINUTE_15", "H1": "HOUR", "H4": "HOUR_4", "D1": "DAY"}
 STEP = {"M5": pd.Timedelta(minutes=5), "M15": pd.Timedelta(minutes=15), "H1": pd.Timedelta(hours=1)}
@@ -69,11 +70,26 @@ class CapitalClient:
             raise requests.HTTPError(f"{r.status_code} on {method} {path}: {r.text[:200]}", response=r)
         return r
 
-    def login(self):
+    def login(self, encrypted: bool = False):
+        pw = self._encrypted_password() if encrypted else self.password
         r = self._request("POST", "/api/v1/session",
                           headers={"X-CAP-API-KEY": self.api_key, "Content-Type": "application/json"},
-                          json={"identifier": self.identifier, "password": self.password, "encryptedPassword": False})
+                          json={"identifier": self.identifier, "password": pw, "encryptedPassword": encrypted})
         self.cst, self.token = r.headers["CST"], r.headers["X-SECURITY-TOKEN"]
+
+    def encryption_key(self) -> dict:
+        """Needs only the API key: a 200 here proves the key itself is valid."""
+        return self._request("GET", "/api/v1/session/encryptionKey", headers={"X-CAP-API-KEY": self.api_key}).json()
+
+    def _encrypted_password(self) -> str:
+        """Capital.com sample: RSA/PKCS1 of base64(password|timestamp) with the session encryption key."""
+        import base64
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import padding
+        k = self.encryption_key()
+        msg = base64.b64encode(f"{self.password}|{k['timeStamp']}".encode())
+        pub = serialization.load_der_public_key(base64.b64decode(k["encryptionKey"]))
+        return base64.b64encode(pub.encrypt(msg, padding.PKCS1v15())).decode()
 
     # ------------------------------------------------------------ market data
     def search_markets(self, term: str) -> list[dict]:
