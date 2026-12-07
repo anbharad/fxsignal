@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pandas numpy pyarrow openpyxl requests holidays statsmodels
+      - run: pip install pandas numpy pyarrow openpyxl requests holidays statsmodels yfinance
       - run: python ${{ inputs.script }} ${{ inputs.args }}
       - if: ${{ inputs.branch != '' }}
         run: |
