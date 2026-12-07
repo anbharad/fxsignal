@@ -1,0 +1,44 @@
+{
+ "SPY": {
+  "source": "yahoo (auto_adjust)",
+  "start": "2003-01-02",
+  "end": "2023-12-29",
+  "n": 5285
+ },
+ "EFA": {
+  "source": "yahoo (auto_adjust)",
+  "start": "2003-01-02",
+  "end": "2023-12-29",
+  "n": 5285
+ },
+ "EEM": {
+  "source": "yahoo (auto_adjust)",
+  "start": "2003-04-14",
+  "end": "2023-12-29",
+  "n": 5215
+ },
+ "IEF": {
+  "source": "yahoo (auto_adjust)",
+  "start": "2003-01-02",
+  "end": "2023-12-29",
+  "n": 5285
+ },
+ "GLD": {
+  "source": "yahoo (auto_adjust)",
+  "start": "2004-11-18",
+  "end": "2023-12-29",
+  "n": 4811
+ },
+ "DBC": {
+  "source": "yahoo (auto_adjust)",
+  "start": "2006-02-06",
+  "end": "2023-12-29",
+  "n": 4506
+ },
+ "VNQ": {
+  "source": "yahoo (auto_adjust)",
+  "start": "2004-09-29",
+  "end": "2023-12-29",
+  "n": 4847
+ }
+}
