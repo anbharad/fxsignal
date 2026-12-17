@@ -1,0 +1,46 @@
+name: Intraday fundamental drivers H1 download 2013-2026
+on:
+  push:
+    branches: [fund-h1-download]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        inst: [ustbondtrusd, bundtreur, ukgilttrgbp, usa500idxusd, deuidxeur, eusidxeur, gbridxgbp, jpnidxjpy, cheidxchf, ausidxaud, volidxusd, xauusd, brentcmdusd, coppercmdusd, dollaridxusd]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: |
+          mkdir -p out/fund
+          for y in 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026; do
+            F="$y-01-01"; T="$((y+1))-01-01"; [ $y = 2026 ] && T="2026-12-17"
+            npx --yes dukascopy-node@1 -i ${{ matrix.inst }} -from $F -to $T -t h1 -p bid -v -f csv \
+              -dir out/fund -fn "${{ matrix.inst }}-h1-bid-$y" -bs 10 -bp 1000 -r 5 -s || echo "no data $y"
+          done
+          ls out/fund | head; gzip out/fund/*.csv || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fund-${{ matrix.inst }}
+          path: out/fund/
+  commit:
+    needs: dl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out/fund
+          merge-multiple: true
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-fund-h1
+          cp -r ../out ./out && git add out && git commit -q -m "H1 bid: bonds, indices, VIX, gold, oil, copper, DXY 2013-2026"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-fund-h1
