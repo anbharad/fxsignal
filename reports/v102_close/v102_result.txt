@@ -1,0 +1,48 @@
+v10.2 dataset: 15,618 currency-days, 2603 days 2014-01-01 .. 2023-12-22, 25 candidate parameters
+LASSO_1d 2016: 0 parameters chosen: 
+LASSO_5d 2016: 0 parameters chosen: 
+LASSO_1d 2017: 0 parameters chosen: 
+LASSO_5d 2017: 0 parameters chosen: 
+LASSO_1d 2018: 0 parameters chosen: 
+LASSO_5d 2018: 0 parameters chosen: 
+LASSO_1d 2019: 0 parameters chosen: 
+LASSO_5d 2019: 0 parameters chosen: 
+LASSO_1d 2020: 0 parameters chosen: 
+LASSO_5d 2020: 1 parameters chosen: cot_chg4 -0.016
+LASSO_1d 2021: 0 parameters chosen: 
+LASSO_5d 2021: 2 parameters chosen: cot_chg4 -0.019, cpi_chg3 +0.007
+LASSO_1d 2022: 0 parameters chosen: 
+LASSO_5d 2022: 2 parameters chosen: cpi_chg3 +0.030, cot_chg4 -0.023
+LASSO_1d 2023: 0 parameters chosen: 
+LASSO_5d 2023: 1 parameters chosen: cpi_chg3 +0.008
+
+Out-of-sample 2016-2023 (walk-forward), strength derived at each close. IC = rank correlation with the move AFTER that close (describe: the same day's move)
+  M01          horizon 1d: IC +0.0123 (t +1.2) | #1 currency up 51.2% | #6 down 47.9% | top-minus-bottom +0.39 bp/day
+  M01          horizon 5d: IC -0.0111 (t -0.5) | #1 currency up 50.5% | #6 down 47.6% | top-minus-bottom -0.61 bp/day
+  M02          horizon 1d: IC -0.0133 (t -1.3) | #1 currency up 49.7% | #6 down 48.0% | top-minus-bottom -0.96 bp/day
+  M02          horizon 5d: IC -0.0200 (t -0.9) | #1 currency up 49.9% | #6 down 46.3% | top-minus-bottom -1.03 bp/day
+  LASSO_1d     horizon 1d: IC +nan (t +nan) | #1 currency up nan% | #6 down nan% | top-minus-bottom +nan bp/day
+  LASSO_1d     horizon 5d: IC +nan (t +nan) | #1 currency up nan% | #6 down nan% | top-minus-bottom +nan bp/day
+  LASSO_5d     horizon 1d: IC +0.0021 (t +0.1) | #1 currency up 51.0% | #6 down 49.5% | top-minus-bottom +1.41 bp/day
+  LASSO_5d     horizon 5d: IC +0.0014 (t +0.0) | #1 currency up 53.2% | #6 down 50.2% | top-minus-bottom +1.26 bp/day
+  DESCRIBE_1d  horizon 1d: IC +0.2371 (t +24.2) | #1 currency up 65.5% | #6 down 64.6% | top-minus-bottom +27.80 bp/day
+
+When ranked #1 at the close, share of days the currency outperformed over the next day:
+  M02      : USD 52% of 565 | EUR 40% of 120 | GBP 50% of 472 | JPY 44% of 223 | CHF 48% of 267 | AUD 53% of 434
+  LASSO_1d : USD - | EUR - | GBP - | JPY - | CHF - | AUD -
+
+IC by year (1-day):
+        M02  LASSO_1d  DESCRIBE_1d
+yr                                
+2016 -0.010       NaN        0.209
+2017 -0.037       NaN        0.236
+2018 -0.008       NaN        0.290
+2019 -0.031       NaN        0.272
+2020 -0.023       NaN        0.190
+2021 -0.029       NaN        0.205
+2022  0.007       NaN        0.223
+2023  0.025       NaN        0.272
+
+Parameters chosen by LASSO_1d across the 8 walk-forward years (count, average weight):
+
+Final weights fitted on all 2014-2023 (share of total |weight|):
