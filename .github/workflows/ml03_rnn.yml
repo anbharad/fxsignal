@@ -1,0 +1,26 @@
+name: ML03 RNN (LSTM GRU) CPU training
+on:
+  push:
+    branches: [ml03-rnn]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy pandas scikit-learn
+      - run: mkdir -p out && python research/lab/ml03_rnn.py research/ml03_bundle out/preds_rnn.csv.gz 2>&1 | tee out/log.txt
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan results-ml03
+          cp -r ../out ./out && git add out && git commit -q -m "ML03 RNN predictions"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin results-ml03
