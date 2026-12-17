@@ -1,0 +1,27 @@
+FS2 — data 2013-01-01 .. 2025-03-31, tested 2015 .. 2025-03; calendar high-impact events 7993, with surprise 5038
+
+===== 1h window =====
+DESCRIBE (which currency is fundamentally strong in the window that just closed; explains, not tradable)
+  market drivers                               n= 62455 corr +0.421 | pairs right 61.9% | #1 right 36.9% | strongest-weakest  +8.08 bp | yrs>0 11/11
+  calendar surprises only                      n= 62455 corr +0.049 | pairs right 0.8% | #1 right 16.9% | strongest-weakest  +0.19 bp | yrs>0 10/11
+  market drivers + calendar                    n= 62455 corr +0.422 | pairs right 61.8% | #1 right 36.8% | strongest-weakest  +8.11 bp | yrs>0 11/11
+    ... only windows with a high-impact release n=  4853 corr +0.412 | pairs right 64.9% | #1 right 40.7% | strongest-weakest +15.79 bp | yrs>0 11/11
+    ... only windows without one               n= 57602 corr +0.429 | pairs right 61.6% | #1 right 36.5% | strongest-weakest  +7.47 bp | yrs>0 11/11
+PREDICT (which currency will be strong in the NEXT 1h)
+  price moves + time (RANK01 baseline)         n= 62454 corr +0.027 | pairs right 51.6% | #1 right 20.7% | strongest-weakest  +0.51 bp | yrs>0 11/11
+  + market drivers                             n= 62454 corr +0.023 | pairs right 51.5% | #1 right 20.8% | strongest-weakest  +0.46 bp | yrs>0 11/11
+  + market drivers + calendar                  n= 62454 corr +0.025 | pairs right 51.5% | #1 right 21.0% | strongest-weakest  +0.46 bp | yrs>0 11/11
+  calendar + time only                         n= 62454 corr +0.007 | pairs right 16.9% | #1 right 16.4% | strongest-weakest  +0.14 bp | yrs>0 7/11
+
+===== 4h window =====
+DESCRIBE (which currency is fundamentally strong in the window that just closed; explains, not tradable)
+  market drivers                               n= 62455 corr +0.446 | pairs right 64.1% | #1 right 39.4% | strongest-weakest +17.71 bp | yrs>0 11/11
+  calendar surprises only                      n= 62455 corr +0.078 | pairs right 3.9% | #1 right 18.2% | strongest-weakest  +1.41 bp | yrs>0 10/11
+  market drivers + calendar                    n= 62455 corr +0.453 | pairs right 64.3% | #1 right 39.6% | strongest-weakest +18.11 bp | yrs>0 11/11
+    ... only windows with a high-impact release n= 16434 corr +0.462 | pairs right 66.0% | #1 right 41.8% | strongest-weakest +25.63 bp | yrs>0 11/11
+    ... only windows without one               n= 46021 corr +0.448 | pairs right 63.8% | #1 right 38.8% | strongest-weakest +15.42 bp | yrs>0 11/11
+PREDICT (which currency will be strong in the NEXT 4h)
+  price moves + time (RANK01 baseline)         n= 62451 corr +0.021 | pairs right 51.0% | #1 right 20.1% | strongest-weakest  +0.83 bp | yrs>0 9/11
+  + market drivers                             n= 62451 corr +0.017 | pairs right 50.9% | #1 right 19.9% | strongest-weakest  +0.64 bp | yrs>0 9/11
+  + market drivers + calendar                  n= 62451 corr +0.020 | pairs right 51.0% | #1 right 19.8% | strongest-weakest  +0.66 bp | yrs>0 9/11
+  calendar + time only                         n= 62451 corr +0.007 | pairs right 18.8% | #1 right 16.8% | strongest-weakest  +0.25 bp | yrs>0 7/11
