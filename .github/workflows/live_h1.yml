@@ -1,0 +1,31 @@
+name: Live H1 bid-ask snapshot (recent days)
+on:
+  push:
+    branches: [live-h1-snapshot]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: |
+          set -e
+          mkdir -p out/h1
+          for P in eurusd gbpusd usdjpy usdchf eurchf euraud; do
+            for side in bid ask; do
+              npx --yes dukascopy-node@1 -i $P -from 2026-12-10 -to 2026-12-18 -t h1 -p $side -v -f csv \
+                -dir out/h1 -fn "$P-h1-$side-2026live" -bs 10 -bp 1000 -r 5 -s
+            done
+          done
+          gzip out/h1/*.csv; ls -la out/h1
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-h1-live
+          cp -r ../out ./out && git add out && git commit -q -m "H1 live snapshot $(date -u +%FT%TZ)"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-h1-live
