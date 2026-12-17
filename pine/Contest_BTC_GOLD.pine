@@ -144,7 +144,9 @@ drawRow(r, sym, c, a, p, up, cu, cd, n, rsi, aboveT, aboveX) =>
     rsiS = (rsiL and vok) ? "BUY" : (rsiSh and vok) ? "SELL" : (rsiL or rsiSh) ? "skip (vol)" : "—"
     table.cell(dash, 0, r, sym, text_color = color.white, text_size = size.small)
     table.cell(dash, 1, r, (up ? "UP" : "DOWN") + " (" + str.tostring(n) + " candles)", text_color = up ? color.lime : color.red, text_size = size.small)
-    table.cell(dash, 2, r, joinNow ? smaS + " / join: " + joinS : smaS, text_color = sigCol(smaS), text_size = size.small)
+    effS = smaS != "—" ? smaS + " (new cross)" : joinNow ? joinS + (joinS == "skip (vol)" ? "" : " (join trend)") : "—"
+    effC = smaS != "—" ? sigCol(smaS) : joinNow ? sigCol(joinS) : color.gray
+    table.cell(dash, 2, r, effS, text_color = effC, text_size = size.small)
     table.cell(dash, 3, r, str.tostring(rsi, "#.0"), text_color = color.white, text_size = size.small)
     table.cell(dash, 4, r, rsiS, text_color = sigCol(rsiS), text_size = size.small)
     table.cell(dash, 5, r, aboveX ? "above EMA5" : "below EMA5", text_color = color.silver, text_size = size.small)
