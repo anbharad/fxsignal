@@ -237,7 +237,7 @@ def make_spec(name: str, b: Bars) -> Spec:
 # ----------------------------------------------------------------------------- simulation kernel
 @njit(cache=True)
 def sim_trade(t, d, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
-              stop_abs, k_stop, ex_flag, trail_mode, k_trail, target_r, fixed_k):
+              stop_abs, k_stop, ex_flag, trail_mode, k_trail, target_r, fixed_k, max_hold=30):
     """Simulate one trade from signal bar t, direction d (+1/-1).
     fixed_k > 0 -> random baseline: stop = entry -/+ fixed_k*ATR[t], abs level ignored.
     Returns (ok, exit_bar, exit_h1, entry, stop0, fill, etype). etype 0 stop, 1 target, 2 close-exit, 3 max hold, 4 data end."""
@@ -263,7 +263,7 @@ def sim_trade(t, d, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
     ext = e                      # best price since entry (high for long, low for short)
     reached = False
     for x in range(t + 1, n):
-        if x - (t + 1) >= 30:
+        if x - (t + 1) >= max_hold:
             return True, x, h1s[x], e, stop0, o4[x], 3
         for j in range(h1s[x], h1e[x]):
             if d == 1:
@@ -302,7 +302,7 @@ def sim_trade(t, d, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
 
 @njit(cache=True)
 def run_strategy(t0, t1, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
-                 el, es, abl, abs_, k_stop, xl, xs, trail_mode, k_trail, target_r):
+                 el, es, abl, abs_, k_stop, xl, xs, trail_mode, k_trail, target_r, max_hold=30):
     out = np.zeros((20000, 8))
     m = 0
     t = t0
@@ -315,10 +315,10 @@ def run_strategy(t0, t1, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
         if d != 0:
             if d == 1:
                 ok, xb, xj, e, s0, f, et = sim_trade(t, 1, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
-                                                     abl[t], k_stop, xl, trail_mode, k_trail, target_r, 0.0)
+                                                     abl[t], k_stop, xl, trail_mode, k_trail, target_r, 0.0, max_hold)
             else:
                 ok, xb, xj, e, s0, f, et = sim_trade(t, -1, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
-                                                     abs_[t], k_stop, xs, trail_mode, k_trail, target_r, 0.0)
+                                                     abs_[t], k_stop, xs, trail_mode, k_trail, target_r, 0.0, max_hold)
             if ok:
                 out[m, 0] = t; out[m, 1] = d; out[m, 2] = xb; out[m, 3] = xj
                 out[m, 4] = e; out[m, 5] = s0; out[m, 6] = f; out[m, 7] = et
@@ -331,14 +331,14 @@ def run_strategy(t0, t1, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
 
 @njit(cache=True)
 def run_random(ts, ds, fixed_k, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
-               xl, xs, trail_mode, k_trail, target_r):
+               xl, xs, trail_mode, k_trail, target_r, max_hold=30):
     """Gross R for given random signal bars/directions (no position blocking)."""
     r = np.full(len(ts), np.nan)
     for i in range(len(ts)):
         t, d = ts[i], ds[i]
         ex = xl if d == 1 else xs
         ok, xb, xj, e, s0, f, et = sim_trade(t, d, o4, h4h, l4l, c4, atr4, h1s, h1e, mo, mh, ml,
-                                             0.0, 0.0, ex, trail_mode, k_trail, target_r, fixed_k)
+                                             0.0, 0.0, ex, trail_mode, k_trail, target_r, fixed_k, max_hold)
         if ok:
             r[i] = (f - e) * d / ((e - s0) * d)
     return r
