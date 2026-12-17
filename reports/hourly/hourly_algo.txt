@@ -1,0 +1,21 @@
+H1 2009-07-01 .. 2026-12-16 | 106,523 hours
+
+== A1 rule: fade last hour's strongest vs weakest at 17/20/21/22 Berlin, hold 1h == 14,435 trades (1,031/yr) | win (gross) 57.4%
+   no costs     : +1.17 bp/trade | +1204 bp/yr at 1x notional (= +120.4%/yr at 10x leverage) | positive years 14/14
+   Capital.com  : -3.09 bp/trade | -3186 bp/yr at 1x notional (= -318.6%/yr at 10x leverage) | positive years 0/14
+   raw ECN best : -1.36 bp/trade | -1404 bp/yr at 1x notional (= -140.4%/yr at 10x leverage) | positive years 0/14
+   by year, Capital.com bp/yr at 1x: 2013: -1832, 2014: -2592, 2015: -2120, 2016: -2262, 2017: -2197, 2018: -3539, 2019: -3512, 2020: -2385, 2021: -3646, 2022: -4390, 2023: -4344, 2024: -3737, 2025: -4439, 2026: -3610
+
+== A2 ML (LightGBM), trades only when predicted gap > capital cost == 3,745 trades (268/yr) | win (gross) 55.2%
+   no costs     : +1.89 bp/trade | +506 bp/yr at 1x notional (= +50.6%/yr at 10x leverage) | positive years 13/14
+   Capital.com  : -0.30 bp/trade | -81 bp/yr at 1x notional (= -8.1%/yr at 10x leverage) | positive years 4/14
+   raw ECN best : +0.40 bp/trade | +106 bp/yr at 1x notional (= +10.6%/yr at 10x leverage) | positive years 7/14
+   by year, Capital.com bp/yr at 1x: 2013: +521, 2014: -75, 2015: -185, 2016: -828, 2017: -336, 2018: -80, 2019: -8, 2020: +811, 2021: -81, 2022: -632, 2023: -136, 2024: +168, 2025: -288, 2026: +21
+
+== A2 ML (LightGBM), trades only when predicted gap > raw cost == 8,865 trades (633/yr) | win (gross) 54.4%
+   no costs     : +1.18 bp/trade | +748 bp/yr at 1x notional (= +74.8%/yr at 10x leverage) | positive years 11/14
+   Capital.com  : -1.48 bp/trade | -938 bp/yr at 1x notional (= -93.8%/yr at 10x leverage) | positive years 1/14
+   raw ECN best : -0.55 bp/trade | -348 bp/yr at 1x notional (= -34.8%/yr at 10x leverage) | positive years 2/14
+   by year, Capital.com bp/yr at 1x: 2013: -1495, 2014: -741, 2015: -2357, 2016: -2226, 2017: -796, 2018: -337, 2019: -633, 2020: +406, 2021: -213, 2022: -2370, 2023: -680, 2024: -254, 2025: -981, 2026: -451
+
+ML prediction quality 2013-2026: correlation predicted vs actual next-hour move +0.039; predicted gap std 1.01 bp vs typical cost ~2-3 bp
