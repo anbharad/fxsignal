@@ -1,0 +1,44 @@
+====================================================================================================
+ML-A  Technical ML trade selector on T1 + T3 (filters on), 2013-2023
+  logistic: kept 1741 of 3440; skipped trades gross R/trade +0.0352
+  LightGBM: kept 1770 of 3440; skipped trades gross R/trade +0.0452
+
+ML-A | risk 1.5% | max 10 open | EUR 10,000 start
+                                    Filters only (no ML)         Filters + ML logistic         Filters + ML LightGBM
+No costs                  EUR 26,809 (+9.4%/yr, DD -47%)EUR 12,586 (+2.1%/yr, DD -34%) EUR 9,885 (-0.1%/yr, DD -58%)
+Capital.com               EUR 2,799 (-11.0%/yr, DD -85%) EUR 4,212 (-7.6%/yr, DD -63%)EUR 3,064 (-10.2%/yr, DD -82%)
+IC Markets / Pepperstone  EUR 2,370 (-12.3%/yr, DD -87%) EUR 3,895 (-8.3%/yr, DD -65%)EUR 2,810 (-10.9%/yr, DD -83%)
+IBKR spot                                      wiped out  EUR 614 (-22.5%/yr, DD -94%)                     wiped out
+Raw ECN best case          EUR 6,406 (-4.0%/yr, DD -73%) EUR 6,321 (-4.1%/yr, DD -53%) EUR 4,722 (-6.6%/yr, DD -74%)
+
+ML-A | risk 2.0% | max 10 open | EUR 10,000 start
+                                    Filters only (no ML)         Filters + ML logistic         Filters + ML LightGBM
+No costs                  EUR 33,496 (+11.7%/yr, DD -58%)EUR 13,005 (+2.4%/yr, DD -44%) EUR 9,391 (-0.6%/yr, DD -69%)
+Capital.com               EUR 1,645 (-15.2%/yr, DD -92%)EUR 3,020 (-10.4%/yr, DD -74%)EUR 1,967 (-13.8%/yr, DD -90%)
+IC Markets / Pepperstone  EUR 1,317 (-16.9%/yr, DD -94%)EUR 2,721 (-11.2%/yr, DD -76%)EUR 1,753 (-14.7%/yr, DD -91%)
+IBKR spot                                      wiped out                     wiped out                     wiped out
+Raw ECN best case          EUR 4,965 (-6.2%/yr, DD -84%) EUR 5,191 (-5.8%/yr, DD -65%) EUR 3,505 (-9.1%/yr, DD -84%)
+  Filters only (no ML): 3440 trades (314/yr), win 62%, gross R/trade +0.0238
+  Filters + ML logistic: 1741 trades (159/yr), win 62%, gross R/trade +0.0126
+  Filters + ML LightGBM: 1770 trades (162/yr), win 61%, gross R/trade +0.0036
+
+====================================================================================================
+ML-B  ML02 currency-strength direction model (filters on), 2016-2023, 5-day hold, 1R = 5-day volatility
+
+ML-B | risk 1.5% | max 10 open | EUR 10,000 start
+                                           ML02 logistic                 ML02 LightGBM
+No costs                   EUR 4,769 (-8.9%/yr, DD -67%) EUR 5,404 (-7.4%/yr, DD -76%)
+Capital.com               EUR 2,905 (-14.4%/yr, DD -77%)EUR 2,104 (-17.8%/yr, DD -87%)
+IC Markets / Pepperstone  EUR 2,849 (-14.6%/yr, DD -77%)EUR 2,026 (-18.2%/yr, DD -87%)
+IBKR spot                 EUR 1,160 (-23.7%/yr, DD -89%)                     wiped out
+Raw ECN best case         EUR 3,734 (-11.6%/yr, DD -72%)EUR 3,393 (-12.7%/yr, DD -82%)
+
+ML-B | risk 2.0% | max 10 open | EUR 10,000 start
+                                           ML02 logistic                 ML02 LightGBM
+No costs                  EUR 3,437 (-12.6%/yr, DD -78%)EUR 3,750 (-11.6%/yr, DD -87%)
+Capital.com               EUR 1,767 (-19.6%/yr, DD -87%)EUR 1,057 (-24.6%/yr, DD -94%)
+IC Markets / Pepperstone  EUR 1,721 (-19.8%/yr, DD -87%)EUR 1,005 (-25.1%/yr, DD -95%)
+IBKR spot                   EUR 169 (-40.1%/yr, DD -98%)                     wiped out
+Raw ECN best case         EUR 2,476 (-16.1%/yr, DD -83%)EUR 2,008 (-18.3%/yr, DD -91%)
+  ML02 logistic: 715 trades (90/yr), win 49%, gross R/trade -0.0507
+  ML02 LightGBM: 1284 trades (161/yr), win 49%, gross R/trade -0.0168
