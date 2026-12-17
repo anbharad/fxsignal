@@ -1,0 +1,40 @@
+T1 + T3 | EUR 10,000 | risk 1.5% | max 10 open | 2010-2023 | compounding
+
+== No filter: 8019 of 8019 trades kept | gross R/trade +0.0208 | win 61% ==
+   No costs                       EUR    63,371 | +14.1%/yr | max DD  -65%
+   Capital.com                    EUR       320 | -21.8%/yr | max DD  -99%
+   IC Markets / Pepperstone raw   EUR       225 | -23.7%/yr | max DD  -99%
+   IBKR spot                      EUR         0 | -48.2%/yr | max DD -100%
+   Raw ECN best case              EUR     2,419 |  -9.6%/yr | max DD  -93%
+== Volatility filter: 6170 of 8019 trades kept | gross R/trade +0.0275 | win 62% ==
+   No costs                       EUR    77,461 | +15.7%/yr | max DD  -58%
+   Capital.com                    EUR       957 | -15.4%/yr | max DD  -96%
+   IC Markets / Pepperstone raw   EUR       713 | -17.2%/yr | max DD  -97%
+   IBKR spot                      EUR         0 | -48.2%/yr | max DD -100%
+   Raw ECN best case              EUR     5,087 |  -4.7%/yr | max DD  -86%
+== Spread filter: 5691 of 8019 trades kept | gross R/trade +0.0160 | win 61% ==
+   No costs                       EUR    25,909 |  +7.0%/yr | max DD  -55%
+   Capital.com                    EUR       700 | -17.3%/yr | max DD  -96%
+   IC Markets / Pepperstone raw   EUR       544 | -18.8%/yr | max DD  -97%
+   IBKR spot                      EUR         0 | -48.2%/yr | max DD -100%
+   Raw ECN best case              EUR     2,736 |  -8.8%/yr | max DD  -87%
+== Both filters: 4479 of 8019 trades kept | gross R/trade +0.0228 | win 62% ==
+   No costs                       EUR    33,098 |  +8.9%/yr | max DD  -47%
+   Capital.com                    EUR     1,595 | -12.3%/yr | max DD  -92%
+   IC Markets / Pepperstone raw   EUR     1,288 | -13.6%/yr | max DD  -93%
+   IBKR spot                      EUR         0 | -48.2%/yr | max DD -100%
+   Raw ECN best case              EUR     4,972 |  -4.9%/yr | max DD  -78%
+
+Average cost per trade in R at EUR 10k (T1 / T3):
+   No costs                       T1: 0.000R
+   No costs                       T3: 0.000R
+   Capital.com                    T1: 0.033R
+   Capital.com                    T3: 0.073R
+   IC Markets / Pepperstone raw   T1: 0.036R
+   IC Markets / Pepperstone raw   T3: 0.077R
+   IBKR spot                      T1: 0.051R
+   IBKR spot                      T3: 0.087R
+   Raw ECN best case              T1: 0.022R
+   Raw ECN best case              T3: 0.042R
+
+Gross R/trade of skipped trades: volatility filter -0.0017 (1849), spread filter +0.0326 (2328)
