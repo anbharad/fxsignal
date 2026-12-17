@@ -1,0 +1,48 @@
+name: Contest assets H1 bid-ask (BTCUSD, XAUUSD) 2019-2026
+on:
+  push:
+    branches: [contest-h1-download]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        inst: [btcusd, xauusd]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: |
+          set -e
+          mkdir -p out/h1
+          for side in bid ask; do
+            for y in 2019 2020 2021 2022 2023 2024 2025 2026; do
+              F="$y-01-01"; T="$((y+1))-01-01"; [ $y = 2026 ] && T="2026-12-18"
+              npx --yes dukascopy-node@1 -i ${{ matrix.inst }} -from $F -to $T -t h1 -p $side -v -f csv \
+                -dir out/h1 -fn "${{ matrix.inst }}-h1-$side-$y" -bs 10 -bp 1000 -r 5 -s || true
+            done
+          done
+          gzip out/h1/*.csv; ls -la out/h1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h1-${{ matrix.inst }}
+          path: out/h1/
+  commit:
+    needs: dl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out/h1
+          merge-multiple: true
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-contest-h1
+          cp -r ../out ./out && git add out && git commit -q -m "BTCUSD XAUUSD H1 2019-2026"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-contest-h1
