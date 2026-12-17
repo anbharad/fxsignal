@@ -1,0 +1,16 @@
+
+== T1 RSI(2) ==
+Baseline 1% risk                               | no costs EUR  22,339 +5.9%/yr DD -21% | after costs EUR   4,785 -5.1%/yr DD -66% | trades 5855
+Risk 0.5%                                      | no costs EUR  15,281 +3.1%/yr DD -11% | after costs EUR   7,079 -2.4%/yr DD -40% | trades 5855
+Max 3 open                                     | no costs EUR  18,214 +4.4%/yr DD -22% | after costs EUR   4,420 -5.7%/yr DD -68% | trades 5417
+Monthly loss limit -5%                         | no costs EUR  23,051 +6.1%/yr DD -22% | after costs EUR   4,748 -5.2%/yr DD -66% | trades 5719
+DD brake (half risk below -15%)                | no costs EUR  18,818 +4.6%/yr DD -22% | after costs EUR   6,528 -3.0%/yr DD -46% | trades 5855
+All protections (0.5%, 3 open, -5%/mo, brake)  | no costs EUR  13,771 +2.3%/yr DD -11% | after costs EUR   7,496 -2.0%/yr DD -32% | trades 5417
+
+== All three ==
+Baseline 1% risk                               | no costs EUR  31,107 +8.4%/yr DD -52% | after costs EUR   1,345 -13.4%/yr DD -93% | trades 8539
+Risk 0.5%                                      | no costs EUR  19,074 +4.7%/yr DD -30% | after costs EUR   3,967 -6.4%/yr DD -73% | trades 8539
+Max 3 open                                     | no costs EUR  16,583 +3.7%/yr DD -44% | after costs EUR   1,731 -11.8%/yr DD -90% | trades 6255
+Monthly loss limit -5%                         | no costs EUR  34,505 +9.2%/yr DD -48% | after costs EUR   2,709 -8.9%/yr DD -86% | trades 7592
+DD brake (half risk below -15%)                | no costs EUR  25,822 +7.0%/yr DD -37% | after costs EUR   3,875 -6.5%/yr DD -75% | trades 8539
+All protections (0.5%, 3 open, -5%/mo, brake)  | no costs EUR  12,849 +1.8%/yr DD -20% | after costs EUR   6,297 -3.2%/yr DD -46% | trades 6243
