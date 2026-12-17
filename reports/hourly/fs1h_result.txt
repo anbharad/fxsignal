@@ -1,0 +1,25 @@
+  driver ausidxaud      2014-06-01 .. 2026-12-16 | coverage of FX hours since start 96%
+  driver brentcmdusd    2014-01-02 .. 2026-12-16 | coverage of FX hours since start 99%
+  driver bundtreur      2018-05-03 .. 2026-12-16 | coverage of FX hours since start 71%
+  driver cheidxchf      2014-01-01 .. 2026-12-16 | coverage of FX hours since start 69%
+  driver coppercmdusd   2014-01-02 .. 2026-12-16 | coverage of FX hours since start 99%
+  driver deuidxeur      2013-09-30 .. 2026-12-16 | coverage of FX hours since start 92%
+  driver dollaridxusd   2017-12-01 .. 2026-12-16 | coverage of FX hours since start 99%
+  driver gbridxgbp      2014-01-01 .. 2026-12-16 | coverage of FX hours since start 92%
+  driver jpnidxjpy      2014-01-01 .. 2026-12-16 | coverage of FX hours since start 97%
+  driver ukgilttrgbp    2017-12-28 .. 2026-12-16 | coverage of FX hours since start 53%
+  driver usa500idxusd   2014-01-01 .. 2026-12-16 | coverage of FX hours since start 93%
+  driver ustbondtrusd   2019-01-21 .. 2026-12-16 | coverage of FX hours since start 98%
+  driver volidxusd      2022-10-05 .. 2026-12-16 | coverage of FX hours since start 97%
+  driver xauusd         2013-01-01 .. 2026-12-16 | coverage of FX hours since start 99%
+
+Part 1 - DESCRIBE: which currency is strong THIS hour, from this hour's driver moves (not tradable)
+  drivers -> same-hour strength      corr +0.425 | predicted #1 up 72.3% | was actually #1 37.1% (top-2 57.7%) | strongest-minus-weakest +7.91 bp | years > 0: 12/12
+  drivers -> same 4h strength        corr +0.450 | predicted #1 up 74.5% | was actually #1 39.6% (top-2 60.3%) | strongest-minus-weakest +17.47 bp | years > 0: 12/12
+  drivers -> same 24h strength       corr +0.483 | predicted #1 up 79.0% | was actually #1 42.8% (top-2 64.5%) | strongest-minus-weakest +49.36 bp | years > 0: 12/12
+  linear read-out (bp of currency move per 1 standard deviation of the driver this hour): bond_rel1 -0.23, eq_rel1 -1.49, vix_h1 +0.24, spx_h1 -1.56, gold_h1 +0.12, comm1 +0.92, dxy1 +2.03
+
+Part 2 - PREDICT: next-hour strength (walk-forward 2015-2026)
+  CLEAN+TIME (8 inputs)              corr +0.028 | predicted #1 up 52.5% | was actually #1 20.6% (top-2 37.2%) | strongest-minus-weakest +0.49 bp | years > 0: 12/12
+  CLEAN+TIME+DRIVERS (35 inputs)     corr +0.024 | predicted #1 up 52.3% | was actually #1 20.8% (top-2 37.3%) | strongest-minus-weakest +0.45 bp | years > 0: 12/12
+  DRIVERS+TIME only (29 inputs)      corr +0.002 | predicted #1 up 50.4% | was actually #1 19.5% (top-2 35.4%) | strongest-minus-weakest +0.07 bp | years > 0: 8/12
