@@ -1,0 +1,149 @@
+//@version=6
+// ============================================================================
+// FX H4 signals — SMA 50/100 crossover + RSI(2) pullback (Anil's Forex research)
+// Use on a 4H chart of each pair: EURUSD, GBPUSD, USDJPY, USDCHF, EURCHF, EURAUD.
+// Rules match the backtests in repo anbharad/fxsignal (tools/sma_run.py, T1 in
+// research/T_technical_preregistration.md). Research result, honestly stated:
+//   2010-23 SMA 50/100: +0.17R/trade before costs; 2024-26 holdout: -0.14R/trade.
+//   RSI(2) (T1): ~0R/trade before costs, negative after costs in both periods.
+// TradingView cannot auto-trade a strategy in Paper Trading: create an alert with
+// "Any alert() function call" and place the orders yourself.
+// ============================================================================
+strategy("FX H4 — SMA 50/100 + RSI(2)", shorttitle = "SMA+RSI2 H4", overlay = true,
+     initial_capital = 15000, currency = currency.USD, pyramiding = 0,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_order, commission_value = 0.01,
+     slippage = 2, margin_long = 1, margin_short = 1, process_orders_on_close = false)
+
+// ---------------------------------------------------------------- inputs
+string MODE_SMA   = "SMA 50/100 crossover"
+string MODE_RSI   = "RSI(2) pullback"
+string MODE_COMBO = "RSI(2) in SMA trend (untested)"
+mode      = input.string(MODE_SMA, "Strategy", options = [MODE_SMA, MODE_RSI, MODE_COMBO])
+riskPct   = input.float(1.5, "Risk per trade (% of equity)", minval = 0.1, maxval = 10.0, step = 0.1)
+useVol    = input.bool(true, "Skip entries when ATR is in its top 20% (last 500 bars)")
+fastLen   = input.int(50, "SMA fast", minval = 2, group = "SMA crossover")
+slowLen   = input.int(100, "SMA slow", minval = 3, group = "SMA crossover")
+smaStopK  = input.float(2.5, "Stop (x ATR)", step = 0.1, group = "SMA crossover")
+smaMaxBar = input.int(180, "Max hold (bars)", group = "SMA crossover")
+rsiLen    = input.int(2, "RSI length", group = "RSI(2) pullback")
+rsiLow    = input.float(10, "Buy below", group = "RSI(2) pullback")
+rsiHigh   = input.float(90, "Sell above", group = "RSI(2) pullback")
+trendLen  = input.int(200, "Trend EMA", group = "RSI(2) pullback")
+exitLen   = input.int(5, "Exit EMA", group = "RSI(2) pullback")
+rsiStopK  = input.float(3.0, "Stop (x ATR)", step = 0.1, group = "RSI(2) pullback")
+rsiMaxBar = input.int(30, "Max hold (bars)", group = "RSI(2) pullback")
+
+// ---------------------------------------------------------------- indicators
+atr    = ta.atr(14)
+atrPct = ta.percentrank(atr / close, 500)
+volOk  = not useVol or (not na(atrPct) and atrPct <= 80)
+smaF   = ta.sma(close, fastLen)
+smaS   = ta.sma(close, slowLen)
+emaT   = ta.ema(close, trendLen)
+emaX   = ta.ema(close, exitLen)
+rsi2   = ta.rsi(close, rsiLen)
+upTrend   = smaF > smaS
+crossUp   = ta.crossover(smaF, smaS)
+crossDown = ta.crossunder(smaF, smaS)
+
+// ---------------------------------------------------------------- signals per mode
+bool  longSig   = false
+bool  shortSig  = false
+bool  exitLong  = false
+bool  exitShort = false
+float stopK     = rsiStopK
+int   maxBars   = rsiMaxBar
+if mode == MODE_SMA
+    longSig   := crossUp and volOk
+    shortSig  := crossDown and volOk
+    exitLong  := smaF < smaS
+    exitShort := smaF > smaS
+    stopK     := smaStopK
+    maxBars   := smaMaxBar
+else if mode == MODE_RSI
+    longSig   := close > emaT and rsi2 < rsiLow and volOk
+    shortSig  := close < emaT and rsi2 > rsiHigh and volOk
+    exitLong  := close > emaX
+    exitShort := close < emaX
+else
+    longSig   := upTrend and rsi2 < rsiLow and volOk
+    shortSig  := not upTrend and rsi2 > rsiHigh and volOk
+    exitLong  := close > emaX
+    exitShort := close < emaX
+
+// ---------------------------------------------------------------- position sizing (risk % of equity)
+stopDist    = stopK * atr
+lossPerUnit = strategy.convert_to_account(stopDist * syminfo.pointvalue)
+riskCash    = strategy.equity * riskPct / 100
+qtyRaw      = lossPerUnit > 0 ? riskCash / lossPerUnit : na
+qty         = na(qtyRaw) ? na : math.floor(qtyRaw)
+
+// ---------------------------------------------------------------- state
+var float entryStop = na
+var int   entryBar  = na
+flat    = strategy.position_size == 0
+isLong  = strategy.position_size > 0
+isShort = strategy.position_size < 0
+if not flat and flat[1]
+    entryBar := bar_index
+
+// ---------------------------------------------------------------- entries (fill at next bar open)
+if flat and not na(qty) and qty > 0
+    if longSig
+        entryStop := stopDist
+        strategy.entry("L", strategy.long, qty = qty)
+        strategy.exit("L stop", "L", stop = close - stopDist)
+        alert(syminfo.ticker + " BUY ~" + str.tostring(close, format.mintick) + " | stop " +
+              str.tostring(close - stopDist, format.mintick) + " | units " + str.tostring(qty) +
+              " (" + str.tostring(riskPct) + "% risk) | " + mode, alert.freq_once_per_bar_close)
+    else if shortSig
+        entryStop := stopDist
+        strategy.entry("S", strategy.short, qty = qty)
+        strategy.exit("S stop", "S", stop = close + stopDist)
+        alert(syminfo.ticker + " SELL ~" + str.tostring(close, format.mintick) + " | stop " +
+              str.tostring(close + stopDist, format.mintick) + " | units " + str.tostring(qty) +
+              " (" + str.tostring(riskPct) + "% risk) | " + mode, alert.freq_once_per_bar_close)
+
+// ---------------------------------------------------------------- stop from actual fill price, rule exits, max hold
+held = na(entryBar) ? 0 : bar_index - entryBar
+if isLong
+    strategy.exit("L stop", "L", stop = strategy.position_avg_price - entryStop)
+    if exitLong or held >= maxBars - 1
+        strategy.close("L", comment = exitLong ? "rule exit" : "max hold")
+        alert(syminfo.ticker + " CLOSE LONG at next open (" + (exitLong ? "rule exit" : "max hold") + ")",
+              alert.freq_once_per_bar_close)
+if isShort
+    strategy.exit("S stop", "S", stop = strategy.position_avg_price + entryStop)
+    if exitShort or held >= maxBars - 1
+        strategy.close("S", comment = exitShort ? "rule exit" : "max hold")
+        alert(syminfo.ticker + " CLOSE SHORT at next open (" + (exitShort ? "rule exit" : "max hold") + ")",
+              alert.freq_once_per_bar_close)
+
+// ---------------------------------------------------------------- plots
+plot(mode == MODE_RSI ? na : smaF, "SMA fast", color.new(color.teal, 0), 2)
+plot(mode == MODE_RSI ? na : smaS, "SMA slow", color.new(color.orange, 0), 2)
+plot(mode == MODE_RSI ? emaT : na, "Trend EMA", color.new(color.gray, 0), 1)
+plotshape(flat and longSig, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
+plotshape(flat and shortSig, "Sell signal", shape.triangledown, location.abovebar, color.new(color.red, 0), size = size.small)
+plotshape(useVol and not volOk, "Volatility filter active", shape.circle, location.top, color.new(color.purple, 60), size = size.tiny)
+
+// ---------------------------------------------------------------- dashboard
+var table dash = table.new(position.top_right, 2, 8, bgcolor = color.new(color.black, 15), border_width = 1)
+if barstate.islast
+    table.cell(dash, 0, 0, "Mode", text_color = color.white)
+    table.cell(dash, 1, 0, mode, text_color = color.white)
+    table.cell(dash, 0, 1, "Timeframe", text_color = color.white)
+    table.cell(dash, 1, 1, timeframe.period == "240" ? "4H ok" : "use 4H!", text_color = timeframe.period == "240" ? color.lime : color.red)
+    table.cell(dash, 0, 2, "SMA trend", text_color = color.white)
+    table.cell(dash, 1, 2, upTrend ? "UP" : "DOWN", text_color = upTrend ? color.lime : color.red)
+    table.cell(dash, 0, 3, "RSI(2)", text_color = color.white)
+    table.cell(dash, 1, 3, str.tostring(rsi2, "#.0"), text_color = color.white)
+    table.cell(dash, 0, 4, "ATR pct / filter", text_color = color.white)
+    table.cell(dash, 1, 4, str.tostring(atrPct, "#") + "% / " + (volOk ? "trade ok" : "skip"), text_color = volOk ? color.lime : color.orange)
+    table.cell(dash, 0, 5, "Position", text_color = color.white)
+    table.cell(dash, 1, 5, isLong ? "LONG" : isShort ? "SHORT" : "flat", text_color = color.white)
+    table.cell(dash, 0, 6, "Units for 1 trade", text_color = color.white)
+    table.cell(dash, 1, 6, na(qty) ? "-" : str.tostring(qty), text_color = color.white)
+    table.cell(dash, 0, 7, "Stop distance", text_color = color.white)
+    table.cell(dash, 1, 7, str.tostring(stopDist, format.mintick), text_color = color.white)
