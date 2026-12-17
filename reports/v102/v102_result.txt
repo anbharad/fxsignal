@@ -1,0 +1,51 @@
+v10.2 dataset: 15,618 currency-days, 2603 days 2014-01-01 .. 2023-12-22, 25 candidate parameters
+LASSO_1d 2016: 0 parameters chosen: 
+LASSO_5d 2016: 0 parameters chosen: 
+LASSO_1d 2017: 0 parameters chosen: 
+LASSO_5d 2017: 0 parameters chosen: 
+LASSO_1d 2018: 0 parameters chosen: 
+LASSO_5d 2018: 0 parameters chosen: 
+LASSO_1d 2019: 0 parameters chosen: 
+LASSO_5d 2019: 0 parameters chosen: 
+LASSO_1d 2020: 1 parameters chosen: cot_chg4 -0.009
+LASSO_5d 2020: 4 parameters chosen: cot_chg4 -0.029, gdp_yoy +0.013, cpi_chg3 +0.010, vix_haven +0.007
+LASSO_1d 2021: 3 parameters chosen: cot_chg4 -0.017, cpi_chg3 +0.013, vix_haven +0.002
+LASSO_5d 2021: 3 parameters chosen: cot_chg4 -0.032, cpi_chg3 +0.026, vix_haven +0.002
+LASSO_1d 2022: 2 parameters chosen: cpi_chg3 +0.018, cot_chg4 -0.013
+LASSO_5d 2022: 2 parameters chosen: cpi_chg3 +0.035, cot_chg4 -0.023
+LASSO_1d 2023: 1 parameters chosen: cpi_chg3 +0.001
+LASSO_5d 2023: 2 parameters chosen: cpi_chg3 +0.026, cot_chg4 -0.011
+
+Out-of-sample 2016-2023 (walk-forward). IC = rank correlation between strength score and that day's move
+  M01          horizon 1d: IC +0.0093 (t +0.9) | #1 currency up 50.9% | #6 down 49.4% | top-minus-bottom -0.47 bp/day
+  M01          horizon 5d: IC -0.0086 (t -0.4) | #1 currency up 50.3% | #6 down 48.0% | top-minus-bottom -0.59 bp/day
+  M02          horizon 1d: IC -0.0065 (t -0.6) | #1 currency up 49.5% | #6 down 50.2% | top-minus-bottom -0.83 bp/day
+  M02          horizon 5d: IC -0.0227 (t -1.0) | #1 currency up 49.8% | #6 down 46.6% | top-minus-bottom -0.93 bp/day
+  LASSO_1d     horizon 1d: IC +0.0004 (t +0.0) | #1 currency up 52.0% | #6 down 51.3% | top-minus-bottom +2.99 bp/day
+  LASSO_1d     horizon 5d: IC +0.0159 (t +0.5) | #1 currency up 54.8% | #6 down 55.1% | top-minus-bottom +3.20 bp/day
+  LASSO_5d     horizon 1d: IC -0.0007 (t -0.0) | #1 currency up 51.5% | #6 down 51.5% | top-minus-bottom +3.37 bp/day
+  LASSO_5d     horizon 5d: IC +0.0097 (t +0.3) | #1 currency up 53.9% | #6 down 54.4% | top-minus-bottom +2.35 bp/day
+  DESCRIBE_1d  horizon 1d: IC +0.1426 (t +14.6) | #1 currency up 58.1% | #6 down 58.6% | top-minus-bottom +15.09 bp/day
+
+When ranked #1 (strongest) at 07:00, share of days the currency outperformed by 07:00 next day:
+  M02      : USD 50% of 566 | EUR 48% of 120 | GBP 51% of 472 | JPY 43% of 222 | CHF 47% of 267 | AUD 52% of 434
+  LASSO_1d : USD 52% of 184 | EUR 52% of 166 | GBP 54% of 200 | JPY 45% of 187 | CHF 49% of 101 | AUD 58% of 200
+
+IC by year (1-day):
+        M02  LASSO_1d  DESCRIBE_1d
+yr                                
+2016 -0.003       NaN        0.101
+2017 -0.030       NaN        0.174
+2018 -0.006       NaN        0.172
+2019 -0.004       NaN        0.173
+2020 -0.027     0.025        0.086
+2021  0.002     0.013        0.094
+2022  0.005     0.002        0.188
+2023  0.011    -0.039        0.153
+
+Parameters chosen by LASSO_1d across the 8 walk-forward years (count, average weight):
+  cot_chg4       3/8  avg -0.0133  signs -
+  cpi_chg3       3/8  avg +0.0106  signs +
+  vix_haven      1/8  avg +0.0023  signs +
+
+Final weights fitted on all 2014-2023 (share of total |weight|):
