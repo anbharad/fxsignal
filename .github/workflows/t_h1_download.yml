@@ -1,4 +1,4 @@
-name: T-track H1 bid/ask download (2009-07 .. 2023-12)
+name: T-track H1 bid-ask download 2009-07 to 2023-12
 # Dev + validation only. Holdout Jan 2024 - 2026 is deliberately NOT downloaded.
 on:
   push:
@@ -28,7 +28,9 @@ jobs:
           done
           gzip out/h1/*.csv; ls -la out/h1
       - uses: actions/upload-artifact@v4
-        with: { name: h1-${{ matrix.pair }}, path: out/h1/ }
+        with:
+          name: h1-${{ matrix.pair }}
+          path: out/h1/
   commit:
     needs: dl
     runs-on: ubuntu-latest
