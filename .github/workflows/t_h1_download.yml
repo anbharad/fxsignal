@@ -1,0 +1,45 @@
+name: T-track H1 bid/ask download (2009-07 .. 2023-12)
+# Dev + validation only. Holdout Jan 2024 - 2026 is deliberately NOT downloaded.
+on:
+  push:
+    branches: [t-h1-download]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: { pair: [EURUSD, GBPUSD, USDJPY, USDCHF, EURCHF, EURAUD] }
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: |
+          set -e
+          P=$(echo ${{ matrix.pair }} | tr 'A-Z' 'a-z'); mkdir -p out/h1
+          for side in bid ask; do
+            for y in 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023; do
+              F="$y-01-01"; [ $y = 2009 ] && F="2009-07-01"
+              T="$((y+1))-01-01"
+              npx --yes dukascopy-node@1 -i $P -from $F -to $T -t h1 -p $side -v -f csv \
+                -dir out/h1 -fn "$P-h1-$side-$y" -bs 10 -bp 1000 -r 5 -s
+            done
+          done
+          gzip out/h1/*.csv; ls -la out/h1
+      - uses: actions/upload-artifact@v4
+        with: { name: h1-${{ matrix.pair }}, path: out/h1/ }
+  commit:
+    needs: dl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out/h1, merge-multiple: true }
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-h1
+          cp -r ../out ./out && git add out && git commit -q -m "H1 bid/ask 2009-07..2023-12 (6 execute pairs)"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-h1
