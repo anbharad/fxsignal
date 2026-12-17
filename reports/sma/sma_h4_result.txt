@@ -1,0 +1,37 @@
+H4 SMA crossovers | 6 pairs | 2010-2023 | stop 2.5 ATR, exit on opposite cross, max 30 days
+
+== SMA 10/30 == all signals: 3129 trades, gross R/trade +0.0102 | with filters: 1665 trades (119/yr), win 32%, avg win 1.42R / loss 0.70R, hold 3.9 days
+   gross R/trade -0.0153 | costs/trade: spread 0.028R, overnight 0.038R | Capital.com net -0.0912R
+   by period gross: 2010-14 -0.038 | 2015-19 -0.007 | 2020-23 +0.005
+   EUR 10k -> No costs                   EUR     4,690 (-5.3%/yr, max DD -70%)
+   EUR 10k -> Capital.com                EUR       731 (-17.0%/yr, max DD -94%)
+   EUR 10k -> IC Markets / Pepperstone   EUR       673 (-17.5%/yr, max DD -95%)
+   EUR 10k -> IBKR spot                  wiped out
+   EUR 10k -> Raw ECN best case          EUR     1,778 (-11.6%/yr, max DD -88%)
+
+== SMA 20/50 == all signals: 2016 trades, gross R/trade +0.0261 | with filters: 1073 trades (77/yr), win 32%, avg win 1.82R / loss 0.84R, hold 5.9 days
+   gross R/trade +0.0083 | costs/trade: spread 0.028R, overnight 0.060R | Capital.com net -0.0884R
+   by period gross: 2010-14 +0.090 | 2015-19 -0.081 | 2020-23 +0.015
+   EUR 10k -> No costs                   EUR     8,278 (-1.3%/yr, max DD -62%)
+   EUR 10k -> Capital.com                EUR     1,821 (-11.5%/yr, max DD -89%)
+   EUR 10k -> IC Markets / Pepperstone   EUR     1,730 (-11.8%/yr, max DD -89%)
+   EUR 10k -> IBKR spot                  EUR       289 (-22.4%/yr, max DD -98%)
+   EUR 10k -> Raw ECN best case          EUR     4,018 (-6.3%/yr, max DD -77%)
+
+== SMA 50/100 == all signals: 1156 trades, gross R/trade +0.0684 | with filters: 609 trades (44/yr), win 30%, avg win 2.72R / loss 0.93R, hold 9.3 days
+   gross R/trade +0.1725 | costs/trade: spread 0.028R, overnight 0.093R | Capital.com net +0.0423R
+   by period gross: 2010-14 +0.191 | 2015-19 +0.018 | 2020-23 +0.408
+   EUR 10k -> No costs                   EUR    32,158 (+8.7%/yr, max DD -54%)
+   EUR 10k -> Capital.com                EUR    10,373 (+0.3%/yr, max DD -63%)
+   EUR 10k -> IC Markets / Pepperstone   EUR    10,081 (+0.1%/yr, max DD -63%)
+   EUR 10k -> IBKR spot                  EUR     8,476 (-1.2%/yr, max DD -65%)
+   EUR 10k -> Raw ECN best case          EUR    19,490 (+4.9%/yr, max DD -59%)
+
+== SMA 50/200 == all signals: 792 trades, gross R/trade +0.0229 | with filters: 420 trades (30/yr), win 24%, avg win 3.57R / loss 0.94R, hold 11.7 days
+   gross R/trade +0.1528 | costs/trade: spread 0.027R, overnight 0.110R | Capital.com net +0.0067R
+   by period gross: 2010-14 +0.289 | 2015-19 +0.155 | 2020-23 -0.057
+   EUR 10k -> No costs                   EUR    19,218 (+4.8%/yr, max DD -40%)
+   EUR 10k -> Capital.com                EUR     7,958 (-1.6%/yr, max DD -56%)
+   EUR 10k -> IC Markets / Pepperstone   EUR     7,809 (-1.8%/yr, max DD -57%)
+   EUR 10k -> IBKR spot                  EUR     7,188 (-2.3%/yr, max DD -59%)
+   EUR 10k -> Raw ECN best case          EUR    13,191 (+2.0%/yr, max DD -47%)

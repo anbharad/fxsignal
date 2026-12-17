@@ -1,0 +1,22 @@
+
+SMA 50/100 filtered n=609 gross +0.1725 | without top 5 trades +0.0549 | without top 1% +0.0354 | top trade 18.1R
+  by pair: {'EURAUD': {'count': 100, 'mean': 0.255}, 'EURCHF': {'count': 112, 'mean': 0.087}, 'EURUSD': {'count': 93, 'mean': 0.34}, 'GBPUSD': {'count': 96, 'mean': 0.137}, 'USDCHF': {'count': 104, 'mean': 0.129}, 'USDJPY': {'count': 104, 'mean': 0.112}}
+  by year: {2010: 0.37, 2011: -0.33, 2012: 0.57, 2013: 0.33, 2014: 0.06, 2015: 0.04, 2016: -0.25, 2017: 0.92, 2018: -0.11, 2019: -0.29, 2020: -0.33, 2021: 0.67, 2022: 1.44, 2023: 0.16}
+  filtered-out trades gross -0.0475 (n=547)
+
+SMA 50/200 filtered n=420 gross +0.1528 | without top 5 trades +0.0295 | without top 1% +0.0491 | top trade 13.9R
+  by pair: {'EURAUD': {'count': 67, 'mean': 0.426}, 'EURCHF': {'count': 66, 'mean': -0.039}, 'EURUSD': {'count': 74, 'mean': 0.016}, 'GBPUSD': {'count': 67, 'mean': 0.423}, 'USDCHF': {'count': 81, 'mean': 0.017}, 'USDJPY': {'count': 65, 'mean': 0.112}}
+  by year: {2010: 0.69, 2011: -0.32, 2012: 1.32, 2013: -0.2, 2014: 0.09, 2015: -0.19, 2016: -0.07, 2017: -0.09, 2018: 1.23, 2019: -0.11, 2020: -0.67, 2021: 0.2, 2022: 0.34, 2023: -0.05}
+  filtered-out trades gross -0.1238 (n=372)
+
+Neighbouring settings (filters on, gross R/trade, n):
+rows = fast SMA, cols = slow SMA; cell = gross / Capital.com net R per trade
+                80               100              120              150              200
+30  -0.082 / -0.193  +0.236 / +0.113  +0.241 / +0.113  +0.133 / -0.002  +0.030 / -0.106
+40  +0.026 / -0.089  +0.291 / +0.159  +0.042 / -0.094  +0.174 / +0.039  -0.088 / -0.227
+50  -0.023 / -0.133  +0.363 / +0.229  +0.130 / -0.009  +0.175 / +0.036  +0.385 / +0.232
+60  +0.065 / -0.042  +0.238 / +0.105  +0.332 / +0.197  +0.176 / +0.038  +0.255 / +0.109
+70  +0.099 / +0.006  +0.196 / +0.076  +0.094 / -0.040  +0.425 / +0.276  -0.105 / -0.247
+settings net-positive at Capital.com: 14 of 25
+
+SMA 50/100 real gross +0.3629 vs random-timing (enter in trend direction at random bars): median +0.0237, p95 +0.4850, share >= real 0.09
