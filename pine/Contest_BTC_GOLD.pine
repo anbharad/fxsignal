@@ -1,0 +1,164 @@
+//@version=6
+// ============================================================================
+// TradingView contest script — BTCUSD + GOLD (Ace Logic Trading Challenge)
+// Strategy on the chart's symbol + a dashboard for BOTH assets (free plan: no alerts needed).
+// Use 4H charts. Rules as in the Forex research (SMA 50/100, RSI(2) pullback).
+// Backtest 2019-2026 (Dukascopy H4, vol filter, spread only), R per trade after spread:
+//   BTC SMA 50/100: 2019-23 +0.11R, 2024-26 +0.20R (~15 trades/yr; 3 best trades carry the result)
+//   GOLD SMA 50/100: 2019-23 -0.08R, 2024-26 +2.03R (gold bull run)
+//   RSI(2) modes: ~0R on both.  "Join current trend" option: untested.
+// TradingView cannot route strategy orders to Paper Trading: copy the trades manually.
+// ============================================================================
+strategy("Contest — BTCUSD + GOLD (SMA 50/100 / RSI(2))", shorttitle = "Contest BTC+GOLD", overlay = true,
+     initial_capital = 15000, currency = currency.USD, pyramiding = 0,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_order, commission_value = 0.01,
+     margin_long = 1, margin_short = 1, process_orders_on_close = false)
+
+// ---------------------------------------------------------------- inputs
+string MODE_SMA   = "SMA 50/100 crossover"
+string MODE_RSI   = "RSI(2) pullback"
+string MODE_COMBO = "RSI(2) in SMA trend"
+mode     = input.string(MODE_SMA, "Strategy", options = [MODE_SMA, MODE_RSI, MODE_COMBO])
+joinNow  = input.bool(false, "Contest: if flat, enter the CURRENT SMA trend now (untested)")
+riskPct  = input.float(1.5, "Risk per trade (% of equity)", minval = 0.1, maxval = 20, step = 0.1)
+levCap   = input.float(10, "Max position size (x equity)", minval = 1, maxval = 125, step = 1)
+qtyDec   = input.int(3, "Quantity decimals (BTC 3, GOLD 2)", minval = 0, maxval = 6)
+useVol   = input.bool(true, "Skip entries when ATR is in its top 20% (last 500 candles)")
+acctEq   = input.float(15000, "Contest account equity for the dashboard (USD)", group = "Dashboard")
+symA     = input.symbol("BITSTAMP:BTCUSD", "Asset 1 (use the contest's exact symbol)", group = "Dashboard")
+symB     = input.symbol("TVC:GOLD", "Asset 2 (use the contest's exact symbol)", group = "Dashboard")
+
+// ---------------------------------------------------------------- indicators (chart symbol)
+atr    = ta.atr(14)
+atrPct = ta.percentrank(atr / close, 500)
+volOk  = not useVol or (not na(atrPct) and atrPct <= 80)
+smaF   = ta.sma(close, 50)
+smaS   = ta.sma(close, 100)
+upTrend = smaF > smaS
+crossUp = ta.crossover(smaF, smaS)
+crossDn = ta.crossunder(smaF, smaS)
+rsi2   = ta.rsi(close, 2)
+emaT   = ta.ema(close, 200)
+emaX   = ta.ema(close, 5)
+
+bool  longSig = false
+bool  shortSig = false
+bool  exitLong = false
+bool  exitShort = false
+float stopK = 3.0
+int   maxBars = 30
+if mode == MODE_SMA
+    longSig   := (crossUp or (joinNow and upTrend)) and volOk
+    shortSig  := (crossDn or (joinNow and not upTrend)) and volOk
+    exitLong  := not upTrend
+    exitShort := upTrend
+    stopK     := 2.5
+    maxBars   := 180
+else if mode == MODE_RSI
+    longSig   := close > emaT and rsi2 < 10 and volOk
+    shortSig  := close < emaT and rsi2 > 90 and volOk
+    exitLong  := close > emaX
+    exitShort := close < emaX
+else
+    longSig   := upTrend and rsi2 < 10 and volOk
+    shortSig  := not upTrend and rsi2 > 90 and volOk
+    exitLong  := close > emaX
+    exitShort := close < emaX
+
+// ---------------------------------------------------------------- sizing: risk % with a leverage cap
+stopDist = stopK * atr
+lossPerUnit = strategy.convert_to_account(stopDist * syminfo.pointvalue)
+unitValue   = strategy.convert_to_account(close * syminfo.pointvalue)
+qtyRisk = lossPerUnit > 0 ? strategy.equity * riskPct / 100 / lossPerUnit : na
+qtyLev  = unitValue > 0 ? strategy.equity * levCap / unitValue : na
+qty     = na(qtyRisk) or na(qtyLev) ? na : math.round(math.min(qtyRisk, qtyLev), qtyDec)
+
+// ---------------------------------------------------------------- orders
+var float entryStop = na
+var int   entryBar  = na
+flat    = strategy.position_size == 0
+isLong  = strategy.position_size > 0
+isShort = strategy.position_size < 0
+if not flat and flat[1]
+    entryBar := bar_index
+if flat and not na(qty) and qty > 0
+    if longSig
+        entryStop := stopDist
+        strategy.entry("L", strategy.long, qty = qty)
+        strategy.exit("L stop", "L", stop = close - stopDist)
+    else if shortSig
+        entryStop := stopDist
+        strategy.entry("S", strategy.short, qty = qty)
+        strategy.exit("S stop", "S", stop = close + stopDist)
+held = na(entryBar) ? 0 : bar_index - entryBar
+if isLong
+    strategy.exit("L stop", "L", stop = strategy.position_avg_price - entryStop)
+    if exitLong or held >= maxBars - 1
+        strategy.close("L", comment = exitLong ? "rule exit" : "max hold")
+if isShort
+    strategy.exit("S stop", "S", stop = strategy.position_avg_price + entryStop)
+    if exitShort or held >= maxBars - 1
+        strategy.close("S", comment = exitShort ? "rule exit" : "max hold")
+
+plot(mode == MODE_RSI ? na : smaF, "SMA 50", color.new(color.teal, 0), 2)
+plot(mode == MODE_RSI ? na : smaS, "SMA 100", color.new(color.orange, 0), 2)
+plot(mode == MODE_RSI ? emaT : na, "EMA 200", color.new(color.gray, 0), 1)
+plotshape(flat and longSig, "Buy", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
+plotshape(flat and shortSig, "Sell", shape.triangledown, location.abovebar, color.new(color.red, 0), size = size.small)
+
+// ---------------------------------------------------------------- dashboard for both assets (last closed 4H candle)
+calc() =>
+    a  = ta.atr(14)
+    ap = ta.percentrank(a / close, 500)
+    f  = ta.sma(close, 50)
+    s  = ta.sma(close, 100)
+    cu = ta.crossover(f, s)
+    cd = ta.crossunder(f, s)
+    sn = ta.barssince(cu or cd)
+    r  = ta.rsi(close, 2)
+    et = ta.ema(close, 200)
+    ex = ta.ema(close, 5)
+    [close[1], a[1], ap[1], f[1] > s[1], cu[1], cd[1], sn[1], r[1], close[1] > et[1], close[1] > ex[1]]
+
+[cA, aA, pA, uA, cuA, cdA, nA, rA, tA, xA] = request.security(symA, "240", calc(), lookahead = barmerge.lookahead_on)
+[cB, aB, pB, uB, cuB, cdB, nB, rB, tB, xB] = request.security(symB, "240", calc(), lookahead = barmerge.lookahead_on)
+
+var table dash = table.new(position.top_right, 8, 4, bgcolor = color.new(color.black, 10), border_width = 1,
+     border_color = color.new(color.gray, 60))
+
+sigCol(s) =>
+    s == "BUY" ? color.lime : s == "SELL" ? color.red : s == "—" ? color.gray : color.orange
+
+units(stopD, px) =>
+    rq = stopD > 0 ? acctEq * riskPct / 100 / stopD : na
+    lq = px > 0 ? acctEq * levCap / px : na
+    na(rq) or na(lq) ? na : math.round(math.min(rq, lq), qtyDec)
+
+drawRow(r, sym, c, a, p, up, cu, cd, n, rsi, aboveT, aboveX) =>
+    vok = not useVol or (not na(p) and p <= 80)
+    smaS = (cu and vok) ? "BUY" : (cd and vok) ? "SELL" : (cu or cd) ? "skip (vol)" : "—"
+    joinS = vok ? (up ? "BUY" : "SELL") : "skip (vol)"
+    rsiL = mode == MODE_COMBO ? up and rsi < 10 : aboveT and rsi < 10
+    rsiSh = mode == MODE_COMBO ? not up and rsi > 90 : not aboveT and rsi > 90
+    rsiS = (rsiL and vok) ? "BUY" : (rsiSh and vok) ? "SELL" : (rsiL or rsiSh) ? "skip (vol)" : "—"
+    table.cell(dash, 0, r, sym, text_color = color.white, text_size = size.small)
+    table.cell(dash, 1, r, (up ? "UP" : "DOWN") + " (" + str.tostring(n) + " candles)", text_color = up ? color.lime : color.red, text_size = size.small)
+    table.cell(dash, 2, r, joinNow ? smaS + " / join: " + joinS : smaS, text_color = sigCol(smaS), text_size = size.small)
+    table.cell(dash, 3, r, str.tostring(rsi, "#.0"), text_color = color.white, text_size = size.small)
+    table.cell(dash, 4, r, rsiS, text_color = sigCol(rsiS), text_size = size.small)
+    table.cell(dash, 5, r, aboveX ? "above EMA5" : "below EMA5", text_color = color.silver, text_size = size.small)
+    table.cell(dash, 6, r, vok ? "ok" : "high vol", text_color = vok ? color.lime : color.orange, text_size = size.small)
+    table.cell(dash, 7, r, "SMA: " + str.tostring(units(2.5 * a, c)) + " @ stop " + str.tostring(2.5 * a, "#.##") +
+         "\nRSI: " + str.tostring(units(3.0 * a, c)) + " @ stop " + str.tostring(3.0 * a, "#.##"),
+         text_color = color.white, text_size = size.tiny)
+
+if barstate.islast
+    hdrs = array.from("Asset", "SMA 50/100 trend", "SMA signal", "RSI(2)", "RSI signal", "RSI exit check", "Volatility", "Units / stop distance")
+    for i = 0 to 7
+        table.cell(dash, i, 0, array.get(hdrs, i), text_color = color.white, bgcolor = color.new(color.blue, 40), text_size = size.small)
+    drawRow(1, symA, cA, aA, pA, uA, cuA, cdA, nA, rA, tA, xA)
+    drawRow(2, symB, cB, aB, pB, uB, cuB, cdB, nB, rB, tB, xB)
+    table.cell(dash, 0, 3, "Mode: " + mode + " | risk " + str.tostring(riskPct) + "% | max " + str.tostring(levCap) + "x | signals = last closed 4H candle" +
+         (timeframe.period == "240" ? "" : " | chart is not 4H!"), text_color = color.silver, text_size = size.tiny)
+    table.merge_cells(dash, 0, 3, 7, 3)
