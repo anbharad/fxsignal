@@ -1,0 +1,6 @@
+DecisionTree plant test AUC 0.578 (oracle 0.584)
+DecisionTree real   OOS AUC 0.500 | active 11.0% | hit when active 0.501
+RandomForest plant test AUC 0.582 (oracle 0.584)
+RandomForest real   OOS AUC 0.499 | active 3.7% | hit when active 0.496
+NeuralNet    plant test AUC 0.576 (oracle 0.584)
+NeuralNet    real   OOS AUC 0.508 | active 54.4% | hit when active 0.510

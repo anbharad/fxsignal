@@ -1,0 +1,6 @@
+model | trades/yr | win | gross R | CapCom net R | EUR10k@1.5%: no costs / Capital.com / raw ECN best
+DecisionTree |   172 | 50% | +0.0018 | -0.0652 | EUR 8,434 / 1,251 / 2,394
+RandomForest |    69 | 50% | -0.0069 | -0.0766 | EUR 8,450 / 3,813 / 4,992
+NeuralNet    |   615 | 50% | +0.0066 | -0.0627 | EUR 8,884 / 8 / 90
+LSTM         |    16 | 43% | -0.1451 | -0.2039 | EUR 6,732 / 5,777 / 6,080
+GRU          |    18 | 51% | +0.0387 | -0.0254 | EUR 10,980 / 9,025 / 9,679
