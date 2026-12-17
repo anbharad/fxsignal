@@ -1,0 +1,59 @@
+Calendar: {'NFP': 155, 'CPI': 154, 'FOMC': 95, 'FED_X': 5} | US events 2014-2026; elections 30
+
+1) Event hour vs the same clock hour on non-event days (USD strength move, absolute, bp)
+  NFP    n=155 | event hour |move|  22.7 bp vs normal  6.3 bp (x3.6) | EURUSD spread at bar close 0.27 vs 0.26 bp
+  CPI    n=154 | event hour |move|  19.4 bp vs normal  6.3 bp (x3.1) | EURUSD spread at bar close 0.26 vs 0.26 bp
+  FOMC   n= 95 | event hour |move|  28.1 bp vs normal  5.0 bp (x5.7) | EURUSD spread at bar close 0.33 vs 0.26 bp
+  FED_X  n=  5 | event hour |move|  44.4 bp vs normal  6.3 bp (x7.1) | EURUSD spread at bar close 0.43 vs 0.26 bp
+
+2) After the event hour: does USD keep going (continuation) or give back (reversal)?
+   (+) = moves further in the event-hour direction, bp; baseline = non-event hours with a move of similar size
+  NFP   n=155 | next hour -0.57 bp (keeps going 47%) | hours 2-4 -1.49 bp || same-size normal hours: next -0.01, 2-4h +0.29 (keeps going 49%)
+  CPI   n=154 | next hour -1.39 bp (keeps going 46%) | hours 2-4 +0.11 bp || same-size normal hours: next -0.07, 2-4h +0.04 (keeps going 48%)
+  FOMC  n= 95 | next hour +1.32 bp (keeps going 55%) | hours 2-4 -0.68 bp || same-size normal hours: next -0.02, 2-4h +0.33 (keeps going 48%)
+  ALL   n=409 | next hour -0.46 bp (keeps going 49%) | hours 2-4 -0.76 bp || same-size normal hours: next -0.03, 2-4h +0.13 (keeps going 48%)
+        per year next-hour continuation >0 in 4/13 years; t-stat -0.64
+
+3) Next-hour strength model, walk-forward 2015-2026: does knowing the event schedule help?
+  CLEAN+TIME | all hours                       n= 72901 corr +0.028 | strongest-minus-weakest +0.49 bp | yrs>0 12/12
+  CLEAN+TIME | predicting the event hour       n=   385 corr +0.051 | strongest-minus-weakest +2.55 bp | yrs>0 8/12
+  CLEAN+TIME | predicting the hour after       n=   385 corr -0.063 | strongest-minus-weakest -0.89 bp | yrs>0 4/12
+  CLEAN+TIME+EVENTS | all hours                n= 72901 corr +0.027 | strongest-minus-weakest +0.52 bp | yrs>0 12/12
+  CLEAN+TIME+EVENTS | predicting the event hour n=   385 corr +0.041 | strongest-minus-weakest +1.28 bp | yrs>0 7/12
+  CLEAN+TIME+EVENTS | predicting the hour after n=   385 corr -0.075 | strongest-minus-weakest -1.94 bp | yrs>0 3/12
+
+4) Skip rule: no new trade for the event hour and the hour after
+  CLEAN+TIME | all hours except event windows  n= 72131 corr +0.029 | strongest-minus-weakest +0.49 bp | yrs>0 12/12
+
+5) Elections/referendums: own-currency strength move over the result window (vote-day 20:00 Berlin, or the Friday before a weekend vote, to 12:00 Berlin next trading day)
+  2015-05-07 UK general election          GBP:  +120.2 bp over 17h (typical |move| for 17h 14.6 bp, x8.2)
+  2016-06-23 Brexit referendum            GBP:  -589.3 bp over 17h (typical |move| for 17h 14.6 bp, x40.4)
+  2016-11-08 US presidential              USD:   -46.6 bp over 17h (typical |move| for 17h 16.2 bp, x2.9)
+  2016-12-04 Italy referendum             EUR:   +40.5 bp over 15h (typical |move| for 15h 10.4 bp, x3.9)
+  2017-04-23 France pres. round 1         EUR:  +121.3 bp over 14h (typical |move| for 14h 10.0 bp, x12.2)
+  2017-05-07 France pres. round 2         EUR:   -17.8 bp over 14h (typical |move| for 14h 10.0 bp, x1.8)
+  2017-06-08 UK general election          GBP:   -96.3 bp over 17h (typical |move| for 17h 14.6 bp, x6.6)
+  2017-09-24 German federal               EUR:   -33.5 bp over 14h (typical |move| for 14h 10.0 bp, x3.4)
+  2017-10-22 Japan general                JPY:   -15.8 bp over 14h (typical |move| for 14h 16.3 bp, x1.0)
+  2018-03-04 Italy general                EUR:   -13.3 bp over 15h (typical |move| for 15h 10.4 bp, x1.3)
+  2018-11-06 US midterms                  USD:   -54.9 bp over 17h (typical |move| for 17h 16.2 bp, x3.4)
+  2019-05-18 Australia federal            AUD:   +47.7 bp over 14h (typical |move| for 14h 18.4 bp, x2.6)
+  2019-12-12 UK general election          GBP:  +174.7 bp over 17h (typical |move| for 17h 14.6 bp, x12.0)
+  2020-11-03 US presidential              USD:    +0.1 bp over 17h (typical |move| for 17h 16.2 bp, x0.0)
+  2021-09-26 German federal               EUR:    -8.0 bp over 14h (typical |move| for 14h 10.0 bp, x0.8)
+  2021-10-31 Japan general                JPY:   -22.2 bp over 15h (typical |move| for 15h 17.0 bp, x1.3)
+  2022-04-10 France pres. round 1         EUR:   +44.8 bp over 14h (typical |move| for 14h 10.0 bp, x4.5)
+  2022-04-24 France pres. round 2         EUR:   -14.6 bp over 14h (typical |move| for 14h 10.0 bp, x1.5)
+  2022-05-21 Australia federal            AUD:   +65.5 bp over 14h (typical |move| for 14h 18.4 bp, x3.6)
+  2022-11-08 US midterms                  USD:   +17.7 bp over 17h (typical |move| for 17h 16.2 bp, x1.1)
+  2024-06-30 France legislative r1        EUR:   +30.8 bp over 14h (typical |move| for 14h 10.0 bp, x3.1)
+  2024-07-04 UK general election          GBP:    +8.3 bp over 17h (typical |move| for 17h 14.6 bp, x0.6)
+  2024-07-07 France legislative r2        EUR:    +0.9 bp over 14h (typical |move| for 14h 10.0 bp, x0.1)
+  2024-09-27 LDP leadership (Ishiba)*     JPY:  +161.1 bp over 27h (typical |move| for 27h 23.8 bp, x6.8)
+  2024-10-27 Japan general                JPY:   -36.2 bp over 15h (typical |move| for 15h 17.0 bp, x2.1)
+  2024-11-05 US presidential              USD:  +130.2 bp over 17h (typical |move| for 17h 16.2 bp, x8.0)
+  2025-02-23 German federal               EUR:   +14.4 bp over 15h (typical |move| for 15h 10.4 bp, x1.4)
+  2025-05-03 Australia federal            AUD:   +21.4 bp over 14h (typical |move| for 14h 18.4 bp, x1.2)
+  2025-07-20 Japan upper house            JPY:   +43.5 bp over 14h (typical |move| for 14h 16.3 bp, x2.7)
+  2025-10-04 LDP leadership (Takaichi)    JPY:  -132.8 bp over 14h (typical |move| for 14h 16.3 bp, x8.1)
+  median size vs typical: x2.8; elections bigger than 3x typical: 47%
