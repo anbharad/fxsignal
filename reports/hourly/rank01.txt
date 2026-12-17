@@ -1,0 +1,20 @@
+
+Next 1h ranking (2015-2026, 72902 forecast times)
+  model (moves + time of day)      pairs in right order 51.6% (chance 50%) | rank corr +0.033 | #1 right 20.7% (chance 16.7%) | #1 in top-2 37.3% (33%) | years >50%: 12/12
+  'what's strong now continues'    pairs in right order 48.1% (chance 50%) | rank corr -0.043 | #1 right 18.8% (chance 16.7%) | #1 in top-2 33.4% (33%) | years >50%: 0/12
+  'what's strong now reverses'     pairs in right order 51.8% (chance 50%) | rank corr +0.043 | #1 right 21.8% (chance 16.7%) | #1 in top-2 38.4% (33%) | years >50%: 12/12
+
+Next 4h ranking (2015-2026, 72902 forecast times)
+  model (moves + time of day)      pairs in right order 51.0% (chance 50%) | rank corr +0.023 | #1 right 20.1% (chance 16.7%) | #1 in top-2 36.8% (33%) | years >50%: 12/12
+  'what's strong now continues'    pairs in right order 49.0% (chance 50%) | rank corr -0.030 | #1 right 18.6% (chance 16.7%) | #1 in top-2 34.0% (33%) | years >50%: 1/12
+  'what's strong now reverses'     pairs in right order 50.9% (chance 50%) | rank corr +0.030 | #1 right 21.0% (chance 16.7%) | #1 in top-2 37.1% (33%) | years >50%: 11/12
+
+Next 24h ranking (2015-2026, 72902 forecast times)
+  model (moves + time of day)      pairs in right order 49.9% (chance 50%) | rank corr -0.004 | #1 right 18.0% (chance 16.7%) | #1 in top-2 34.1% (33%) | years >50%: 7/12
+  'what's strong now continues'    pairs in right order 49.6% (chance 50%) | rank corr -0.014 | #1 right 18.6% (chance 16.7%) | #1 in top-2 34.6% (33%) | years >50%: 3/12
+  'what's strong now reverses'     pairs in right order 50.4% (chance 50%) | rank corr +0.014 | #1 right 19.1% (chance 16.7%) | #1 in top-2 35.2% (33%) | years >50%: 9/12
+
+Latest data bar: 2026-12-17 00:00 Berlin
+  NOW, strength over last 4h: AUD (+4) > CHF (+3) > GBP (+3) > EUR (-1) > JPY (-1) > USD (-7)
+  NOW, strength over last 24h: USD (+47) > JPY (+25) > CHF (-7) > AUD (-13) > GBP (-16) > EUR (-36)
+  MODEL guess next 4h: USD (+1.1) > JPY (+0.1) > GBP (+0.0) > CHF (-0.0) > EUR (-0.1) > AUD (-0.6)
