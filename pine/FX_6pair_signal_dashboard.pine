@@ -1,0 +1,104 @@
+//@version=6
+// ============================================================================
+// 6-pair FX signal dashboard — SMA 50/100 crossover + RSI(2) pullback on 4H
+// One indicator, one chart, no alerts needed (works on a free TradingView plan).
+// Values come from the LAST CLOSED 4H candle of each pair (no repainting).
+// Same rules as FX_SMA50_100_RSI2_H4.pine / the Forex research backtests.
+// ============================================================================
+indicator("FX 6-pair signal dashboard (4H)", shorttitle = "FX6 dash", overlay = true)
+
+// ---------------------------------------------------------------- inputs
+s1 = input.symbol("FX:EURUSD", "Pair 1")
+s2 = input.symbol("FX:GBPUSD", "Pair 2")
+s3 = input.symbol("FX:USDJPY", "Pair 3")
+s4 = input.symbol("FX:USDCHF", "Pair 4")
+s5 = input.symbol("FX:EURCHF", "Pair 5")
+s6 = input.symbol("FX:EURAUD", "Pair 6")
+equity  = input.float(15000, "Account equity (USD) — update as it changes")
+riskPct = input.float(1.5, "Risk per trade (%)", step = 0.1)
+useVol  = input.bool(true, "Volatility filter (skip if ATR in top 20%)")
+tf      = input.timeframe("240", "Signal timeframe")
+
+// ---------------------------------------------------------------- per-pair values of the last closed candle
+calc() =>
+    atr    = ta.atr(14)
+    atrPct = ta.percentrank(atr / close, 500)
+    smaF   = ta.sma(close, 50)
+    smaS   = ta.sma(close, 100)
+    cUp    = ta.crossover(smaF, smaS)
+    cDn    = ta.crossunder(smaF, smaS)
+    since  = ta.barssince(cUp or cDn)
+    rsi2   = ta.rsi(close, 2)
+    emaT   = ta.ema(close, 200)
+    emaX   = ta.ema(close, 5)
+    [atr[1], atrPct[1], smaF[1] > smaS[1], cUp[1], cDn[1], since[1], rsi2[1], close[1] > emaT[1], close[1] > emaX[1]]
+
+quoteOf(sym) =>
+    str.substring(sym, str.length(sym) - 3)
+
+[a1, p1, u1, cu1, cd1, n1, r1, t1, x1] = request.security(s1, tf, calc(), lookahead = barmerge.lookahead_on)
+[a2, p2, u2, cu2, cd2, n2, r2, t2, x2] = request.security(s2, tf, calc(), lookahead = barmerge.lookahead_on)
+[a3, p3, u3, cu3, cd3, n3, r3, t3, x3] = request.security(s3, tf, calc(), lookahead = barmerge.lookahead_on)
+[a4, p4, u4, cu4, cd4, n4, r4, t4, x4] = request.security(s4, tf, calc(), lookahead = barmerge.lookahead_on)
+[a5, p5, u5, cu5, cd5, n5, r5, t5, x5] = request.security(s5, tf, calc(), lookahead = barmerge.lookahead_on)
+[a6, p6, u6, cu6, cd6, n6, r6, t6, x6] = request.security(s6, tf, calc(), lookahead = barmerge.lookahead_on)
+q1 = request.currency_rate(quoteOf(s1), "USD")
+q2 = request.currency_rate(quoteOf(s2), "USD")
+q3 = request.currency_rate(quoteOf(s3), "USD")
+q4 = request.currency_rate(quoteOf(s4), "USD")
+q5 = request.currency_rate(quoteOf(s5), "USD")
+q6 = request.currency_rate(quoteOf(s6), "USD")
+
+// ---------------------------------------------------------------- table helpers
+var table t = table.new(position.top_right, 9, 8, bgcolor = color.new(color.black, 10), border_width = 1,
+     border_color = color.new(color.gray, 60))
+
+sigCol(s) =>
+    s == "BUY" ? color.lime : s == "SELL" ? color.red : s == "—" ? color.gray : color.orange
+
+hdr(col, txt) =>
+    table.cell(t, col, 0, txt, text_color = color.white, bgcolor = color.new(color.blue, 40), text_size = size.small)
+
+row(r, sym, atr, atrPct, up, cUp, cDn, since, rsi2, aboveT, aboveX, usdPerQuote) =>
+    volOk = not useVol or (not na(atrPct) and atrPct <= 80)
+    riskUsd = equity * riskPct / 100
+    smaSig = cUp and volOk ? "BUY" : cDn and volOk ? "SELL" : (cUp or cDn) ? "skip (vol)" : "—"
+    smaStop = 2.5 * atr
+    smaUnits = smaStop > 0 and usdPerQuote > 0 ? math.floor(riskUsd / (smaStop * usdPerQuote)) : na
+    rsiLong  = aboveT and rsi2 < 10
+    rsiShort = not aboveT and rsi2 > 90
+    rsiSig = rsiLong and volOk ? "BUY" : rsiShort and volOk ? "SELL" : (rsiLong or rsiShort) ? "skip (vol)" : "—"
+    rsiStop = 3.0 * atr
+    rsiUnits = rsiStop > 0 and usdPerQuote > 0 ? math.floor(riskUsd / (rsiStop * usdPerQuote)) : na
+    table.cell(t, 0, r, str.replace(sym, "FX:", ""), text_color = color.white, text_size = size.small)
+    table.cell(t, 1, r, up ? "UP" : "DOWN", text_color = up ? color.lime : color.red, text_size = size.small)
+    table.cell(t, 2, r, smaSig, text_color = sigCol(smaSig), text_size = size.small)
+    table.cell(t, 3, r, str.tostring(since) + " candles", text_color = color.silver, text_size = size.small)
+    table.cell(t, 4, r, str.tostring(rsi2, "#.0"), text_color = color.white, text_size = size.small)
+    table.cell(t, 5, r, rsiSig, text_color = sigCol(rsiSig), text_size = size.small)
+    table.cell(t, 6, r, aboveX ? "above EMA5" : "below EMA5", text_color = color.silver, text_size = size.small)
+    table.cell(t, 7, r, volOk ? "ok" : "high vol", text_color = volOk ? color.lime : color.orange, text_size = size.small)
+    table.cell(t, 8, r, "SMA: " + str.tostring(smaUnits) + " units, stop " + str.tostring(smaStop, "#.#####") +
+         "\nRSI: " + str.tostring(rsiUnits) + " units, stop " + str.tostring(rsiStop, "#.#####"),
+         text_color = color.white, text_size = size.tiny)
+
+// ---------------------------------------------------------------- draw on the last bar
+if barstate.islast
+    hdr(0, "Pair")
+    hdr(1, "SMA 50/100 trend")
+    hdr(2, "SMA signal")
+    hdr(3, "Since last cross")
+    hdr(4, "RSI(2)")
+    hdr(5, "RSI signal")
+    hdr(6, "RSI exit check")
+    hdr(7, "Volatility")
+    hdr(8, "Units / stop distance (price)")
+    row(1, s1, a1, p1, u1, cu1, cd1, n1, r1, t1, x1, q1)
+    row(2, s2, a2, p2, u2, cu2, cd2, n2, r2, t2, x2, q2)
+    row(3, s3, a3, p3, u3, cu3, cd3, n3, r3, t3, x3, q3)
+    row(4, s4, a4, p4, u4, cu4, cd4, n4, r4, t4, x4, q4)
+    row(5, s5, a5, p5, u5, cu5, cd5, n5, r5, t5, x5, q5)
+    row(6, s6, a6, p6, u6, cu6, cd6, n6, r6, t6, x6, q6)
+    table.cell(t, 0, 7, "Signals = last closed 4H candle. SMA trade: exit when the trend column flips. RSI long: exit once 'above EMA5'; RSI short: exit once 'below EMA5'; max 30 candles (5 days).",
+         text_color = color.silver, text_size = size.tiny)
+    table.merge_cells(t, 0, 7, 8, 7)
