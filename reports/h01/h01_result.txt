@@ -1,0 +1,58 @@
+H01 one-shot holdout | filters on | EUR 10k, 1.5% risk, max 10 open, compounding
+verdict CONFIRMED = Capital.com net R/trade > 0 AND Capital.com account > EUR 10,000 (holdout)
+
+== S1 SMA 50/100 ==
+   dev     2010-23: 611 trades (44/yr) | win 30% | gross +0.175R | Capital.com net +0.045R (p 0.32) | unfiltered gross +0.071R
+            EUR 10k -> no costs EUR 33,119 (+8.9%/yr, DD -54%) | Capital.com EUR 10,602 (+0.4%/yr, DD -63%) | raw ECN best EUR 20,012 (+5.1%/yr)
+   holdout 2024-26: 115 trades (39/yr) | win 26% | gross -0.138R | Capital.com net -0.191R (p 0.86) | unfiltered gross -0.071R
+            EUR 10k -> no costs EUR 7,680 (-8.5%/yr, DD -39%) | Capital.com EUR 7,013 (-11.3%/yr, DD -42%) | raw ECN best EUR 7,243 (-10.3%/yr)
+            by year (n, Capital.com net R): {2024: {'count': 35, 'mean': 0.335}, 2025: {'count': 54, 'mean': -0.472}, 2026: {'count': 26, 'mean': -0.315}}
+            VERDICT: NOT CONFIRMED
+
+== S2 SMA 50/200 ==
+   dev     2010-23: 421 trades (30/yr) | win 24% | gross +0.159R | Capital.com net +0.012R (p 0.47) | unfiltered gross +0.030R
+            EUR 10k -> no costs EUR 19,999 (+5.1%/yr, DD -40%) | Capital.com EUR 8,236 (-1.4%/yr, DD -56%) | raw ECN best EUR 13,699 (+2.3%/yr)
+   holdout 2024-26: 84 trades (28/yr) | win 23% | gross +0.054R | Capital.com net +0.010R (p 0.51) | unfiltered gross +0.071R
+            EUR 10k -> no costs EUR 10,261 (+0.9%/yr, DD -20%) | Capital.com EUR 9,721 (-1.0%/yr, DD -22%) | raw ECN best EUR 9,892 (-0.4%/yr)
+            by year (n, Capital.com net R): {2024: {'count': 31, 'mean': -0.08}, 2025: {'count': 32, 'mean': -0.026}, 2026: {'count': 21, 'mean': 0.197}}
+            VERDICT: NOT CONFIRMED
+
+== S4 T1 RSI(2) ==
+   dev     2010-23: 3340 trades (239/yr) | win 67% | gross +0.013R | Capital.com net -0.021R (p 0.99) | unfiltered gross +0.015R
+            EUR 10k -> no costs EUR 16,871 (+3.8%/yr, DD -31%) | Capital.com EUR 3,059 (-8.1%/yr, DD -77%) | raw ECN best EUR 5,465 (-4.2%/yr)
+   holdout 2024-26: 657 trades (222/yr) | win 67% | gross -0.002R | Capital.com net -0.033R (p 0.98) | unfiltered gross +0.009R
+            EUR 10k -> no costs EUR 9,663 (-1.2%/yr, DD -22%) | Capital.com EUR 7,087 (-11.0%/yr, DD -37%) | raw ECN best EUR 7,726 (-8.3%/yr)
+            by year (n, Capital.com net R): {2024: {'count': 213, 'mean': -0.001}, 2025: {'count': 242, 'mean': -0.072}, 2026: {'count': 202, 'mean': -0.021}}
+            VERDICT: NOT CONFIRMED
+
+== S5 T3 MTF MACD ==
+   dev     2010-23: 1140 trades (81/yr) | win 47% | gross +0.052R | Capital.com net -0.026R (p 0.74) | unfiltered gross +0.036R
+            EUR 10k -> no costs EUR 19,493 (+4.9%/yr, DD -38%) | Capital.com EUR 5,181 (-4.6%/yr, DD -70%) | raw ECN best EUR 9,033 (-0.7%/yr)
+   holdout 2024-26: 216 trades (73/yr) | win 41% | gross -0.087R | Capital.com net -0.141R (p 0.95) | unfiltered gross +0.035R
+            EUR 10k -> no costs EUR 7,255 (-10.3%/yr, DD -32%) | Capital.com EUR 6,087 (-15.4%/yr, DD -41%) | raw ECN best EUR 6,423 (-13.9%/yr)
+            by year (n, Capital.com net R): {2024: {'count': 70, 'mean': -0.275}, 2025: {'count': 83, 'mean': 0.013}, 2026: {'count': 63, 'mean': -0.195}}
+            VERDICT: NOT CONFIRMED
+
+== S6 T6 ADX fade ==
+   dev     2010-23: 303 trades (22/yr) | win 48% | gross -0.055R | Capital.com net -0.116R (p 0.97) | unfiltered gross -0.042R
+            EUR 10k -> no costs EUR 7,510 (-2.0%/yr, DD -32%) | Capital.com EUR 5,681 (-4.0%/yr, DD -47%) | raw ECN best EUR 6,336 (-3.2%/yr)
+   holdout 2024-26: 66 trades (22/yr) | win 55% | gross +0.106R | Capital.com net +0.057R (p 0.33) | unfiltered gross +0.155R
+            EUR 10k -> no costs EUR 11,007 (+3.3%/yr, DD -10%) | Capital.com EUR 10,482 (+1.6%/yr, DD -10%) | raw ECN best EUR 10,617 (+2.0%/yr)
+            by year (n, Capital.com net R): {2024: {'count': 15, 'mean': -0.15}, 2025: {'count': 23, 'mean': -0.05}, 2026: {'count': 28, 'mean': 0.255}}
+            VERDICT: CONFIRMED
+
+== S3 SMA 50/100 + 50/200 ==
+   dev     2010-23: 1032 trades (74/yr) | win 28% | gross +0.169R | Capital.com net +0.031R (p 0.36) | unfiltered gross +0.054R
+            EUR 10k -> no costs EUR 53,198 (+12.7%/yr, DD -62%) | Capital.com EUR 7,461 (-2.1%/yr, DD -81%) | raw ECN best EUR 22,635 (+6.0%/yr)
+   holdout 2024-26: 199 trades (67/yr) | win 25% | gross -0.057R | Capital.com net -0.106R (p 0.80) | unfiltered gross -0.014R
+            EUR 10k -> no costs EUR 7,878 (-7.7%/yr, DD -47%) | Capital.com EUR 6,834 (-12.1%/yr, DD -50%) | raw ECN best EUR 7,175 (-10.6%/yr)
+            by year (n, Capital.com net R): {2024: {'count': 66, 'mean': 0.14}, 2025: {'count': 86, 'mean': -0.306}, 2026: {'count': 47, 'mean': -0.086}}
+            VERDICT: NOT CONFIRMED
+
+== S7 T1 + T3 ==
+   dev     2010-23: 4480 trades (320/yr) | win 62% | gross +0.023R | Capital.com net -0.022R (p 0.95) | unfiltered gross +0.021R
+            EUR 10k -> no costs EUR 32,601 (+8.8%/yr, DD -47%) | Capital.com EUR 1,570 (-12.4%/yr, DD -92%) | raw ECN best EUR 4,895 (-5.0%/yr)
+   holdout 2024-26: 873 trades (295/yr) | win 61% | gross -0.023R | Capital.com net -0.060R (p 0.99) | unfiltered gross +0.015R
+            EUR 10k -> no costs EUR 6,969 (-11.5%/yr, DD -37%) | Capital.com EUR 4,288 (-24.9%/yr, DD -61%) | raw ECN best EUR 4,932 (-21.2%/yr)
+            by year (n, Capital.com net R): {2024: {'count': 283, 'mean': -0.069}, 2025: {'count': 325, 'mean': -0.05}, 2026: {'count': 265, 'mean': -0.062}}
+            VERDICT: NOT CONFIRMED
