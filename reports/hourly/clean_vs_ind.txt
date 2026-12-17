@@ -1,0 +1,6 @@
+H1 2009-07-01 .. 2026-12-16 | 106,523 hours | tested 2013-2026
+  CLEAN           ( 6 inputs): corr +0.0181 | predicted #1 up 52.4% | predicted #6 down 52.3% | strongest-minus-weakest +0.37 bp/hour | years > 0: 13/14
+  CLEAN+TIME      ( 8 inputs): corr +0.0376 | predicted #1 up 53.0% | predicted #6 down 53.0% | strongest-minus-weakest +0.60 bp/hour | years > 0: 14/14
+  IND             ( 7 inputs): corr +0.0130 | predicted #1 up 52.0% | predicted #6 down 52.2% | strongest-minus-weakest +0.31 bp/hour | years > 0: 14/14
+  IND+TIME        ( 9 inputs): corr +0.0319 | predicted #1 up 52.8% | predicted #6 down 52.9% | strongest-minus-weakest +0.54 bp/hour | years > 0: 14/14
+  CLEAN+IND+TIME  (15 inputs): corr +0.0377 | predicted #1 up 53.1% | predicted #6 down 53.1% | strongest-minus-weakest +0.65 bp/hour | years > 0: 14/14
