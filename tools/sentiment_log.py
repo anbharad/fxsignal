@@ -65,9 +65,18 @@ def main():
         n = len([x for x in os.environ.get("CAPITAL_ALL", "").splitlines() if x.strip()])
         print(f"Capital.com secrets not set; nothing logged. (SENTIMENT secret has {n} non-empty line(s); 3 needed)")
         return
-    cl = CapitalClient(os.environ["CAPITAL_API_KEY"], os.environ["CAPITAL_IDENTIFIER"], os.environ["CAPITAL_PASSWORD"],
+    cl = CapitalClient(os.environ["CAPITAL_API_KEY"].strip(), os.environ["CAPITAL_IDENTIFIER"].strip(),
+                       os.environ["CAPITAL_PASSWORD"].rstrip("\r\n"),
                        demo=os.environ.get("CAPITAL_DEMO", "true").lower() != "false")
-    cl.login()
+    try:
+        cl.login()
+    except Exception as e:
+        server = "DEMO" if cl.base.startswith("https://demo") else "LIVE"
+        print(f"Login to the {server} server failed: {e}")
+        if "invalid.api.key" in str(e):
+            print("Hint: error.invalid.api.key on DEMO usually means the key was created on the live account "
+                  "(set CAPITAL_DEMO=false, or a 4th line 'live' in SENTIMENT), or the key was pasted incompletely.")
+        raise
     now = pd.Timestamp.now(tz="UTC").floor("min")
     df = rows(cl, now)
     f = append(df, Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "sentiment"), now)
