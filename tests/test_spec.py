@@ -254,7 +254,12 @@ def test_sentiment_log_append(tmp_path, monkeypatch):
     f = m.append(df, tmp_path, now)
     m.append(df, tmp_path, now)                       # same hour twice -> no duplicates
     assert len(pd.read_csv(f)) == 3 and f.name == "2026-12.csv"
-    monkeypatch.delenv("CAPITAL_API_KEY", raising=False)
+    assert m.from_one_secret("k1\n me@x.com \n\npw\n") == {"CAPITAL_API_KEY": "k1", "CAPITAL_IDENTIFIER": "me@x.com",
+                                                          "CAPITAL_PASSWORD": "pw"}
+    assert m.from_one_secret("k1\nme@x.com\npw\nlive")["CAPITAL_DEMO"] == "false"
+    assert m.from_one_secret("only one line") == {}
+    for k in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD", "CAPITAL_ALL"):
+        monkeypatch.delenv(k, raising=False)
     m.main()                                          # no secrets -> logs nothing, no error
 
 
