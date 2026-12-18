@@ -1,0 +1,38 @@
+Dataset: 135,369 H4 bar-samples, 6 pairs; OOS 2013-2023; risk 3%, target 3R
+1:3 label base rate (target hit within 15 days): long 23.8%, short 24.7% (breakeven 25%)
+  B logistic L: OOS AUC 0.505 | bars with p >= 0.30: 0.6%
+  B logistic S: OOS AUC 0.494 | bars with p >= 0.30: 0.5%
+  B LightGBM L: OOS AUC 0.508 | bars with p >= 0.30: 5.3%
+  B LightGBM S: OOS AUC 0.496 | bars with p >= 0.30: 6.0%
+
+model | version | max hold | trades/yr | win | target hit | gross R/trade (random p95) | Capital.com net R/trade | EUR 10k @ 3% -> 2023: no costs / Capital.com / raw ECN best | max DD (no costs / Capital.com)
+logistic     | A |  5 d |    52 |  30% |  19% | +0.013 (+0.105) | -0.086 | EUR 6,190 / EUR 1,161 / EUR 2,326 | -77% / -92%
+logistic     | A | 15 d |    49 |  25% |  25% | +0.003 (+0.097) | -0.103 | EUR 4,842 / EUR 891 / EUR 1,863 | -76% / -95%
+LightGBM     | A |  5 d |   186 |  30% |  17% | -0.005 (+0.054) | -0.105 | EUR 624 / EUR 1 / EUR 19 | -98% / -100%
+LightGBM     | A | 15 d |   158 |  26% |  25% | +0.011 (+0.059) | -0.094 | EUR 1,591 / EUR 8 / EUR 81 | -99% / -100%
+DecisionTree | A |  5 d |   116 |  32% |  19% | +0.055 (+0.078) | -0.036 | EUR 16,483 / EUR 524 / EUR 2,193 | -80% / -98%
+DecisionTree | A | 15 d |   104 |  27% |  26% | +0.049 (+0.092) | -0.050 | EUR 10,795 / EUR 377 / EUR 1,640 | -82% / -99%
+RandomForest | A |  5 d |    52 |  31% |  16% | +0.004 (+0.103) | -0.093 | EUR 5,713 / EUR 1,110 / EUR 2,213 | -84% / -93%
+RandomForest | A | 15 d |    48 |  26% |  25% | +0.029 (+0.115) | -0.074 | EUR 7,197 / EUR 1,426 / EUR 2,930 | -87% / -94%
+NeuralNet    | A |  5 d |   300 |  33% |  19% | +0.075 (+0.040) | -0.019 | EUR 307,890 / EUR 39 / EUR 1,797 | -87% / -100%
+NeuralNet    | A | 15 d |   239 |  27% |  26% | +0.064 (+0.051) | -0.037 | EUR 32,424 / EUR 14 / EUR 445 | -91% / -100%
+LSTM         | A |  5 d |    13 |  20% |  10% | -0.385 (+0.252) | -0.463 | EUR 1,692 / EUR 1,203 / EUR 1,382 | -87% / -90%
+LSTM         | A | 15 d |    12 |  18% |  16% | -0.343 (+0.252) | -0.427 | EUR 2,094 / EUR 1,473 / EUR 1,709 | -87% / -90%
+GRU          | A |  5 d |    16 |  31% |  19% | +0.046 (+0.193) | -0.036 | EUR 10,444 / EUR 6,671 / EUR 8,059 | -49% / -59%
+GRU          | A | 15 d |    16 |  27% |  26% | +0.063 (+0.240) | -0.027 | EUR 10,856 / EUR 6,859 / EUR 8,391 | -56% / -66%
+logistic     | B | 15 d |    21 |  22% |  22% | -0.108 (+0.173) | -0.214 | EUR 3,641 / EUR 1,747 / EUR 2,423 | -80% / -90%
+LightGBM     | B | 15 d |   149 |  25% |  23% | -0.041 (+0.060) | -0.142 | EUR 174 / EUR 1 / EUR 11 | -99% / -100%
+
+Variants with gross R above the random p95 (16 variants tested -> ~0.8 expected by chance at p95):
+  NeuralNet A 5d: gross >0 in 10/11 years, raw ECN net >0 in 8/11, Capital.com net >0 in 4/11; avg cost per trade Capital.com 0.094R, raw ECN 0.054R
+    t_entry     2013     2014     2015     2016     2017     2018     2019     2020     2021     2022     2023
+    gross      0.103    0.140    0.109    0.118   -0.066    0.036    0.077    0.133    0.094    0.008    0.082
+    raw_ECN    0.050    0.058    0.068    0.073   -0.115   -0.017    0.012    0.079    0.034   -0.033    0.033
+    CapCom     0.011   -0.004    0.036    0.038   -0.150   -0.055   -0.036    0.038   -0.009   -0.063   -0.004
+    n        298.000  281.000  271.000  300.000  346.000  319.000  348.000  356.000  220.000  258.000  303.000
+  NeuralNet A 15d: gross >0 in 8/11 years, raw ECN net >0 in 5/11, Capital.com net >0 in 5/11; avg cost per trade Capital.com 0.101R, raw ECN 0.056R
+    t_entry     2013     2014     2015     2016     2017     2018     2019     2020     2021     2022     2023
+    gross      0.201    0.019   -0.021    0.093   -0.015    0.187    0.019    0.147    0.036   -0.132    0.103
+    raw_ECN    0.146   -0.064   -0.072    0.046   -0.066    0.132   -0.048    0.091   -0.026   -0.175    0.054
+    CapCom     0.101   -0.134   -0.113    0.010   -0.105    0.089   -0.101    0.045   -0.073   -0.208    0.015
+    n        219.000  219.000  217.000  245.000  287.000  276.000  271.000  288.000  178.000  189.000  245.000
