@@ -1,0 +1,50 @@
+name: Next-4h forecast journal
+# Weekdays ~07:10 Berlin plus Saturday (to score Friday's last hours). Records the frozen next-4h forecast for every
+# complete hour since the last run and scores forecasts whose 4h outcome is known. Commits data/journal/next4h*.
+on:
+  schedule:
+    - cron: "10 6 * * 1-6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: next4h-journal
+  cancel-in-progress: false
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: H1 prices (last 15 days)
+        run: |
+          set -e
+          START=$(date -u -d "15 days ago" +%Y-%m-%d)
+          END=$(date -u -d tomorrow +%Y-%m-%d)
+          mkdir -p h1
+          for P in eurusd gbpusd usdjpy usdchf euraud; do
+            for side in bid ask; do
+              npx --yes dukascopy-node@1 -i $P -from $START -to $END -t h1 -p $side -v -f csv -dir h1 -fn "$P-h1-$side" -bs 10 -bp 500 -r 3 -s
+            done
+          done
+          ls -la h1
+      - name: Record and score
+        run: python tools/next4h_journal.py h1
+      - name: Commit journal to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/journal || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "next-4h journal $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
