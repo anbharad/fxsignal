@@ -72,8 +72,11 @@ def ccy_level(h1: dict, t: pd.Timestamp) -> pd.Series:
 def record(h1_dir: str, force: bool):
     now = pd.Timestamp.now(tz="UTC").floor("min")
     berlin = now.tz_convert("Europe/Berlin")
-    if not force and not (pd.Timestamp("06:40").time() <= berlin.time() <= pd.Timestamp("07:40").time()):
-        print(f"skip: Berlin time {berlin:%H:%M} outside 06:40–07:40 cutoff window")
+    # GitHub starts scheduled jobs hours late (seen: 01:36-16:20 UTC instead of ~05:50), so the old 06:40-07:40 window
+    # skipped every run. Since 2026-12-18: record once per weekday at the first run from 06:40 Berlin onwards. Still
+    # point-in-time: prices = last H1 close before the run, macro = as fetched at the run; ts/time_berlin = actual time.
+    if not force and berlin.time() < pd.Timestamp("06:40").time():
+        print(f"skip: Berlin time {berlin:%H:%M} before 06:40")
         return
     if not force and berlin.dayofweek >= 5:
         print("skip: weekend")

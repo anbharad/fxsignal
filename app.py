@@ -441,12 +441,15 @@ else:
                                        for c in ("open", "high", "low", "close")},
                                     "change (pips)": st.column_config.NumberColumn(format="%+.1f"),
                                     "range (pips)": st.column_config.NumberColumn(format="%.1f")})
-        st.caption("Each line = one day (Berlin calendar day), in pips from that day's first open; latest day drawn thicker.")
+        st.caption("Each line = one day (Berlin calendar day, date at the end of the line), in pips from that day's first "
+                   "open; today is drawn thicker and stops at the last completed hour.")
     with t3:
         fig, ndays = PC.hour_weekday_heatmap(h1c, cpair)
         st.plotly_chart(fig, width="stretch")
-        st.caption(f"Average size of the hourly move (|close − open|, pips) by weekday and Berlin hour, last {ndays} trading "
-                   "days. Shows when the pair usually moves (sessions, data releases) — not which way.")
+        st.caption(f"Number in each cell = average size of that hour's move in pips (|close − open|), last {ndays} trading "
+                   "days. Light yellow = quiet, dark red = busiest. Bars on top = main sessions in Berlin time (winter). "
+                   "Typical hot spots: London open (09:00), US data releases (14:30), London/New York overlap (14:00–17:00). "
+                   "Shows when the pair moves, not which way.")
 
 # ------------------------------------------------------------------ v10-R currency intelligence (display only)
 from fxsignal import intelligence as INTEL  # noqa: E402
