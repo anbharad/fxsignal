@@ -184,6 +184,45 @@ def classify(e: Exception) -> str:
     return "SCHEMA_CHANGED"     # it downloaded but the parser could not find what it expects
 
 
+# ------------------------------------------------------------------ backup copy (GitHub-fetched values)
+# Some official sources refuse Streamlit's shared servers (e.g. BLS rate limits by IP). A GitHub Action
+# (tools/macro_cache.py) fetches every source and commits data/macro_cache.json; when a live fetch fails, run() falls
+# back to that copy if it is recent enough. Freshness rules still apply to the copied series afterwards.
+CACHE: dict = {}
+USE_CACHE = True
+CACHE_MAX_AGE = pd.Timedelta(hours=36)
+CACHE_KEEP = {"y2": 40, "cpi": 36, "cot": 170, "vix": 15}
+
+
+def load_cache(path: Path) -> dict:
+    global CACHE
+    try:
+        CACHE = json.loads(Path(path).read_text()) if Path(path).exists() else {}
+    except Exception:  # noqa: BLE001 — a broken backup file must never break the live build
+        CACHE = {}
+    return CACHE
+
+
+def cache_entry(f: "Fetch", kind: Optional[str]) -> dict:
+    s = f.series.iloc[-CACHE_KEEP.get(kind or "", 60):]
+    return {"kind": kind, "source": f.source, "fetched_utc": pd.Timestamp.now(tz="UTC").isoformat(),
+            "index": [str(i.date()) for i in s.index], "values": [float(v) for v in s.values],
+            "attrs": {k: str(v) for k, v in s.attrs.items()}}
+
+
+def _from_cache(name: str, kind: Optional[str], now: Optional[pd.Timestamp]) -> Optional[tuple[pd.Series, str]]:
+    e = CACHE.get(name) if USE_CACHE else None
+    if not e:
+        return None
+    t = pd.Timestamp(e["fetched_utc"])
+    if (pd.Timestamp.now(tz="UTC") if now is None else now) - t > CACHE_MAX_AGE:
+        return None
+    s = pd.Series(e["values"], index=pd.to_datetime(e["index"]), dtype=float)
+    for k, v in (e.get("attrs") or {}).items():
+        s.attrs[k] = pd.Timestamp(v) if k == "latest_release" else v
+    return s, t.strftime("%d %b %H:%M UTC")
+
+
 def run(name: str, source: str, fn: Callable[[], pd.Series], kind: Optional[str] = None,
         now: Optional[pd.Timestamp] = None, **extra) -> Fetch:
     global _TRACE
@@ -200,6 +239,16 @@ def run(name: str, source: str, fn: Callable[[], pd.Series], kind: Optional[str]
     except Exception as e:  # noqa: BLE001 — every failure becomes a blocking status with its reason
         f.status = classify(e)
         f.error = f"{type(e).__name__}: {str(e)[:320]}"
+        bk = _from_cache(name, kind, now)
+        if bk is not None:
+            try:
+                s, notes = validate(bk[0], kind, now)
+                f.series, f.ok = s, True
+                f.notes = [f"BACKUP: live fetch failed ({f.status}), using the GitHub copy fetched {bk[1]}"] + notes
+                f.extra["backup"] = bk[1]
+                f.status = "FRESH"
+            except Exception:  # noqa: BLE001 — unusable backup: keep the original failure
+                pass
     finally:
         f.trace, _TRACE = _TRACE or [], None
         f.fetched_at = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC")
@@ -635,6 +684,8 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
     """Fetch, validate and grade every macro input. Each audit row carries the data-quality status and whether
     it is scored (`use`); scores and signals are computed elsewhere and only from rows with use=True."""
     audit, fetches = [], []
+    if USE_CACHE:
+        load_cache(data_dir / "macro_cache.json")
     manual = load_manual(data_dir / "manual.json")
     decisions = load_decisions(data_dir / "cb_decisions.csv")
     cur: dict[str, CurrencyInputs] = {}

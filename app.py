@@ -195,12 +195,16 @@ if now.tz_convert("America/New_York").dayofweek == 5 or (now.tz_convert("America
 if LIVE:
     gaps = [f"{r['ccy']} {r['factor'].replace('F-', '')} ({r['status'].split(' ')[0].lower()})"
             for r in mb.audit if not r["use"]]
-    with st.expander(f"Data quality — gaps: {', '.join(gaps) or 'none'}", expanded=False):
+    backups = [f"{r['ccy']} {r['factor'].replace('F-', '')}" for r in mb.audit if "BACKUP:" in (r.get("note") or "")]
+    with st.expander(f"Data quality — gaps: {', '.join(gaps) or 'none'}"
+                     + (f" · from GitHub backup: {', '.join(backups)}" if backups else ""), expanded=False):
         st.caption("A gap leaves only that factor empty; the currency is still scored from its other factors and marked "
                    "'partial'. Used: FRESH · DELAYED (within normal publication lag) · KNOWN_GAP (official gap, latest "
                    "valid value used, nothing imputed). Left empty: STALE (newer data should exist) · MISSING · "
                    "SOURCE_ERROR (site/HTTP) · SCHEMA_CHANGED (source format changed) · INVALID (failed checks). "
                    "CHF 2Y: the SNB publishes Swiss yields only monthly — no free daily source exists. "
+                   "BACKUP: when a live download fails, the copy fetched by GitHub (≈06:20 / 14:20 Berlin, at most 36 h "
+                   "old) is used and named in the note. "
                    "obs = period the value describes, released = when published.")
         aud = pd.DataFrame(mb.audit)
         aud = aud.sort_values(["use", "ccy"], kind="stable")   # problems first
