@@ -344,6 +344,135 @@ with st.expander("Currency scores and market strength"):
     st.dataframe(cs, width='stretch')
     st.dataframe(plan["strength"], width='stretch')
 
+# ------------------------------------------------------------------ currency strength now (hourly, display only)
+from fxsignal import ffcal, strength_now as SN  # noqa: E402
+
+MODELS_DIR = Path(__file__).parent / "data" / "models"
+
+
+@st.cache_resource(show_spinner=False)
+def sn_models():
+    return SN.TreeModel.load(MODELS_DIR / "strength_now_1h.json"), SN.TreeModel.load(MODELS_DIR / "strength_now_4h.json")
+
+
+def _cap_client():
+    from fxsignal.connectors.capital import CapitalClient
+    c = cap_secrets()
+    cl = CapitalClient(c["api_key"], c["identifier"], c["password"], demo=c.get("demo", True))
+    cl.login(encrypted=bool(c.get("encrypted", False)))
+    return cl
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner="Finding driver markets on Capital.com…")
+def sn_epics(day_key: str):
+    over = json.loads((DATA / "strength_epics.json").read_text()) if (DATA / "strength_epics.json").exists() else {}
+    return SN.resolve_epics(_cap_client(), over)
+
+
+@st.cache_data(ttl=600, show_spinner="Fetching driver candles (bonds, indices, VIX, gold, oil, copper, DXY)…")
+def sn_driver_prices(hour_key: str, epics: dict):
+    cl = _cap_client()
+    end = pd.Timestamp(hour_key)
+    out, errs = {}, {}
+    for key, e in epics.items():
+        if not e.get("epic"):
+            continue
+        try:
+            df = cl.candles(e["epic"], "H1", end - pd.Timedelta(days=8), end)
+            out[key] = np.log(df["close"].astype(float))
+        except Exception as ex:
+            errs[key] = f"SOURCE_ERROR {str(ex)[:80]}"
+    return out, errs
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def sn_calendar(hour_key: str):
+    return ffcal.fetch()
+
+
+def _heat_bp(v):
+    if not isinstance(v, (int, float)) or pd.isna(v):
+        return "color: #888"
+    a = min(abs(v) / 20.0, 1.0)
+    rgb = "22,163,74" if v > 0 else "220,38,38"
+    return f"background-color: rgba({rgb},{0.10 + 0.50 * a:.2f})"
+
+
+st.header("Currency strength now (hourly · display only, not a forecast)")
+st.caption("Who is strong in the hour / 4 hours that just closed, and why. **Price** = measured strength change vs the "
+           "six-currency mean (bp). **Drivers** = the move the market drivers explain (own bonds, own stock index vs "
+           "others, risk mood via VIX / US 500 / gold, copper+oil for AUD, dollar index for USD). Tested: the 4h reading "
+           "gets ~66% of currency pairs in the right order (chance 50%); forecasting the next 1h/4h does not work "
+           "(~51%), so nothing here predicts. Never places orders.")
+if not LIVE:
+    st.info("Needs live Capital.com data (not available in demo mode).")
+else:
+    hour_now = now.floor("h")
+    m1, m4 = sn_models()
+    epics = sn_epics(now.strftime("%Y-%m-%d"))
+    dprices, derrs = sn_driver_prices(hour_now.isoformat(), epics)
+    fx_close = {p.replace("/", ""): data[p].h1["close"].astype(float) for p in ("EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "EUR/AUD")}
+    si_live = SN.strength_index(fx_close)
+    si_live = si_live[si_live.index <= hour_now - pd.Timedelta(hours=1)]        # complete candles only
+    if len(si_live) < 30:
+        st.warning("Not enough FX hours yet to compute the panel.")
+    else:
+        D = SN.align_drivers(dprices, si_live.index)
+        snap = SN.snapshot(m1, m4, si_live, D)
+        cal_df, cal_status = sn_calendar(hour_now.isoformat())
+        nxt = ffcal.next_event_by_ccy(cal_df, now, 4)
+        fac = {c: (plan["currency_scores"].get(c) or {}).get("factors") or {} for c in SN.CCY}
+        snap["next 4h event"] = [nxt.get(c, "") for c in snap.index]
+        for f in ("CB", "2Y", "INF", "GRO", "POS"):
+            snap[f"daily {f}"] = [fac[c].get(f) for c in snap.index]
+        last_bar = si_live.index[-1].tz_convert(BERLIN)
+        st.caption(f"Latest complete hour: **{last_bar:%a %d %b %H:00}–{last_bar + pd.Timedelta(hours=1):%H:00} Berlin** "
+                   "· sorted by 4h driver reading")
+        k1, k2, k3 = st.columns(3)
+        k1.metric("Strongest (4h drivers)", snap.index[0], f"{snap['4h drivers'].iloc[0]:+.1f} bp")
+        k2.metric("Weakest (4h drivers)", snap.index[-1], f"{snap['4h drivers'].iloc[-1]:+.1f} bp")
+        k3.metric("Strongest (24h price)", snap["24h price"].idxmax(), f"{snap['24h price'].max():+.0f} bp")
+        num = ["1h price", "1h drivers", "4h price", "4h drivers", "24h price"]
+        show = snap[num + ["why (4h)", "why (1h)", "next 4h event"] + [f"daily {f}" for f in ("CB", "2Y", "INF", "GRO", "POS")]]
+        st.dataframe(show.style.map(lambda v: _heat_bp(v), subset=num).format(
+            {**{c: "{:+.1f}" for c in num}, **{f"daily {f}": "{:+.1f}" for f in ("CB", "2Y", "INF", "GRO", "POS")}},
+            na_rep="—"), width="stretch")
+        st.caption("Daily CB / 2Y / INF / GRO / POS = the app's daily fundamental factors (−2 … +2: central-bank decision, "
+                   "2Y yield change, inflation trend, PMI, COT positioning). They change daily or monthly, not hourly — "
+                   "context only. 'why' = the two driver groups that contributed most to the driver reading (bp).")
+        up = ffcal.upcoming(cal_df, now, 24)
+        st.subheader("High-impact events, next 24h")
+        if cal_status != "FRESH":
+            st.caption(f"Forex Factory feed: {cal_status}. Falling back to data/events.csv.")
+            up = pd.DataFrame([{"time_utc": e.time_utc, "currency": e.currency, "event": e.kind, "forecast": "", "previous": ""}
+                               for e in events if now <= e.time_utc <= now + pd.Timedelta(hours=24)])
+        if len(up):
+            st.dataframe(pd.DataFrame({"time (Berlin)": up.time_utc.dt.tz_convert(BERLIN).dt.strftime("%a %H:%M"),
+                                       "ccy": up.currency, "event": up.event, "forecast": up.forecast,
+                                       "previous": up.previous}), hide_index=True, width="stretch")
+            st.caption("Event hours move 2–6× more than normal hours and their direction is not predictable from prices "
+                       "(EV01/EV02). Readings during and just after an event are less reliable.")
+        else:
+            st.caption("No high-impact events for USD, EUR, GBP, JPY, CHF or AUD in the next 24h.")
+        with st.expander("Driver data check (Capital.com markets used)"):
+            rows = []
+            for key, e in epics.items():
+                s = dprices.get(key)
+                stt, last = SN.driver_status(s, now)
+                if key in derrs:
+                    stt = derrs[key]
+                elif not e.get("epic"):
+                    stt = e.get("how", "MISSING")
+                rows.append({"driver": key, "Capital.com market": e.get("name", ""), "epic": e.get("epic") or "—",
+                             "found by": e.get("how", ""), "status": stt, "last candle (Berlin)": last})
+            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            meta4 = m4.meta.get("test_2025_plus_model_trained_to_2024", {})
+            st.caption("Wrong market picked? Put the right epic in data/strength_epics.json, e.g. "
+                       '{"BOND_EUR": "FGBLH2027"}. Missing or stale drivers are left empty (never filled in); the '
+                       f"reading then leans on the others. Model: {m4.meta.get('trained_on', '')}; 2025+ check (4h): "
+                       f"pairs right {meta4.get('pairs_right', float('nan')):.0%}, #1 right {meta4.get('top1_right', float('nan')):.0%}.")
+
+
 # ------------------------------------------------------------------ v10-R currency intelligence (display only)
 from fxsignal import intelligence as INTEL  # noqa: E402
 
