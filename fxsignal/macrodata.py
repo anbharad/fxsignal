@@ -668,6 +668,32 @@ def load_decisions(path: Path) -> pd.DataFrame:
     return df
 
 
+def load_meetings(path: Path) -> pd.DataFrame:
+    if not path.exists():
+        return pd.DataFrame(columns=["currency", "bank", "decision_date"])
+    df = pd.read_csv(path, comment="#")
+    df["decision_date"] = pd.to_datetime(df["decision_date"])
+    return df
+
+
+def cb_check(currency: str, last_decision: Optional[pd.Timestamp], meetings: pd.DataFrame,
+             today: pd.Timestamp) -> tuple[str, str, Optional[pd.Timestamp]]:
+    """-> (status, note, next meeting). STALE when a scheduled decision day before today is newer than the last decision
+    on file (the decision has not been entered yet). A decision due today stays usable with a note."""
+    m = meetings[meetings["currency"] == currency].sort_values("decision_date")
+    last = last_decision if last_decision is not None else pd.Timestamp("1900-01-01")
+    missed = m[(m["decision_date"] < today) & (m["decision_date"] > last)]
+    nxt = m[m["decision_date"] >= today]
+    nxt_d = nxt["decision_date"].iloc[0] if len(nxt) else None
+    if len(missed):
+        r = missed.iloc[-1]
+        return ("STALE", f"{r['bank']} decision of {r['decision_date']:%d %b %Y} not entered yet — add it to "
+                         "data/cb_decisions.csv", nxt_d)
+    if nxt_d is not None and nxt_d == today:
+        return "FRESH", f"{m['bank'].iloc[0]} decides today — update data/cb_decisions.csv after the announcement", nxt_d
+    return "FRESH", "", nxt_d
+
+
 # ------------------------------------------------------------------ build
 
 @dataclass
@@ -688,6 +714,8 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
         load_cache(data_dir / "macro_cache.json")
     manual = load_manual(data_dir / "manual.json")
     decisions = load_decisions(data_dir / "cb_decisions.csv")
+    meetings = load_meetings(data_dir / "cb_meetings.csv")
+    today = pd.Timestamp(now.tz_convert("Europe/Berlin").date())
     cur: dict[str, CurrencyInputs] = {}
     y5: dict[str, Optional[float]] = {}
     naive_now = now.tz_convert("UTC").tz_localize(None)
@@ -713,8 +741,13 @@ def build(now: pd.Timestamp, data_dir: Path) -> MacroBuild:
             x.cb_decision = str(last["decision"]).strip().lower()
             hb = manual.get("hold_bias") or {}
             x.cb_hold_bias = int(hb.get(c, 0) or 0)
-            row(c, "F-CB", f"{x.cb_decision} (bias {x.cb_hold_bias:+d})", str(last["meeting_date"].date()), "FRESH",
-                "cb_decisions.csv (manual)", "hold-bias unclassified → 0" if x.cb_decision == "hold" and c not in hb else "",
+            st_cb, note_cb, nxt_cb = cb_check(c, last["meeting_date"], meetings, today)
+            if st_cb not in USABLE:
+                x.cb_decision = None          # outdated decision is not scored (the currency is scored from the rest)
+            notes_cb = [n for n in (note_cb, "hold-bias unclassified → 0" if x.cb_decision == "hold" and c not in hb else "",
+                                    f"next decision {nxt_cb:%d %b %Y}" if nxt_cb is not None else "") if n]
+            row(c, "F-CB", f"{str(last['decision']).strip().lower()} (bias {x.cb_hold_bias:+d})",
+                str(last["meeting_date"].date()), st_cb, "cb_decisions.csv (manual)", "; ".join(notes_cb),
                 released=str(last["meeting_date"].date()))
         else:
             row(c, "F-CB", None, None, "MISSING", "cb_decisions.csv", "no decision on file")

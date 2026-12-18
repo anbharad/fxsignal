@@ -193,6 +193,13 @@ if now.tz_convert("America/New_York").dayofweek == 5 or (now.tz_convert("America
     st.info("FX market is closed (Fri 17:00 – Sun 17:00 New York). Readings below are from Friday's close.")
 
 if LIVE:
+    _cb_missing = [r["note"].split(" — ")[0] for r in mb.audit if r["factor"] == "F-CB" and r["status"] == "STALE"]
+    if _cb_missing:
+        st.warning("Central-bank decision not entered yet: " + " · ".join(_cb_missing) + ". Add it to "
+                   "data/cb_decisions.csv (or ask Claude to). Until then that currency is scored without its CB factor.")
+    _cb_today = [r["note"].split(" — ")[0] for r in mb.audit if r["factor"] == "F-CB" and "decides today" in (r["note"] or "")]
+    if _cb_today:
+        st.info("Today: " + " · ".join(_cb_today) + ".")
     gaps = [f"{r['ccy']} {r['factor'].replace('F-', '')} ({r['status'].split(' ')[0].lower()})"
             for r in mb.audit if not r["use"]]
     backups = [f"{r['ccy']} {r['factor'].replace('F-', '')}" for r in mb.audit if "BACKUP:" in (r.get("note") or "")]
@@ -524,7 +531,15 @@ with st.expander("Factor detail (−2 … +2) and price-strength inputs"):
 cbc, tcc = st.columns(2)
 with cbc:
     st.subheader("Central banks and 2Y yields")
-    st.dataframe(INTEL.cb_table(macro.currencies), width="stretch")
+    from fxsignal.macrodata import load_meetings
+    _cbt = INTEL.cb_table(macro.currencies)
+    _mt = load_meetings(DATA / "cb_meetings.csv")
+    _today = pd.Timestamp(now.tz_convert(BERLIN).date())
+    _cbt["next decision"] = [
+        (lambda m: m.iloc[0].strftime("%a %d %b %Y") if len(m) else "—")(
+            _mt[(_mt.currency == c) & (_mt.decision_date >= _today)].decision_date.sort_values())
+        for c in _cbt.index]
+    st.dataframe(_cbt, width="stretch")
 with tcc:
     st.subheader("D1 / H4 technical context (observation only)")
     tc = INTEL.technical_context(data)

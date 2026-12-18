@@ -1,0 +1,49 @@
+# Scheduled central-bank decision days (announcement date, local). Used only to flag a decision that has passed but is
+# not yet entered in data/cb_decisions.csv. Sources: official calendars, checked 2026-12-18.
+# Fed: federalreserve.gov revised 2027 schedule (12 Nov 2026); 26-27 Oct is a strategy meeting without a decision.
+# ECB: ecb.europa.eu Governing Council calendar. BoE: bankofengland.co.uk MPC dates for 2027. BoJ: boj.or.jp 2027 MPM table.
+# RBA: rba.gov.au board meeting schedules (decision on day 2). SNB: snb.ch time schedule (16 Dec 2027 not yet on snb.ch).
+currency,bank,decision_date
+USD,Fed,2027-01-27
+USD,Fed,2027-03-17
+USD,Fed,2027-04-28
+USD,Fed,2027-06-09
+USD,Fed,2027-07-28
+USD,Fed,2027-09-15
+USD,Fed,2027-11-17
+EUR,ECB,2027-02-04
+EUR,ECB,2027-03-18
+EUR,ECB,2027-04-29
+EUR,ECB,2027-06-10
+EUR,ECB,2027-07-22
+EUR,ECB,2027-09-09
+EUR,ECB,2027-10-28
+EUR,ECB,2027-12-16
+GBP,BoE,2027-02-04
+GBP,BoE,2027-03-18
+GBP,BoE,2027-04-29
+GBP,BoE,2027-06-17
+GBP,BoE,2027-07-29
+GBP,BoE,2027-09-16
+GBP,BoE,2027-11-04
+GBP,BoE,2027-12-16
+JPY,BoJ,2027-01-22
+JPY,BoJ,2027-03-18
+JPY,BoJ,2027-04-28
+JPY,BoJ,2027-06-11
+JPY,BoJ,2027-07-22
+JPY,BoJ,2027-09-22
+JPY,BoJ,2027-10-29
+JPY,BoJ,2027-12-17
+CHF,SNB,2027-03-18
+CHF,SNB,2027-06-24
+CHF,SNB,2027-09-23
+CHF,SNB,2027-12-16
+AUD,RBA,2027-02-09
+AUD,RBA,2027-03-23
+AUD,RBA,2027-05-04
+AUD,RBA,2027-06-22
+AUD,RBA,2027-08-10
+AUD,RBA,2027-09-28
+AUD,RBA,2027-11-02
+AUD,RBA,2027-12-14
