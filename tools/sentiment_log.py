@@ -6,6 +6,7 @@ months of our own log. Columns: ts_utc (run time, minute), epic, long_pct (share
 
 usage: python tools/sentiment_log.py <out_dir>
 env:   CAPITAL_API_KEY, CAPITAL_IDENTIFIER, CAPITAL_PASSWORD, CAPITAL_DEMO ("true"/"false", default true)
+       or CAPITAL_ALL = three lines: API key / login email / API-key password (optional 4th line "live")
 """
 from __future__ import annotations
 
@@ -44,10 +45,25 @@ def append(df: pd.DataFrame, out_dir: Path, now: pd.Timestamp) -> Path:
     return f
 
 
+def from_one_secret(text: str) -> dict[str, str]:
+    """CAPITAL_ALL: key, email, password on separate lines; optional 4th line 'live' (default demo)."""
+    ls = [x.strip() for x in (text or "").splitlines() if x.strip()]
+    if len(ls) < 3:
+        return {}
+    out = {"CAPITAL_API_KEY": ls[0], "CAPITAL_IDENTIFIER": ls[1], "CAPITAL_PASSWORD": ls[2]}
+    if len(ls) > 3 and ls[3].lower() == "live":
+        out["CAPITAL_DEMO"] = "false"
+    return out
+
+
 def main():
+    for k, v in from_one_secret(os.environ.get("CAPITAL_ALL", "")).items():
+        if not os.environ.get(k):          # unset GitHub secrets arrive as empty strings
+            os.environ[k] = v
     need = ["CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD"]
     if not all(os.environ.get(k) for k in need):
-        print("Capital.com secrets not set; nothing logged.")
+        n = len([x for x in os.environ.get("CAPITAL_ALL", "").splitlines() if x.strip()])
+        print(f"Capital.com secrets not set; nothing logged. (SENTIMENT secret has {n} non-empty line(s); 3 needed)")
         return
     cl = CapitalClient(os.environ["CAPITAL_API_KEY"], os.environ["CAPITAL_IDENTIFIER"], os.environ["CAPITAL_PASSWORD"],
                        demo=os.environ.get("CAPITAL_DEMO", "true").lower() != "false")

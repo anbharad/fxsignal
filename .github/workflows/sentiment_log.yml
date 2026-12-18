@@ -2,7 +2,8 @@ name: Client sentiment log
 # Every hour (GitHub may start a few minutes late). Read-only: logs Capital.com client sentiment and bid/offer for
 # FX majors, crosses and gold to data/sentiment/<YYYY-MM>.csv on the data-sentiment branch (not main, so the app
 # does not redeploy every hour). Needs repo secrets CAPITAL_API_KEY, CAPITAL_IDENTIFIER, CAPITAL_PASSWORD
-# (optional CAPITAL_DEMO = "false" for the live API); without them it logs nothing and succeeds.
+# (optional CAPITAL_DEMO = "false" for the live API), or one secret SENTIMENT with the three values on
+# three lines; without them it logs nothing and succeeds.
 on:
   schedule:
     - cron: "7 * * * *"
@@ -33,6 +34,7 @@ jobs:
           CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
           CAPITAL_PASSWORD: ${{ secrets.CAPITAL_PASSWORD }}
           CAPITAL_DEMO: ${{ secrets.CAPITAL_DEMO }}
+          CAPITAL_ALL: ${{ secrets.SENTIMENT }}
         run: python tools/sentiment_log.py store/sentiment
       - name: Commit to data-sentiment
         run: |
