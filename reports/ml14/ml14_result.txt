@@ -1,0 +1,111 @@
+Dataset: 164,007 H4 samples, 2010-01-01 .. 2026-12-16
+App readings rebuilt walk-forward (no look-ahead): 4h driver reading, next-4h guess
+Feature sets: BASE 20, +STR 23, +STR+DRV 39
+  predictions done: NeuralNet BASE
+  predictions done: NeuralNet +STR
+  predictions done: NeuralNet +STR+DRV
+  predictions done: LightGBM BASE
+  predictions done: LightGBM +STR
+  predictions done: LightGBM +STR+DRV
+
+All 48 variants, sorted by DEV Capital.com net R/trade (EUR 10k start in each period, 3% risk):
+    model features              filter  rr DEV_trades_yr DEV_win DEV_gross_R DEV_net_R DEV_eq_net  DEV_yrs_net_pos TEST_trades_yr TEST_win TEST_gross_R TEST_net_R TEST_eq_net TEST_dd_net
+ LightGBM     +STR                none 1:3           198     35%      +0.134    +0.032      7,734                5            104      25%       -0.128     -0.215         970        -91%
+ LightGBM +STR+DRV                none 1:3           250     35%      +0.121    +0.022      4,090                5            220      31%       +0.044     -0.041       1,941        -84%
+ LightGBM     BASE                none 1:3           210     34%      +0.101    -0.001      1,548                3            119      27%       -0.075     -0.160       1,198        -92%
+ LightGBM     +STR                none 1:2           234     38%      +0.087    -0.002      1,702                6            118      30%       -0.131     -0.210         787        -92%
+ LightGBM     +STR     FN4 app next-4h 1:3           155     34%      +0.101    -0.003      2,044                3             80      23%       -0.196     -0.284       1,018        -91%
+ LightGBM     BASE     FN4 app next-4h 1:3           164     34%      +0.101    -0.003      1,747                4             86      23%       -0.208     -0.291         821        -94%
+ LightGBM     BASE     FN4 app next-4h 1:2           184     38%      +0.086    -0.007      1,649                3             93      28%       -0.204     -0.281         760        -93%
+ LightGBM     +STR     FN4 app next-4h 1:2           174     38%      +0.083    -0.009      1,755                5             87      27%       -0.202     -0.282         882        -91%
+ LightGBM     BASE FDRV app 4h drivers 1:2           156     38%      +0.082    -0.011      1,991                3            100      34%       -0.020     -0.096       3,137        -81%
+ LightGBM +STR+DRV                none 1:2           299     38%      +0.078    -0.012        410                3            259      35%       +0.022     -0.053       1,350        -90%
+ LightGBM +STR+DRV FDRV app 4h drivers 1:2           215     37%      +0.071    -0.014        954                4            219      35%       +0.003     -0.071       1,308        -91%
+ LightGBM +STR+DRV     FN4 app next-4h 1:2           222     37%      +0.070    -0.015        981                3            199      32%       -0.070     -0.144         430        -96%
+ LightGBM     +STR        F24 strength 1:3           148     33%      +0.084    -0.017      1,351                4             83      25%       -0.140     -0.224       1,448        -89%
+NeuralNet +STR+DRV FDRV app 4h drivers 1:3           256     34%      +0.078    -0.018        256                3            297      31%       +0.062     -0.025       1,524        -93%
+NeuralNet     BASE                none 1:3           315     33%      +0.079    -0.018        185                4            261      32%       +0.066     -0.020       2,361        -90%
+ LightGBM     BASE        F24 strength 1:3           161     33%      +0.083    -0.018      1,023                3             95      27%       -0.075     -0.159       1,800        -87%
+ LightGBM     +STR        F24 strength 1:2           169     37%      +0.070    -0.020      1,227                5             93      31%       -0.077     -0.153       2,159        -81%
+ LightGBM     BASE                none 1:2           242     37%      +0.069    -0.021        551                2            135      32%       -0.072     -0.149       1,158        -90%
+NeuralNet     BASE FDRV app 4h drivers 1:3           242     33%      +0.072    -0.023        325                4            218      31%       +0.016     -0.069       1,265        -88%
+ LightGBM     +STR FDRV app 4h drivers 1:2           150     37%      +0.067    -0.024      1,361                3             84      30%       -0.109     -0.185       1,970        -82%
+NeuralNet     BASE        F24 strength 1:3           278     33%      +0.073    -0.025        129                2            210      33%       +0.075     -0.010       3,594        -93%
+NeuralNet     BASE FDRV app 4h drivers 1:2           300     37%      +0.054    -0.031        103                2            252      36%       +0.023     -0.054       1,415        -90%
+ LightGBM     +STR FDRV app 4h drivers 1:3           131     34%      +0.072    -0.033      1,091                3             77      25%       -0.103     -0.187       2,180        -84%
+ LightGBM +STR+DRV        F24 strength 1:3           184     33%      +0.069    -0.033        362                4            177      32%       +0.076     -0.007       4,683        -79%
+ LightGBM     BASE FDRV app 4h drivers 1:3           136     34%      +0.072    -0.033        952                3             92      30%       +0.025     -0.059       4,303        -81%
+NeuralNet +STR+DRV                none 1:3           341     32%      +0.064    -0.035         23                3            357      30%       +0.003     -0.086         172        -99%
+ LightGBM     BASE        F24 strength 1:2           181     37%      +0.055    -0.035        551                2            106      34%       -0.025     -0.100       2,827        -78%
+NeuralNet     BASE     FN4 app next-4h 1:3           273     33%      +0.060    -0.040         49                3            215      29%       -0.014     -0.101         641        -96%
+ LightGBM +STR+DRV     FN4 app next-4h 1:3           191     33%      +0.055    -0.040        271                3            174      28%       -0.017     -0.099       1,101        -91%
+NeuralNet     BASE        F24 strength 1:2           329     37%      +0.046    -0.042         23                2            245      35%       -0.010     -0.086         714        -96%
+NeuralNet     BASE     FN4 app next-4h 1:2           328     37%      +0.045    -0.043         34                2            249      35%       +0.018     -0.058       1,336        -93%
+NeuralNet     +STR                none 1:3           309     32%      +0.055    -0.043         20                3            308      29%       -0.042     -0.129          98        -99%
+NeuralNet     +STR     FN4 app next-4h 1:2           325     36%      +0.040    -0.047         23                3            304      36%       +0.050     -0.029       2,201        -88%
+NeuralNet     +STR                none 1:2           381     36%      +0.038    -0.050          5                2            377      34%       -0.016     -0.094         152        -99%
+NeuralNet +STR+DRV FDRV app 4h drivers 1:2           320     36%      +0.036    -0.050         15                2            352      36%       +0.032     -0.047         895        -97%
+NeuralNet     BASE                none 1:2           400     36%      +0.035    -0.051          4                2            318      35%       -0.002     -0.078         411        -98%
+ LightGBM +STR+DRV FDRV app 4h drivers 1:3           185     33%      +0.045    -0.051        198                4            191      30%       +0.020     -0.063       1,543        -87%
+NeuralNet +STR+DRV                none 1:2           426     36%      +0.034    -0.055          1                2            432      34%       -0.026     -0.105          46       -100%
+ LightGBM +STR+DRV        F24 strength 1:2           211     36%      +0.037    -0.055        113                2            198      36%       +0.038     -0.035       3,016        -79%
+NeuralNet     +STR        F24 strength 1:2           324     36%      +0.016    -0.071          3                1            308      35%       +0.014     -0.063         698        -97%
+NeuralNet +STR+DRV     FN4 app next-4h 1:3           285     32%      +0.026    -0.073          4                2            290      29%       -0.008     -0.097         309        -98%
+NeuralNet     +STR     FN4 app next-4h 1:3           271     32%      +0.023    -0.075          5                2            260      32%       +0.070     -0.018       2,771        -92%
+NeuralNet +STR+DRV        F24 strength 1:3           290     31%      +0.013    -0.085          2                1            280      32%       +0.073     -0.016       2,124        -94%
+NeuralNet +STR+DRV        F24 strength 1:2           356     35%      +0.000    -0.088          0                0            342      35%       +0.009     -0.069         482        -98%
+NeuralNet     +STR FDRV app 4h drivers 1:3           246     31%      +0.003    -0.097          4                1            262      30%       +0.009     -0.078         679        -97%
+NeuralNet     +STR        F24 strength 1:3           265     31%      -0.002    -0.097          2                3            253      31%       +0.037     -0.050       1,251        -96%
+NeuralNet +STR+DRV     FN4 app next-4h 1:2           347     35%      -0.009    -0.099          0                1            335      34%       -0.014     -0.095         204        -98%
+NeuralNet     +STR FDRV app 4h drivers 1:2           302     34%      -0.019    -0.107          1                1            315      33%       -0.031     -0.110         175        -99%
+
+Selected on DEV (rule fixed before running): LightGBM | +STR | <bound method NDFrame.filter of model                    LightGBM
+features                     +STR
+filter                       none
+rr                            1:3
+DEV_trades_yr              198.25
+DEV_win                  0.347415
+DEV_gross_R              0.134331
+DEV_net_R                   0.032
+DEV_eq_gross        888301.108948
+DEV_eq_net            7734.076383
+DEV_dd_net              -0.831878
+DEV_yrs_net_pos                 5
+TEST_trades_yr         104.404795
+TEST_win                 0.246006
+TEST_gross_R            -0.128387
+TEST_net_R              -0.215339
+TEST_eq_gross         2196.441861
+TEST_eq_net            969.696377
+TEST_dd_net             -0.914017
+TEST_yrs_net_pos                0
+Name: 33, dtype: object> | 1:3
+  DEV : net +0.032 R/trade, EUR 10k -> 7,734, net>0 in 5/8 years
+  TEST: net -0.215 R/trade, EUR 10k -> 970, max DD -91%, net>0 in 0/3 years
+
+Average effect of features:
+          DEV_gross_R  DEV_net_R  TEST_gross_R  TEST_net_R
+features                                                  
++STR            0.053     -0.041        -0.062      -0.145
++STR+DRV        0.049     -0.044         0.015      -0.066
+BASE            0.070     -0.025        -0.030      -0.111
+
+Average effect of filter:
+                     DEV_gross_R  DEV_net_R  TEST_gross_R  TEST_net_R
+filter                                                               
+F24 strength               0.045     -0.049        -0.000      -0.081
+FDRV app 4h drivers        0.053     -0.041        -0.006      -0.087
+FN4 app next-4h            0.057     -0.038        -0.066      -0.149
+none                       0.074     -0.019        -0.030      -0.112
+
+Average effect of rr:
+     DEV_gross_R  DEV_net_R  TEST_gross_R  TEST_net_R
+rr                                                   
+1:2        0.049     -0.040        -0.033      -0.111
+1:3        0.066     -0.034        -0.018      -0.104
+
+Average effect of model:
+           DEV_gross_R  DEV_net_R  TEST_gross_R  TEST_net_R
+model                                                      
+LightGBM         0.079     -0.017        -0.068      -0.148
+NeuralNet        0.036     -0.057         0.017      -0.066
