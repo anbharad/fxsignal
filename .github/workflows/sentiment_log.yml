@@ -34,6 +34,7 @@ jobs:
           CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
           CAPITAL_PASSWORD: ${{ secrets.CAPITAL_PASSWORD }}
           CAPITAL_DEMO: ${{ secrets.CAPITAL_DEMO }}
+          CAPITAL_ENCRYPTED: ${{ secrets.CAPITAL_ENCRYPTED }}
           CAPITAL_ALL: ${{ secrets.SENTIMENT }}
         run: python tools/sentiment_log.py store/sentiment
       - name: Commit to data-sentiment
