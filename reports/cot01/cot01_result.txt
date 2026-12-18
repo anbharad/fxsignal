@@ -1,0 +1,41 @@
+COT rows: 4580; per currency: {'AUD': {'min': Timestamp('2006-06-13 00:00:00'), 'max': Timestamp('2023-12-26 00:00:00'), 'count': 916}, 'CHF': {'min': Timestamp('2006-06-13 00:00:00'), 'max': Timestamp('2023-12-26 00:00:00'), 'count': 916}, 'EUR': {'min': Timestamp('2006-06-13 00:00:00'), 'max': Timestamp('2023-12-26 00:00:00'), 'count': 916}, 'GBP': {'min': Timestamp('2006-06-13 00:00:00'), 'max': Timestamp('2023-12-26 00:00:00'), 'count': 916}, 'JPY': {'min': Timestamp('2006-06-13 00:00:00'), 'max': Timestamp('2023-12-26 00:00:00'), 'count': 916}}
+
+All variants (bp per trade, Capital.com costs incl. financing):
+variant       period  trades  per_year  gross_bp     t  net_bp  rand_p95 years_pos
+  S1 1w  DEV 2013-20     344      43.0     -4.56 -0.54   -9.06     13.79       4/8
+  S1 1w TEST 2021-23      73      24.3      6.25  0.47    1.38     23.02       2/3
+  S1 4w  DEV 2013-20     109      13.6    -23.20 -0.93  -36.34     42.22       3/8
+  S1 4w TEST 2021-23      35      11.7     24.74  0.76   11.12     53.32       2/3
+  S2 1w  DEV 2013-20     542      67.8     -8.24 -1.27  -12.79     10.71       1/8
+  S2 1w TEST 2021-23     221      73.7     19.54  2.24   14.35     14.17       3/3
+  S2 4w  DEV 2013-20     281      35.1    -17.27 -1.20  -30.35     23.61       0/8
+  S2 4w TEST 2021-23     117      39.0     41.90  1.84   28.53     35.87       2/3
+
+SELECTION: no variant meets gross t >= 2 and > random p95 on DEV -> FAIL at DEV.
+(best DEV net for reference: S1 1w)
+
+Per currency (DEV / TEST net bp, all variants):
+period          DEV   TEST
+var weeks ccy             
+S1  1     AUD  -8.3   16.9
+          CHF  -6.0   -4.1
+          EUR  -7.0   38.6
+          GBP   5.1   21.0
+          JPY -26.7  -50.1
+    4     AUD -27.6  118.1
+          CHF -49.3    6.7
+          EUR -31.6   96.0
+          GBP  -1.7   75.0
+          JPY -50.0 -170.3
+S2  1     AUD -10.5    6.3
+          CHF -26.9    9.7
+          EUR  -9.6   18.4
+          GBP  -2.1   15.3
+          JPY -13.4   30.0
+    4     AUD   9.6  113.0
+          CHF -50.8  -25.5
+          EUR -66.0  -35.8
+          GBP  -7.2  -17.7
+          JPY -34.9  126.5
+
+Descriptive (DEV): corr(asset-manager weekly change, next-week currency return) = -0.016 (n=2085)
