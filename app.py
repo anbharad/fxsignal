@@ -355,6 +355,16 @@ def sn_models():
     return SN.TreeModel.load(MODELS_DIR / "strength_now_1h.json"), SN.TreeModel.load(MODELS_DIR / "strength_now_4h.json")
 
 
+@st.cache_resource(show_spinner=False)
+def n4_model():
+    return SN.TreeModel.load(MODELS_DIR / "next4h.json")
+
+
+def n4_journal():
+    p = DATA / "journal" / "next4h_summary.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
 def _cap_client():
     from fxsignal.connectors.capital import CapitalClient
     c = cap_secrets()
@@ -398,12 +408,13 @@ def _heat_bp(v):
     return f"background-color: rgba({rgb},{0.10 + 0.50 * a:.2f})"
 
 
-st.header("Currency strength now (hourly · display only, not a forecast)")
+st.header("Currency strength now + next 4h guess (hourly · display only)")
 st.caption("Who is strong in the hour / 4 hours that just closed, and why. **Price** = measured strength change vs the "
            "six-currency mean (bp). **Drivers** = the move the market drivers explain (own bonds, own stock index vs "
            "others, risk mood via VIX / US 500 / gold, copper+oil for AUD, dollar index for USD). Tested: the 4h reading "
-           "gets ~66% of currency pairs in the right order (chance 50%); forecasting the next 1h/4h does not work "
-           "(~51%), so nothing here predicts. Never places orders.")
+           "gets ~66% of currency pairs in the right order (chance 50%). The **next 4h guess** is much weaker (~51–53%, "
+           "shown with its confidence band) and has never beaten trading costs — treat it as a slight tilt, not a "
+           "signal. Never places orders.")
 if not LIVE:
     st.info("Needs live Capital.com data (not available in demo mode).")
 else:
@@ -432,8 +443,27 @@ else:
         k1.metric("Strongest (4h drivers)", snap.index[0], f"{snap['4h drivers'].iloc[0]:+.1f} bp")
         k2.metric("Weakest (4h drivers)", snap.index[-1], f"{snap['4h drivers'].iloc[-1]:+.1f} bp")
         k3.metric("Strongest (24h price)", snap["24h price"].idxmax(), f"{snap['24h price'].max():+.0f} bp")
+        # ---- next-4h guess (weak tilt) with confidence
+        n4 = n4_model()
+        fc = SN.next4h_forecast(n4, si_live)
+        st.session_state["n4_fc"] = fc
+        rank = fc.rank(ascending=False).astype(int)
+        snap["next 4h guess"] = [f"#{rank[c]}" for c in snap.index]
+        cb = SN.confidence(fc.max() - fc.min(), n4.meta["spread_edges"])
+        lab = SN.CONF_LABELS[cb]
+        bt = n4.meta["backtest_strongest_vs_weakest"][lab]
+        jr = n4_journal()
+        live_txt = ""
+        if jr and jr.get("strongest_vs_weakest", {}).get(lab, {}).get("n", 0) >= 20:
+            lv = jr["strongest_vs_weakest"][lab]
+            live_txt = f" · live so far {lv['right']:.0%} of {lv['n']}"
+        order = " > ".join(fc.sort_values(ascending=False).index)
+        st.markdown(f"**Next 4h guess (weak tilt, not a signal):** {order}  \n"
+                    f"Confidence **{lab}**: in this confidence band the first-ranked currency beat the last-ranked one "
+                    f"**{bt['right']:.1%}** of the time in 2015–2026 ({bt['right_2025_26']:.1%} in 2025–26){live_txt}. "
+                    "Coin flip = 50%.")
         num = ["1h price", "1h drivers", "4h price", "4h drivers", "24h price"]
-        show = snap[num + ["why (4h)", "why (1h)", "next 4h event"] + [f"daily {f}" for f in ("CB", "2Y", "INF", "GRO", "POS")]]
+        show = snap[num + ["next 4h guess", "why (4h)", "why (1h)", "next 4h event"] + [f"daily {f}" for f in ("CB", "2Y", "INF", "GRO", "POS")]]
         st.dataframe(show.style.map(lambda v: _heat_bp(v), subset=num).format(
             {**{c: "{:+.1f}" for c in num}, **{f"daily {f}": "{:+.1f}" for f in ("CB", "2Y", "INF", "GRO", "POS")}},
             na_rep="—"), width="stretch")
@@ -486,6 +516,19 @@ if not len(h1c):
     st.info("No H1 candles for this pair yet.")
 else:
     t1, t2, t3 = st.tabs(["Price over time", "Each day by hour", "When it moves (weekday × hour)"])
+    fc = st.session_state.get("n4_fc")
+    if fc is not None and all(c in fc.index for c in cpair.split("/")):
+        n4 = n4_model()
+        gap = SN.pair_tilt(fc, cpair)
+        lab = SN.CONF_LABELS[SN.confidence(gap, n4.meta["pair_gap_edges"])]
+        bt = n4.meta["backtest_pair_level"][lab]
+        jr = n4_journal()
+        lv = (jr or {}).get("pair_level", {}).get(lab, {})
+        live_txt = f", live so far {lv['right']:.0%} of {lv['n']}" if lv.get("n", 0) >= 50 else ""
+        st.info(f"Next 4h tilt for {cpair}: **{'up' if gap > 0 else 'down'}** ({cpair.split('/')[0]} "
+                f"{'gains' if gap > 0 else 'loses'} vs {cpair.split('/')[1]}) · confidence **{lab}** — right "
+                f"{bt['right']:.1%} of the time in backtests ({bt['right_2025_26']:.1%} in 2025–26{live_txt}). "
+                "Coin flip = 50%; after trading costs this has never made money. Context only.")
     with t1:
         st.plotly_chart(PC.candles(h1c, cpair, cdays), width="stretch")
         st.caption("H1 candles (Capital.com mid), Berlin time; dotted lines = start of each day.")

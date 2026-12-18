@@ -278,3 +278,31 @@ def snapshot(model1: TreeModel, model4: TreeModel, si: pd.DataFrame, D: pd.DataF
         rows[c]["24h price"] = si[c].iloc[-1] - si[c].iloc[-25] if len(si) > 24 else np.nan
     t = pd.DataFrame(rows).T
     return t.sort_values("4h drivers", ascending=False)
+
+
+# ------------------------------------------------------------------ next-4h forecast (weak tilt, with confidence)
+NEXT4_FEATURES = ["m1", "m2", "m4", "m8", "m24", "m120", "hour", "wday"]
+CONF_LABELS = ["very low", "low", "medium", "high", "very high"]
+
+
+def clean_features(si: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Each currency's own strength change over the last 1/2/4/8/24/120 hours (bp) — the only next-4h inputs."""
+    return {f"m{k}": si - si.shift(k) for k in (1, 2, 4, 8, 24, 120)}
+
+
+def next4h_forecast(model: TreeModel, si: pd.DataFrame) -> pd.Series:
+    """Forecast score per currency for the next 4 hours, made at the close of the last bar in si (bp scale)."""
+    X = long_frame(clean_features(si), si.index)
+    X = X[X.t == len(si.index) - 1].sort_values("ci")
+    return pd.Series(model.predict(X), index=CCY)
+
+
+def confidence(gap: float, edges: list[float]) -> int:
+    """0..4 bucket from the size of a forecast gap, using the frozen quintile edges stored with the model."""
+    return int(np.searchsorted(np.asarray(edges, dtype=float), abs(gap)))
+
+
+def pair_tilt(fc: pd.Series, pair: str) -> float:
+    """Forecast gap for a pair 'BASE/QUOTE': > 0 = base expected to gain vs quote over the next 4h."""
+    b, q = pair.split("/")
+    return float(fc[b] - fc[q])
