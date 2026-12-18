@@ -1,0 +1,85 @@
+A. COST HURDLE (DEV 2013-20): typical move vs Capital.com round-trip cost
+     median_move_pips  std_move_pips  cost_pips  cost_%_of_std  breakeven_IC
+h                                                                           
+1               5.242         13.955        1.8         12.910         0.118
+4              10.925         27.482        1.8          6.609         0.061
+24             33.454         68.550        1.8          2.624         0.024
+120            81.300        150.589        1.8          1.195         0.011
+
+B. DIRECTION: Spearman IC of past-price features vs forward return (mean over 48 pair-years)
+h                   1       4       24      120
+feature                                        
+pos_in_5d_range -0.0189 -0.0203 -0.0211 -0.0360
+ret_120h        -0.0107 -0.0157 -0.0264 -0.0542
+ret_1500h(~3m)  -0.0100 -0.0187 -0.0476 -0.0987
+ret_1h          -0.0460 -0.0328 -0.0095  0.0223
+ret_24h         -0.0168 -0.0135 -0.0262 -0.0252
+ret_480h(20d)   -0.0091 -0.0151 -0.0406 -0.1017
+ret_4h          -0.0379 -0.0262 -0.0114  0.0188
+z_vs_20d_mean   -0.0123 -0.0182 -0.0334 -0.0823
+t-stats:
+h                 1    4    24   120
+feature                             
+pos_in_5d_range  -7.8 -4.9 -2.5 -2.1
+ret_120h         -6.6 -4.7 -3.9 -3.0
+ret_1500h(~3m)   -5.3 -5.3 -6.5 -5.3
+ret_1h          -16.8 -7.2 -0.9  1.1
+ret_24h          -6.6 -3.4 -2.7 -1.3
+ret_480h(20d)    -5.9 -4.9 -5.6 -5.7
+ret_4h          -14.5 -5.4 -1.3  1.0
+z_vs_20d_mean    -7.9 -5.7 -6.0 -4.9
+
+C. DIRECTION: IC of past 24h driver change vs forward pair return (h=4,24,120)
+(signed IC pooled over pairs can cancel; per-pair absolute IC below)
+             driver   h   pair     IC  same_sign_years  n_years  absIC
+   deuidxeur_chg24h 120 usdjpy -0.107            0.857        7  0.107
+   gbridxgbp_chg24h 120 eurchf -0.095            0.714        7  0.095
+   gbridxgbp_chg24h 120 euraud -0.094            0.714        7  0.094
+usa500idxusd_chg24h 120 eurchf -0.091            0.714        7  0.091
+      xauusd_chg24h 120 eurchf -0.089            0.875        8  0.089
+coppercmdusd_chg24h 120 usdjpy -0.086            0.857        7  0.086
+coppercmdusd_chg24h 120 usdchf -0.074            0.714        7  0.074
+usa500idxusd_chg24h  24 usdjpy -0.073            0.857        7  0.073
+      xauusd_chg24h 120 euraud -0.071            0.625        8  0.071
+coppercmdusd_chg24h 120 eurusd  0.068            0.714        7  0.068
+coppercmdusd_chg24h 120 eurchf -0.068            0.857        7  0.068
+   deuidxeur_chg24h 120 eurchf -0.062            0.714        7  0.062
+share of driver x pair x horizon cells with |IC| >= 0.05: 11.8% of 144
+
+C'. SAME-WINDOW (describe) |IC| — drivers vs pair move in the same 4h: top 8
+      driver   pair  IC_same_window
+   jpnidxjpy usdjpy           0.513
+      xauusd usdjpy          -0.381
+      xauusd usdchf          -0.352
+      xauusd eurusd           0.338
+   deuidxeur usdjpy           0.288
+usa500idxusd usdjpy           0.264
+   gbridxgbp usdjpy           0.256
+usa500idxusd euraud          -0.255
+
+D. SIZE OF MOVE: IC of past realised vol vs future |return|
+h          1      4      24     120
+feature                            
+rv_120h  0.183  0.176  0.145  0.043
+rv_24h   0.190  0.172  0.123  0.069
+hour-of-day |move| vs average (Berlin): 0h 0.63, 1h 0.74, 2h 0.89, 3h 0.84, 4h 0.7, 5h 0.6, 6h 0.6, 7h 0.76, 8h 1.18, 9h 1.45, 10h 1.35, 11h 1.14, 12h 1.1, 13h 1.13, 14h 1.53, 15h 1.47, 16h 1.72, 17h 1.23, 18h 1.0, 19h 0.95, 20h 0.93, 21h 0.75, 22h 0.63, 23h 0.69
+
+E. REGIMES: 24h-momentum IC at h=24 by year (does trend/mean-reversion flip?)
+year     2013   2014   2015   2016   2017   2018   2019   2020
+pair                                                          
+euraud  0.043 -0.068 -0.060 -0.135  0.057  0.042 -0.102  0.011
+eurchf -0.077  0.028 -0.141 -0.052 -0.024 -0.023  0.023 -0.142
+eurusd -0.154 -0.112  0.002 -0.066 -0.010  0.037  0.135  0.073
+gbpusd -0.067 -0.060 -0.007  0.074 -0.123 -0.023 -0.041 -0.027
+usdchf -0.070 -0.084 -0.003  0.012 -0.065 -0.003 -0.014  0.051
+usdjpy  0.027  0.041 -0.109  0.008 -0.029 -0.066 -0.045  0.076
+
+F. CALENDAR DRIFT: mean 24h return by weekday (bp), pooled
+      eurusd  gbpusd  usdjpy  usdchf  eurchf  euraud
+time                                                
+0       3.83    0.01   -0.23    1.84    5.71   -1.06
+1      -0.29   -0.00    1.04    1.65    1.42   -3.81
+2      -0.65    3.89    0.71    0.51   -0.21    4.75
+3      -0.59    0.96    3.22   -5.30   -5.90    1.22
+4      -2.17   -7.51   -1.32   -1.22   -3.17    2.27
+6      -2.00   -1.53    0.74    1.73   -0.52    1.95
