@@ -46,9 +46,34 @@ def append(df: pd.DataFrame, out_dir: Path, now: pd.Timestamp) -> Path:
     return f
 
 
+def _from_toml(text: str) -> dict[str, str]:
+    """The app's Streamlit secrets block pasted as-is: [capital] api_key = "..." identifier = "..." ..."""
+    import tomllib
+    try:
+        d = tomllib.loads(text)
+    except Exception:
+        return {}
+    c = d.get("capital", d)
+    if isinstance(c, dict) and "api_key" not in c and isinstance(c.get("com"), dict):
+        c = c["com"]
+    if not isinstance(c, dict) or not all(c.get(k) for k in ("api_key", "identifier", "password")):
+        return {}
+    out = {"CAPITAL_API_KEY": str(c["api_key"]), "CAPITAL_IDENTIFIER": str(c["identifier"]),
+           "CAPITAL_PASSWORD": str(c["password"])}
+    if c.get("demo", True) is False or str(c.get("demo", "")).lower() == "false":
+        out["CAPITAL_DEMO"] = "false"
+    if c.get("encrypted") is True or str(c.get("encrypted", "")).lower() == "true":
+        out["CAPITAL_ENCRYPTED"] = "true"
+    return out
+
+
 def from_one_secret(text: str) -> dict[str, str]:
-    """CAPITAL_ALL: key, email, password on separate lines; optional 4th line 'live' (default demo)."""
-    ls = [x.strip() for x in (text or "").splitlines() if x.strip()]
+    """SENTIMENT secret: either the app's Streamlit [capital] block pasted as-is, or three lines
+    key / login email / API-key password, then optional lines "live", "encrypted"."""
+    if "=" in (text or "") and "api_key" in text:
+        return _from_toml(text)
+    unq = lambda x: x[1:-1] if len(x) > 1 and x[0] == x[-1] and x[0] in "\"'" else x  # noqa: E731
+    ls = [unq(x.strip()) for x in (text or "").splitlines() if x.strip()]
     if len(ls) < 3:
         return {}
     out = {"CAPITAL_API_KEY": ls[0], "CAPITAL_IDENTIFIER": ls[1], "CAPITAL_PASSWORD": ls[2]}
@@ -66,7 +91,8 @@ def main():
         for k in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD", "CAPITAL_DEMO", "CAPITAL_ENCRYPTED"):
             os.environ.pop(k, None)
         os.environ.update(one)
-        print("Using the SENTIMENT secret" + (" (live server)" if one.get("CAPITAL_DEMO") == "false" else " (demo server)")
+        print(f"Using the SENTIMENT secret (key length {len(one['CAPITAL_API_KEY'])}, email has @: "
+              f"{'@' in one['CAPITAL_IDENTIFIER']})" + (" (live server)" if one.get("CAPITAL_DEMO") == "false" else " (demo server)")
               + (" with encrypted login" if one.get("CAPITAL_ENCRYPTED") else ""))
     need = ["CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD"]
     if not all(os.environ.get(k) for k in need):

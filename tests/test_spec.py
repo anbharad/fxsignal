@@ -261,6 +261,11 @@ def test_sentiment_log_append(tmp_path, monkeypatch):
                                                              "CAPITAL_PASSWORD": "p", "CAPITAL_DEMO": "false",
                                                              "CAPITAL_ENCRYPTED": "true"}
     assert m.from_one_secret("only one line") == {}
+    toml = '[capital]\napi_key = "AbC123"\nidentifier = "me@x.com"\npassword = "pw"\ndemo = false\nencrypted = true\n'
+    assert m.from_one_secret(toml) == {"CAPITAL_API_KEY": "AbC123", "CAPITAL_IDENTIFIER": "me@x.com",
+                                       "CAPITAL_PASSWORD": "pw", "CAPITAL_DEMO": "false", "CAPITAL_ENCRYPTED": "true"}
+    assert m.from_one_secret('[capital.com]\napi_key = "k"\nidentifier = "e"\npassword = "p"')["CAPITAL_API_KEY"] == "k"
+    assert m.from_one_secret('"k"\n"e"\n"p"')["CAPITAL_API_KEY"] == "k"
     for k in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD", "CAPITAL_ALL"):
         monkeypatch.delenv(k, raising=False)
     m.main()                                          # no secrets -> logs nothing, no error
