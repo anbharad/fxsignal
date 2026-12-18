@@ -257,6 +257,9 @@ def test_sentiment_log_append(tmp_path, monkeypatch):
     assert m.from_one_secret("k1\n me@x.com \n\npw\n") == {"CAPITAL_API_KEY": "k1", "CAPITAL_IDENTIFIER": "me@x.com",
                                                           "CAPITAL_PASSWORD": "pw"}
     assert m.from_one_secret("k1\nme@x.com\npw\nlive")["CAPITAL_DEMO"] == "false"
+    assert m.from_one_secret("k\ne\np\nencrypted\nLIVE") == {"CAPITAL_API_KEY": "k", "CAPITAL_IDENTIFIER": "e",
+                                                             "CAPITAL_PASSWORD": "p", "CAPITAL_DEMO": "false",
+                                                             "CAPITAL_ENCRYPTED": "true"}
     assert m.from_one_secret("only one line") == {}
     for k in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD", "CAPITAL_ALL"):
         monkeypatch.delenv(k, raising=False)

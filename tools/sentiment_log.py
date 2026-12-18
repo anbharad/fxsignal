@@ -6,7 +6,8 @@ months of our own log. Columns: ts_utc (run time, minute), epic, long_pct (share
 
 usage: python tools/sentiment_log.py <out_dir>
 env:   CAPITAL_API_KEY, CAPITAL_IDENTIFIER, CAPITAL_PASSWORD, CAPITAL_DEMO ("true"/"false", default true)
-       or CAPITAL_ALL = three lines: API key / login email / API-key password (optional 4th line "live")
+       CAPITAL_ENCRYPTED ("true" if the app's secrets say encrypted = true)
+       or CAPITAL_ALL = three lines: API key / login email / API-key password, then optional lines "live", "encrypted"
 """
 from __future__ import annotations
 
@@ -51,8 +52,11 @@ def from_one_secret(text: str) -> dict[str, str]:
     if len(ls) < 3:
         return {}
     out = {"CAPITAL_API_KEY": ls[0], "CAPITAL_IDENTIFIER": ls[1], "CAPITAL_PASSWORD": ls[2]}
-    if len(ls) > 3 and ls[3].lower() == "live":
+    extra = {x.lower() for x in ls[3:]}
+    if "live" in extra:
         out["CAPITAL_DEMO"] = "false"
+    if "encrypted" in extra:
+        out["CAPITAL_ENCRYPTED"] = "true"
     return out
 
 
@@ -69,7 +73,7 @@ def main():
                        os.environ["CAPITAL_PASSWORD"].rstrip("\r\n"),
                        demo=os.environ.get("CAPITAL_DEMO", "true").lower() != "false")
     try:
-        cl.login()
+        cl.login(encrypted=os.environ.get("CAPITAL_ENCRYPTED", "").lower() == "true")
     except Exception as e:
         server = "DEMO" if cl.base.startswith("https://demo") else "LIVE"
         print(f"Login to the {server} server failed: {e}")
