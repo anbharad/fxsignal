@@ -1,4 +1,7 @@
-"""v11.1 LS-FVG signal app — on-demand, paper signals only. Run: streamlit run app.py"""
+"""FX Currency Strength Monitor — currency strength, fundamentals, events and price charts (display only, never trades).
+
+Run: streamlit run app.py. The v11.1 LS-FVG trading engine (fxsignal/signal.py etc.) stays in the repo but is no
+longer shown: its research failed (see reports/FINAL_forex_research_report.md)."""
 from __future__ import annotations
 
 import json
@@ -9,14 +12,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from fxsignal.inputs import load_account, load_events, load_holidays, load_macro
-from fxsignal.macro import CurrencyInputs, Obs
+from fxsignal.inputs import load_events, load_holidays
+from fxsignal.macro import CurrencyInputs, Obs, score_currency, vix_regime
 from fxsignal.params import P
-from fxsignal.risk import Account, OpenPosition
-from fxsignal.signal import MacroInputs, evaluate, inspect
+from fxsignal.signal import MacroInputs
 from fxsignal.timeutil import BERLIN, berlin_dt
 
-st.set_page_config(page_title="v11.1 Signals", layout="wide")
+st.set_page_config(page_title="FX Currency Strength Monitor", layout="wide")
 DATA = Path(__file__).parent / "data"
 def cap_secrets():
     """[capital] section; a [capital.com] header is TOML for capital -> com, so accept that too."""
@@ -39,37 +41,13 @@ try:
 except Exception as e:  # no secrets file, or invalid TOML
     LIVE_WHY = f"Secrets not readable: {type(e).__name__}. Check App settings → Secrets (TOML format)."
 
-st.title("v11.1 LS-FVG — manual signals")
+st.title("FX Currency Strength Monitor")
 import fxsignal as _fx
-st.caption(f"App {_fx.__version__} · P-set {P['parameter_set']} · hash {P['_hash']} · **PAPER MODE** · this app never places orders")
+st.caption(f"App {_fx.__version__} · display only — prices from Capital.com (read-only), fundamentals from official "
+           "sources · **this app never places orders**")
 
-# ------------------------------------------------------------------ sidebar: account (Gate 0 inputs)
+# ------------------------------------------------------------------ sidebar
 with st.sidebar:
-    st.header("Account")
-    acc0 = load_account(DATA / "account.json")
-    bal = st.number_input("Balance (EUR)", value=float(acc0.balance), step=50.0)
-    eq = st.number_input("Equity (EUR)", value=float(acc0.equity), step=50.0)
-    eqh = st.number_input("Equity high (EUR)", value=float(acc0.equity_high), step=50.0)
-    sde = st.number_input("Start-of-day equity", value=float(acc0.start_day_equity), step=50.0)
-    swe = st.number_input("Start-of-week equity", value=float(acc0.start_week_equity), step=50.0)
-    rtd = st.number_input("Realized P&L today (%)", value=float(acc0.realized_today_pct), step=0.05, format="%.2f")
-    rwk = st.number_input("Realized P&L this week (%)", value=float(acc0.realized_week_pct), step=0.05, format="%.2f")
-    lt = st.number_input("Losses today", value=int(acc0.losses_today), min_value=0, step=1)
-    tt = st.number_input("Trades today", value=int(acc0.trades_today), min_value=0, step=1)
-    red = st.checkbox("Drawdown-reduced regime active (from journal)", value=acc0.dd_reduced_active)
-    pos_txt = st.text_area("Open positions (pair,dir,risk%) one per line", value="",
-                           help="e.g. GBP/USD,1,0.5  (dir 1 = long, -1 = short)")
-    positions = []
-    for line in pos_txt.strip().splitlines():
-        try:
-            p, dr, r = [x.strip() for x in line.split(",")]
-            positions.append(OpenPosition(p, int(dr), float(r)))
-        except ValueError:
-            st.warning(f"Ignored line: {line}")
-    account = Account(balance=bal, equity=eq, equity_high=eqh, start_day_equity=sde, start_week_equity=swe,
-                      realized_today_pct=rtd, realized_week_pct=rwk, losses_today=int(lt), trades_today=int(tt),
-                      open_positions=positions, dd_reduced_active=red)
-    st.divider()
     st.write("Mode:", "🟢 **LIVE data (Capital.com)**" if LIVE else "🧪 **DEMO data** (synthetic day)")
     if not LIVE:
         st.caption(f"Why demo: {LIVE_WHY}")
@@ -209,20 +187,21 @@ else:
                             options=[f"{h:02d}:{m:02d}" for h in range(7, 18) for m in range(0, 60, 5)], value="15:00")
     now = berlin_dt(pd.Timestamp("2026-02-10").date(), hhmm) + pd.Timedelta(seconds=30)
 
-st.write(f"Evaluation time: **{now.tz_convert(BERLIN):%a %d %b %Y %H:%M:%S} Berlin**")
+st.write(f"Data as of: **{now.tz_convert(BERLIN):%a %d %b %Y %H:%M} Berlin**")
 if now.tz_convert("America/New_York").dayofweek == 5 or (now.tz_convert("America/New_York").dayofweek == 4 and now.tz_convert("America/New_York").hour >= 17) \
         or (now.tz_convert("America/New_York").dayofweek == 6 and now.tz_convert("America/New_York").hour < 17):
-    st.info("FX market is closed (Fri 17:00 – Sun 17:00 New York). Signals resume Monday; data below is from Friday.")
+    st.info("FX market is closed (Fri 17:00 – Sun 17:00 New York). Readings below are from Friday's close.")
 
 if LIVE:
-    blocked = sorted({r["ccy"] for r in mb.audit if not r["use"] and r["ccy"] != "ALL"})
-    vix_bad = any(r["ccy"] == "ALL" and not r["use"] for r in mb.audit)
-    with st.expander(f"Data quality — blocked: {', '.join(blocked) or 'none'}{' · VIX unusable (all blocked)' if vix_bad else ''}",
-                     expanded=bool(blocked) or vix_bad):
-        st.caption("Data quality only — not a score, not a signal. Scored: FRESH · DELAYED (within normal publication "
-                   "lag) · KNOWN_GAP (official gap, latest valid value used, nothing imputed). Blocked → currency DATA "
-                   "BLOCKED: STALE · MISSING · SOURCE_ERROR (site/HTTP) · SCHEMA_CHANGED (source format changed) · "
-                   "INVALID (failed unit/range/date checks). obs = period the value describes, released = when published.")
+    gaps = [f"{r['ccy']} {r['factor'].replace('F-', '')} ({r['status'].split(' ')[0].lower()})"
+            for r in mb.audit if not r["use"]]
+    with st.expander(f"Data quality — gaps: {', '.join(gaps) or 'none'}", expanded=False):
+        st.caption("A gap leaves only that factor empty; the currency is still scored from its other factors and marked "
+                   "'partial'. Used: FRESH · DELAYED (within normal publication lag) · KNOWN_GAP (official gap, latest "
+                   "valid value used, nothing imputed). Left empty: STALE (newer data should exist) · MISSING · "
+                   "SOURCE_ERROR (site/HTTP) · SCHEMA_CHANGED (source format changed) · INVALID (failed checks). "
+                   "CHF 2Y: the SNB publishes Swiss yields only monthly — no free daily source exists. "
+                   "obs = period the value describes, released = when published.")
         aud = pd.DataFrame(mb.audit)
         aud = aud.sort_values(["use", "ccy"], kind="stable")   # problems first
         cols = ["ccy", "factor", "status", "value", "obs", "released", "source", "note"]
@@ -259,90 +238,12 @@ with st.expander("Data check (candles received per pair)"):
         rows.append(r)
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
-# ------------------------------------------------------------------ evaluate
-out = evaluate(now, data, macro, events, holidays, account)
-plan = out["plan"]
-g0 = plan["gate0"]
-
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Gate 0", "PASS" if g0.passed else "BLOCKED", g0.regime)
-c2.metric("Drawdown", f"{g0.drawdown_pct:.2f}%")
-c3.metric("B_day / B_week", f"{g0.b_day:.2f}% / {g0.b_week:.2f}%")
-c4.metric("VIX regime", plan["vix_regime"] or "MISSING")
-
-COLORS = {"EXECUTABLE": "🟢", "WAIT": "🟡", "EXPIRED": "⚪", "INVALIDATED": "⚪", "REJECTED": "🔴", "MISSED": "🟠"}
-
-
-def fmt(x, nd=5):
-    return "—" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))
-
-
-def chart(pair: str, rep: dict):
-    m5 = data[pair].m5
-    day = now.tz_convert(BERLIN).normalize().tz_convert("UTC")
-    seg = m5[(m5.index >= day + pd.Timedelta(hours=6)) & (m5.index < now)]
-    if seg.empty:
-        return
-    x = seg.index.tz_convert(BERLIN)
-    fig = go.Figure(go.Candlestick(x=x, open=seg["open"], high=seg["high"], low=seg["low"], close=seg["close"], name=pair))
-    for label, key, color in [("pool", "pool_level", "#888"), ("BOS", "bos_level", "#1f77b4"), ("SL", "sl", "#d62728"),
-                              ("TP", "tp", "#2ca02c"), ("entry", "entry_ref", "#9467bd")]:
-        if rep.get(key) is not None:
-            fig.add_hline(y=rep[key], line_dash="dot", line_color=color, annotation_text=label)
-    if rep.get("fvg"):
-        fig.add_hrect(y0=rep["fvg"][0], y1=rep["fvg"][1], fillcolor="orange", opacity=0.2, line_width=0, annotation_text="FVG")
-    fig.update_layout(height=380, xaxis_rangeslider_visible=False, margin=dict(l=10, r=10, t=10, b=10))
-    st.plotly_chart(fig, width='stretch', key=f"chart-{rep['role']}-{pair}")
-
-
-def card(rep: dict):
-    status = rep.get("status", "WAIT")
-    st.subheader(f"{COLORS.get(status, '⚪')} {rep['role'].upper()}: {rep['pair']} {rep['direction']} — {status}")
-    if rep.get("diagnostic"):
-        st.info("Diagnostic run: the 06:45 daily gates were NOT applied. This is not a signal.")
-    if status == "EXECUTABLE":
-        st.success(f"Valid until {rep['valid_until'].tz_convert(BERLIN):%H:%M:%S} Berlin. "
-                   "Before any manual order: fetch your live Capital.com bid/ask and recheck R:R, stop, size, events. "
-                   "Any change → cancel.")
-    cols = st.columns(4)
-    cols[0].write(f"**Tier** {rep.get('tier')} · score {fmt(rep.get('pair_score'), 2)}")
-    cols[1].write(f"**State** {rep.get('state', '—')} · code {rep.get('code') or '—'}")
-    cols[2].write(f"**Entry** {fmt(rep.get('entry_ref'))} · grade {rep.get('entry_grade') or '—'}")
-    cols[3].write(f"**SL / TP** {fmt(rep.get('sl'))} / {fmt(rep.get('tp'))} · R:R {fmt(rep.get('rr'), 2)}")
-    st.write(f"Pool **{rep.get('pool') or '—'}** {fmt(rep.get('pool_level'))} · sweep extreme {fmt(rep.get('sweep_extreme'))} · "
-             f"BOS {fmt(rep.get('bos_level'))} · FVG {rep.get('fvg') or '—'} · objective {rep.get('objective') or '—'}")
-    if rep.get("units"):
-        st.write(f"Size **{rep['units']:.0f} units** · risk {rep.get('risk_pct')}% · stop {rep.get('stop_pips')} pips")
-    if rep.get("next_required"):
-        st.write(f"Next required: _{rep['next_required']}_")
-    chart(rep["pair"], rep)
-    with st.expander("Gate checks and state log"):
-        if rep.get("checks"):
-            st.json(rep["checks"])
-        for e in rep.get("state_log", []):
-            st.write(f"{e['time'].tz_convert(BERLIN):%H:%M} · {e.get('from')} → **{e['to']}** {e.get('code') or ''} {e.get('reason') or ''}")
-
-
-st.header("Signals")
-if not out["signals"]:
-    st.warning("No eligible primary/backup today — see the daily plan for reason codes.")
-for rep in out["signals"]:
-    card(rep)
-
-st.header("Daily plan (06:45 snapshot)")
-st.write(f"Primary: **{plan['primary'] or '—'}** · Backup: **{plan['backup'] or '—'}**")
-rows = []
-for p in plan["plans"].values():
-    rows.append({"pair": p.pair, "universe": p.universe, "dir": {1: "LONG", -1: "SHORT", 0: "—"}[p.direction],
-                 "score": p.score, "tier": p.tier, "HTF": p.htf, "fresh": p.fresh_count, "MKT": p.market,
-                 "codes": ", ".join(p.codes), "eligible": p.eligible})
-st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
-
-with st.expander("Currency scores and market strength"):
-    cs = pd.DataFrame({c: {"score": v["score"], **(v["factors"] or {}), "missing": ", ".join(v["missing"])}
-                       for c, v in plan["currency_scores"].items()}).T
-    st.dataframe(cs, width='stretch')
-    st.dataframe(plan["strength"], width='stretch')
+# ------------------------------------------------------------------ daily fundamental factors (display)
+_regime = vix_regime(macro.vix_close, macro.vix_5d_change) if macro.vix_close is not None else None
+currency_scores = {}
+for _c in ["USD", "EUR", "GBP", "JPY", "CHF", "AUD"]:
+    _s = score_currency(_c, macro.currencies.get(_c, CurrencyInputs()), _regime)
+    currency_scores[_c] = {"score": _s.score, "factors": _s.factors, "missing": _s.missing}
 
 # ------------------------------------------------------------------ currency strength now (hourly, display only)
 from fxsignal import ffcal, strength_now as SN  # noqa: E402
@@ -353,6 +254,16 @@ MODELS_DIR = Path(__file__).parent / "data" / "models"
 @st.cache_resource(show_spinner=False)
 def sn_models():
     return SN.TreeModel.load(MODELS_DIR / "strength_now_1h.json"), SN.TreeModel.load(MODELS_DIR / "strength_now_4h.json")
+
+
+@st.cache_resource(show_spinner=False)
+def n4_model():
+    return SN.TreeModel.load(MODELS_DIR / "next4h.json")
+
+
+def n4_journal():
+    p = DATA / "journal" / "next4h_summary.json"
+    return json.loads(p.read_text()) if p.exists() else None
 
 
 def _cap_client():
@@ -398,12 +309,13 @@ def _heat_bp(v):
     return f"background-color: rgba({rgb},{0.10 + 0.50 * a:.2f})"
 
 
-st.header("Currency strength now (hourly · display only, not a forecast)")
+st.header("Currency strength now + next 4h guess (hourly · display only)")
 st.caption("Who is strong in the hour / 4 hours that just closed, and why. **Price** = measured strength change vs the "
            "six-currency mean (bp). **Drivers** = the move the market drivers explain (own bonds, own stock index vs "
            "others, risk mood via VIX / US 500 / gold, copper+oil for AUD, dollar index for USD). Tested: the 4h reading "
-           "gets ~66% of currency pairs in the right order (chance 50%); forecasting the next 1h/4h does not work "
-           "(~51%), so nothing here predicts. Never places orders.")
+           "gets ~66% of currency pairs in the right order (chance 50%). The **next 4h guess** is much weaker (~51–53%, "
+           "shown with its confidence band) and has never beaten trading costs — treat it as a slight tilt, not a "
+           "signal. Never places orders.")
 if not LIVE:
     st.info("Needs live Capital.com data (not available in demo mode).")
 else:
@@ -421,7 +333,7 @@ else:
         snap = SN.snapshot(m1, m4, si_live, D)
         cal_df, cal_status = sn_calendar(hour_now.isoformat())
         nxt = ffcal.next_event_by_ccy(cal_df, now, 4)
-        fac = {c: (plan["currency_scores"].get(c) or {}).get("factors") or {} for c in SN.CCY}
+        fac = {c: (currency_scores.get(c) or {}).get("factors") or {} for c in SN.CCY}
         snap["next 4h event"] = [nxt.get(c, "") for c in snap.index]
         for f in ("CB", "2Y", "INF", "GRO", "POS"):
             snap[f"daily {f}"] = [fac[c].get(f) for c in snap.index]
@@ -432,8 +344,27 @@ else:
         k1.metric("Strongest (4h drivers)", snap.index[0], f"{snap['4h drivers'].iloc[0]:+.1f} bp")
         k2.metric("Weakest (4h drivers)", snap.index[-1], f"{snap['4h drivers'].iloc[-1]:+.1f} bp")
         k3.metric("Strongest (24h price)", snap["24h price"].idxmax(), f"{snap['24h price'].max():+.0f} bp")
+        # ---- next-4h guess (weak tilt) with confidence
+        n4 = n4_model()
+        fc = SN.next4h_forecast(n4, si_live)
+        st.session_state["n4_fc"] = fc
+        rank = fc.rank(ascending=False).astype(int)
+        snap["next 4h guess"] = [f"#{rank[c]}" for c in snap.index]
+        cb = SN.confidence(fc.max() - fc.min(), n4.meta["spread_edges"])
+        lab = SN.CONF_LABELS[cb]
+        bt = n4.meta["backtest_strongest_vs_weakest"][lab]
+        jr = n4_journal()
+        live_txt = ""
+        if jr and jr.get("strongest_vs_weakest", {}).get(lab, {}).get("n", 0) >= 20:
+            lv = jr["strongest_vs_weakest"][lab]
+            live_txt = f" · live so far {lv['right']:.0%} of {lv['n']}"
+        order = " > ".join(fc.sort_values(ascending=False).index)
+        st.markdown(f"**Next 4h guess (weak tilt, not a signal):** {order}  \n"
+                    f"Confidence **{lab}**: in this confidence band the first-ranked currency beat the last-ranked one "
+                    f"**{bt['right']:.1%}** of the time in 2015–2026 ({bt['right_2025_26']:.1%} in 2025–26){live_txt}. "
+                    "Coin flip = 50%.")
         num = ["1h price", "1h drivers", "4h price", "4h drivers", "24h price"]
-        show = snap[num + ["why (4h)", "why (1h)", "next 4h event"] + [f"daily {f}" for f in ("CB", "2Y", "INF", "GRO", "POS")]]
+        show = snap[num + ["next 4h guess", "why (4h)", "why (1h)", "next 4h event"] + [f"daily {f}" for f in ("CB", "2Y", "INF", "GRO", "POS")]]
         st.dataframe(show.style.map(lambda v: _heat_bp(v), subset=num).format(
             {**{c: "{:+.1f}" for c in num}, **{f"daily {f}": "{:+.1f}" for f in ("CB", "2Y", "INF", "GRO", "POS")}},
             na_rep="—"), width="stretch")
@@ -486,6 +417,19 @@ if not len(h1c):
     st.info("No H1 candles for this pair yet.")
 else:
     t1, t2, t3 = st.tabs(["Price over time", "Each day by hour", "When it moves (weekday × hour)"])
+    fc = st.session_state.get("n4_fc")
+    if fc is not None and all(c in fc.index for c in cpair.split("/")):
+        n4 = n4_model()
+        gap = SN.pair_tilt(fc, cpair)
+        lab = SN.CONF_LABELS[SN.confidence(gap, n4.meta["pair_gap_edges"])]
+        bt = n4.meta["backtest_pair_level"][lab]
+        jr = n4_journal()
+        lv = (jr or {}).get("pair_level", {}).get(lab, {})
+        live_txt = f", live so far {lv['right']:.0%} of {lv['n']}" if lv.get("n", 0) >= 50 else ""
+        st.info(f"Next 4h tilt for {cpair}: **{'up' if gap > 0 else 'down'}** ({cpair.split('/')[0]} "
+                f"{'gains' if gap > 0 else 'loses'} vs {cpair.split('/')[1]}) · confidence **{lab}** — right "
+                f"{bt['right']:.1%} of the time in backtests ({bt['right_2025_26']:.1%} in 2025–26{live_txt}). "
+                "Coin flip = 50%; after trading costs this has never made money. Context only.")
     with t1:
         st.plotly_chart(PC.candles(h1c, cpair, cdays), width="stretch")
         st.caption("H1 candles (Capital.com mid), Berlin time; dotted lines = start of each day.")
@@ -532,11 +476,11 @@ else:
     mc2.dataframe(pd.DataFrame({"weight": {k: f"{v:.0%}" for k, v in weights.items()}}).T, hide_index=True)
 
 price = INTEL.price_strength(data)
-tbl = INTEL.score_table(plan["currency_scores"], price, weights)
+tbl = INTEL.score_table(currency_scores, price, weights, allow_partial=True)
 tbl["Divergence"] = [INTEL.divergence(f, m) for f, m in zip(tbl["Fundamental"], tbl["Market"])]
 if tbl.attrs.get("structural_gaps"):
     st.caption(f"Not available for any currency, weight removed and renormalised: {', '.join(tbl.attrs['structural_gaps'])}.")
-ok = tbl[tbl["status"] == "ok"].dropna(subset=["Combined"])
+ok = tbl.dropna(subset=["Combined"])
 k1, k2, k3, k4 = st.columns(4)
 if len(ok) >= 2:
     top, bot = ok["Combined"].idxmax(), ok["Combined"].idxmin()
@@ -544,9 +488,10 @@ if len(ok) >= 2:
     k2.metric("Weakest", bot, f"{ok.loc[bot, 'Combined']:+.2f}")
     k3.metric("Max differential", f"{ok.loc[top, 'Combined'] - ok.loc[bot, 'Combined']:.2f}")
     k4.metric("Research pair (not a signal)", f"{top}/{bot}")
-blk = tbl.index[tbl["status"] == "BLOCKED"].tolist()
-if blk:
-    st.caption(f"Combined score BLOCKED (missing inputs, no neutral fill): {', '.join(blk)} — market strength still shown.")
+part = [f"{c}: {tbl.loc[c, 'status'][9:-1]}" for c in tbl.index if str(tbl.loc[c, "status"]).startswith("partial")]
+if part:
+    st.caption("Partial scores (missing factors left out, weights re-scaled for that currency, nothing filled in): "
+               + " · ".join(part) + ".")
 
 show = tbl[["Fundamental", "Market", "Sentiment", "Combined", "status", "Divergence"]].sort_values("Combined", ascending=False, na_position="last")
 st.dataframe(show.style.map(_heat, subset=["Fundamental", "Market", "Sentiment", "Combined"]).format(
@@ -578,16 +523,23 @@ with tcc:
     tc = INTEL.technical_context(data)
     st.dataframe(tc, hide_index=True, width="stretch",
                  column_config={"20d range position": st.column_config.ProgressColumn(min_value=0.0, max_value=1.0, format="%.0f%%")})
-st.subheader("Economic event calendar (next 7 days)")
-upcoming = [e for e in events if now <= e.time_utc <= now + pd.Timedelta(days=7)]
-if not events:
-    st.info("No events loaded — data/events.csv is empty. Add Tier-1 events (currency, kind, time_utc) to show them here.")
-elif not upcoming:
-    st.caption("No Tier-1 events in the next 7 days in data/events.csv.")
-else:
-    st.dataframe(pd.DataFrame([{"currency": e.currency, "kind": e.kind,
-                                "time (Berlin)": e.time_utc.tz_convert(BERLIN).strftime("%a %d %b %H:%M")} for e in upcoming]),
+st.subheader("Economic calendar (rest of this week)")
+_cal, _cal_status = sn_calendar(now.floor("h").isoformat()) if LIVE else (pd.DataFrame(), "demo mode")
+if _cal_status == "FRESH" and len(_cal):
+    _imp = st.multiselect("Impact", ["High", "Medium", "Low"], default=["High", "Medium"], key="cal_imp")
+    _wk = _cal[(_cal.time_utc >= now - pd.Timedelta(hours=2)) & _cal.impact.isin(_imp)]
+    st.dataframe(pd.DataFrame({"time (Berlin)": _wk.time_utc.dt.tz_convert(BERLIN).dt.strftime("%a %d %b %H:%M"),
+                               "ccy": _wk.currency, "impact": _wk.impact, "event": _wk.event,
+                               "forecast": _wk.forecast, "previous": _wk.previous}),
                  hide_index=True, width="stretch")
+    st.caption("Forex Factory weekly feed (schedule, forecast, previous; actual values are not in the free feed).")
+else:
+    _up = [e for e in events if now <= e.time_utc <= now + pd.Timedelta(days=7)]
+    st.caption(f"Forex Factory feed: {_cal_status}. Showing data/events.csv instead.")
+    if _up:
+        st.dataframe(pd.DataFrame([{"currency": e.currency, "kind": e.kind,
+                                    "time (Berlin)": e.time_utc.tz_convert(BERLIN).strftime("%a %d %b %H:%M")} for e in _up]),
+                     hide_index=True, width="stretch")
 
 st.subheader("Forward prediction journal (frozen M01 / M02 / M03)")
 _jp = Path(__file__).parent / "data" / "journal" / "v10r_summary.json"
@@ -613,10 +565,3 @@ st.caption(INTEL.power_note() + " Until then the journal is evidence-gathering, 
 snap = INTEL.snapshot(tbl, model, now)
 st.download_button("Download today's snapshot (for the forward prediction log)", snap.to_csv(index=False).encode(),
                    file_name=f"v10r_snapshot_{now.tz_convert('UTC'):%Y%m%d_%H%M}.csv", mime="text/csv")
-
-st.header("Inspect any pair (diagnostic)")
-ic1, ic2, ic3 = st.columns(3)
-ipair = ic1.selectbox("Pair", list(P["universe_execute"]))
-idir = ic2.radio("Direction", ["LONG", "SHORT"], horizontal=True)
-if ic3.button("Run engine"):
-    card(inspect(ipair, 1 if idir == "LONG" else -1, now, data, account, events))

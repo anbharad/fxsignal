@@ -74,3 +74,15 @@ def test_journal_horizon_skips_weekends():
     assert j.horizon_time(fri, 5) == pd.Timestamp("2026-12-18 05:50", tz="UTC")
     assert j.horizon_time(fri, None) == fri + pd.Timedelta(hours=4)
     assert set(j.FROZEN) == {"M01_original", "M02_hybrid", "M03_price"}
+
+
+def test_partial_mode_scores_from_available_factors_and_names_gaps():
+    cs = _scores(chf_missing_2y=True, gro_all_missing=False)
+    price = I.price_strength(_data(jpy_up=False))
+    w = {"CB": 0.25, "2Y": 0.25, "INF": 0.15, "GRO": 0.15, "RSK": 0.10, "POS": 0.10}
+    strict = I.score_table(cs, price, w)
+    part = I.score_table(cs, price, w, allow_partial=True)
+    assert strict.loc["CHF", "status"] == "BLOCKED" and np.isnan(strict.loc["CHF", "Combined"])
+    assert part.loc["CHF", "status"] == "partial (no 2Y)" and not np.isnan(part.loc["CHF", "Combined"])
+    assert part.loc["USD", "status"] == "ok"
+    assert np.isclose(part.loc["USD", "Combined"], strict.loc["USD", "Combined"])   # full currencies unchanged

@@ -73,7 +73,7 @@ def price_strength(data: dict) -> pd.DataFrame:
     return out
 
 
-def score_table(currency_scores: dict, price: pd.DataFrame, weights: dict) -> pd.DataFrame:
+def score_table(currency_scores: dict, price: pd.DataFrame, weights: dict, allow_partial: bool = False) -> pd.DataFrame:
     """Factor table + pillar scores + combined score.
 
     - A factor missing for EVERY currency (e.g. GRO without PMI) is a structural gap: its weight is removed and the
@@ -103,8 +103,19 @@ def score_table(currency_scores: dict, price: pd.DataFrame, weights: dict) -> pd
     tot = sum(eff.values()) or 1.0
     comb = sum(t[k] * (w / tot) for k, w in eff.items()) if eff else pd.Series(np.nan, index=t.index)
     blocked = t[list(eff)].isna().any(axis=1) if eff else pd.Series(True, index=t.index)
-    t["Combined"] = comb.where(~blocked)
-    t["status"] = np.where(blocked, "BLOCKED", "ok")
+    if allow_partial and eff:
+        # display mode: score each currency from the factors it has, weights renormalised per currency, and say
+        # which are missing. The frozen journal (tools/v10r_journal.py) keeps allow_partial=False.
+        num = sum(t[k].fillna(0.0) * w for k, w in eff.items())
+        den = sum(t[k].notna() * w for k, w in eff.items())
+        part = (num / den.replace(0, np.nan))
+        t["Combined"] = part
+        miss = [", ".join(k for k in eff if pd.isna(t.loc[c, k])) for c in t.index]
+        t["status"] = ["ok" if not m else f"partial (no {m})" for m in miss]
+        t.loc[den == 0, "status"] = "no data"
+    else:
+        t["Combined"] = comb.where(~blocked)
+        t["status"] = np.where(blocked, "BLOCKED", "ok")
     t.attrs["structural_gaps"] = structural
     return t
 
