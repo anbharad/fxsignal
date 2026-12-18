@@ -21,6 +21,8 @@ ALLOWED = {
     ("GET", "/api/v1/markets"),
     ("GET", "/api/v1/ping"),
     ("GET", "/api/v1/session/encryptionKey"),
+    ("GET", "/api/v1/clientsentiment"),
+    ("GET", "/api/v1/clientsentiment/"),   # prefix
 }
 RES = {"M5": "MINUTE_5", "M15": "MINUTE_15", "H1": "HOUR", "H4": "HOUR_4", "D1": "DAY"}
 STEP = {"M5": pd.Timedelta(minutes=5), "M15": pd.Timedelta(minutes=15), "H1": pd.Timedelta(hours=1)}
@@ -101,6 +103,26 @@ class CapitalClient:
     def quote(self, pair: str) -> tuple[float, float, pd.Timestamp]:
         snap = self.market(pair)["snapshot"]
         return float(snap["bid"]), float(snap["offer"]), pd.Timestamp.now(tz="UTC")
+
+    def client_sentiment(self, epics: list[str]) -> dict[str, float]:
+        """Share of Capital.com clients long (%) per market, max 50 markets per call."""
+        out = {}
+        for i in range(0, len(epics), 50):
+            r = self._request("GET", "/api/v1/clientsentiment", params={"marketIds": ",".join(epics[i:i + 50])}).json()
+            for x in r.get("clientSentiments", []):
+                out[x["marketId"]] = float(x["longPositionPercentage"])
+        return out
+
+    def snapshots(self, epics: list[str]) -> dict[str, tuple[float, float]]:
+        """Bid/offer snapshot per market, max 50 markets per call."""
+        out = {}
+        for i in range(0, len(epics), 50):
+            r = self._request("GET", "/api/v1/markets", params={"epics": ",".join(epics[i:i + 50])}).json()
+            for m in r.get("marketDetails", []):
+                sn, ep = m.get("snapshot", {}), m.get("instrument", {}).get("epic")
+                if ep and sn.get("bid") is not None:
+                    out[ep] = (float(sn["bid"]), float(sn["offer"]))
+        return out
 
     def candles(self, pair: str, tf: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFrame:
         """Mid OHLC plus bid_open/ask_open, indexed by candle open time UTC (snapshotTimeUTC).
