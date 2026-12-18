@@ -473,6 +473,37 @@ else:
                        f"pairs right {meta4.get('pairs_right', float('nan')):.0%}, #1 right {meta4.get('top1_right', float('nan')):.0%}.")
 
 
+# ------------------------------------------------------------------ price chart for one pair (display only)
+from fxsignal import pricechart as PC  # noqa: E402
+
+st.header("Price chart")
+pc1, pc2 = st.columns([1, 3])
+cpair = pc1.selectbox("Pair", list(data.keys()), key="pc_pair")
+cdays = pc2.slider("Days shown", 1, 20, 5, key="pc_days")
+h1c = data[cpair].h1
+h1c = h1c[h1c.index <= now.floor("h") - pd.Timedelta(hours=1)] if len(h1c) else h1c    # complete candles only
+if not len(h1c):
+    st.info("No H1 candles for this pair yet.")
+else:
+    t1, t2, t3 = st.tabs(["Price over time", "Each day by hour", "When it moves (weekday × hour)"])
+    with t1:
+        st.plotly_chart(PC.candles(h1c, cpair, cdays), width="stretch")
+        st.caption("H1 candles (Capital.com mid), Berlin time; dotted lines = start of each day.")
+    with t2:
+        fig, tbl_d = PC.daily_paths(h1c, cpair, cdays)
+        st.plotly_chart(fig, width="stretch")
+        st.dataframe(tbl_d.iloc[::-1], hide_index=True, width="stretch",
+                     column_config={**{c: st.column_config.NumberColumn(format="%.3f" if "JPY" in cpair else "%.5f")
+                                       for c in ("open", "high", "low", "close")},
+                                    "change (pips)": st.column_config.NumberColumn(format="%+.1f"),
+                                    "range (pips)": st.column_config.NumberColumn(format="%.1f")})
+        st.caption("Each line = one day (Berlin calendar day), in pips from that day's first open; latest day drawn thicker.")
+    with t3:
+        fig, ndays = PC.hour_weekday_heatmap(h1c, cpair)
+        st.plotly_chart(fig, width="stretch")
+        st.caption(f"Average size of the hourly move (|close − open|, pips) by weekday and Berlin hour, last {ndays} trading "
+                   "days. Shows when the pair usually moves (sessions, data releases) — not which way.")
+
 # ------------------------------------------------------------------ v10-R currency intelligence (display only)
 from fxsignal import intelligence as INTEL  # noqa: E402
 
