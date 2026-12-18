@@ -230,6 +230,32 @@ def test_order_endpoints_blocked():
                          ("PUT", "/api/v1/accounts/preferences")]:
         with pytest.raises(OrderEndpointBlocked):
             c._request(method, path)
+    # sentiment is read-only and allowed; writes on the same route stay blocked
+    assert c._allowed("GET", "/api/v1/clientsentiment") and c._allowed("GET", "/api/v1/clientsentiment/EURUSD")
+    for method in ("POST", "PUT", "DELETE"):
+        assert not c._allowed(method, "/api/v1/clientsentiment")
+
+
+def test_sentiment_log_append(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sentiment_log", "tools/sentiment_log.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    class Fake:
+        def client_sentiment(self, epics):
+            return {e: 61.5 for e in epics[:3]}
+
+        def snapshots(self, epics):
+            return {"EURUSD": (1.1, 1.1001)}
+    now = pd.Timestamp("2026-12-18 09:07", tz="UTC")
+    df = m.rows(Fake(), now)
+    assert list(df.epic) == m.EPICS[:3] and df.long_pct.eq(61.5).all() and df.bid.iloc[0] == 1.1
+    f = m.append(df, tmp_path, now)
+    m.append(df, tmp_path, now)                       # same hour twice -> no duplicates
+    assert len(pd.read_csv(f)) == 3 and f.name == "2026-12.csv"
+    monkeypatch.delenv("CAPITAL_API_KEY", raising=False)
+    m.main()                                          # no secrets -> logs nothing, no error
 
 
 # ------------------------------------------------------------------ daily plan / orchestrator

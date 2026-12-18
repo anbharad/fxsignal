@@ -1,0 +1,65 @@
+"""Capital.com client-sentiment logger (read-only). Runs hourly on GitHub Actions and appends one row per market to
+data/sentiment/<YYYY-MM>.csv on the data-sentiment branch.
+
+Why: positioning is information our price data lacks, and Capital.com keeps no sentiment history, so a test needs
+months of our own log. Columns: ts_utc (run time, minute), epic, long_pct (share of clients long), bid, offer.
+
+usage: python tools/sentiment_log.py <out_dir>
+env:   CAPITAL_API_KEY, CAPITAL_IDENTIFIER, CAPITAL_PASSWORD, CAPITAL_DEMO ("true"/"false", default true)
+"""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from fxsignal.connectors.capital import CapitalClient  # noqa: E402
+
+EPICS = ["EURUSD", "GBPUSD", "USDJPY", "USDCHF", "AUDUSD", "USDCAD", "NZDUSD", "EURGBP", "EURJPY", "EURCHF",
+         "EURAUD", "GBPJPY", "AUDJPY", "GBPCHF", "CHFJPY", "GOLD"]
+
+
+def rows(cl: CapitalClient, now: pd.Timestamp) -> pd.DataFrame:
+    sent = cl.client_sentiment(EPICS)
+    try:
+        snap = cl.snapshots(EPICS)
+    except Exception as e:                      # prices are a convenience; sentiment is the point
+        print(f"snapshots failed: {e}")
+        snap = {}
+    return pd.DataFrame([{"ts_utc": now.strftime("%Y-%m-%d %H:%M"), "epic": e, "long_pct": round(sent[e], 2),
+                          "bid": snap.get(e, (None, None))[0], "offer": snap.get(e, (None, None))[1]}
+                         for e in EPICS if e in sent])
+
+
+def append(df: pd.DataFrame, out_dir: Path, now: pd.Timestamp) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    f = out_dir / f"{now:%Y-%m}.csv"
+    old = pd.read_csv(f, dtype={"ts_utc": str}) if f.exists() else pd.DataFrame(columns=df.columns)
+    allr = pd.concat([old, df], ignore_index=True).drop_duplicates(["ts_utc", "epic"], keep="last")
+    allr.to_csv(f, index=False)
+    return f
+
+
+def main():
+    need = ["CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD"]
+    if not all(os.environ.get(k) for k in need):
+        print("Capital.com secrets not set; nothing logged.")
+        return
+    cl = CapitalClient(os.environ["CAPITAL_API_KEY"], os.environ["CAPITAL_IDENTIFIER"], os.environ["CAPITAL_PASSWORD"],
+                       demo=os.environ.get("CAPITAL_DEMO", "true").lower() != "false")
+    cl.login()
+    now = pd.Timestamp.now(tz="UTC").floor("min")
+    df = rows(cl, now)
+    f = append(df, Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "sentiment"), now)
+    print(f"logged {len(df)} markets at {now:%Y-%m-%d %H:%M} UTC -> {f}")
+    missing = [e for e in EPICS if e not in set(df.epic)]
+    if missing:
+        print(f"no sentiment for: {', '.join(missing)}")
+
+
+if __name__ == "__main__":
+    main()
