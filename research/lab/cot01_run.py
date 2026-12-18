@@ -34,12 +34,14 @@ for z in sorted(COT.glob("*.zip")):
         for n in zf.namelist():
             if n.lower().endswith((".txt", ".csv")):
                 fr.append(pd.read_csv(io.BytesIO(zf.read(n)), low_memory=False, dtype={"CFTC_Contract_Market_Code": str}))
+            elif n.lower().endswith((".xls", ".xlsx")):
+                fr.append(pd.read_excel(io.BytesIO(zf.read(n)), dtype={"CFTC_Contract_Market_Code": str}))
 cot = pd.concat(fr, ignore_index=True)
 cot.columns = [c.strip() for c in cot.columns]
 cot["code"] = cot.CFTC_Contract_Market_Code.astype(str).str.strip().str.zfill(6)
 cot = cot[cot.code.isin(CODES)].copy()
 cot["ccy"] = cot.code.map(CODES)
-cot["date"] = pd.to_datetime(cot.Report_Date_as_YYYY_MM_DD if "Report_Date_as_YYYY_MM_DD" in cot else cot["Report_Date_as_YYYY-MM-DD"])
+cot["date"] = pd.to_datetime(cot.As_of_Date_In_Form_YYMMDD.astype(int).astype(str).str.zfill(6), format="%y%m%d")
 oi = cot.Open_Interest_All.astype(float)
 cot["lev"] = (cot.Lev_Money_Positions_Long_All.astype(float) - cot.Lev_Money_Positions_Short_All.astype(float)) / oi
 cot["am"] = (cot.Asset_Mgr_Positions_Long_All.astype(float) - cot.Asset_Mgr_Positions_Short_All.astype(float)) / oi
