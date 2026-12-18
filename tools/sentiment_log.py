@@ -61,9 +61,13 @@ def from_one_secret(text: str) -> dict[str, str]:
 
 
 def main():
-    for k, v in from_one_secret(os.environ.get("CAPITAL_ALL", "")).items():
-        if not os.environ.get(k):          # unset GitHub secrets arrive as empty strings
-            os.environ[k] = v
+    one = from_one_secret(os.environ.get("CAPITAL_ALL", ""))
+    if one:                                # SENTIMENT (3+ lines) wins over the separate CAPITAL_* secrets
+        for k in ("CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD", "CAPITAL_DEMO", "CAPITAL_ENCRYPTED"):
+            os.environ.pop(k, None)
+        os.environ.update(one)
+        print("Using the SENTIMENT secret" + (" (live server)" if one.get("CAPITAL_DEMO") == "false" else " (demo server)")
+              + (" with encrypted login" if one.get("CAPITAL_ENCRYPTED") else ""))
     need = ["CAPITAL_API_KEY", "CAPITAL_IDENTIFIER", "CAPITAL_PASSWORD"]
     if not all(os.environ.get(k) for k in need):
         n = len([x for x in os.environ.get("CAPITAL_ALL", "").splitlines() if x.strip()])
@@ -72,15 +76,19 @@ def main():
     cl = CapitalClient(os.environ["CAPITAL_API_KEY"].strip(), os.environ["CAPITAL_IDENTIFIER"].strip(),
                        os.environ["CAPITAL_PASSWORD"].rstrip("\r\n"),
                        demo=os.environ.get("CAPITAL_DEMO", "true").lower() != "false")
+    enc = os.environ.get("CAPITAL_ENCRYPTED", "").lower() == "true"
     try:
-        cl.login(encrypted=os.environ.get("CAPITAL_ENCRYPTED", "").lower() == "true")
+        cl.login(encrypted=enc)
     except Exception as e:
         server = "DEMO" if cl.base.startswith("https://demo") else "LIVE"
         print(f"Login to the {server} server failed: {e}")
-        if "invalid.api.key" in str(e):
-            print("Hint: error.invalid.api.key on DEMO usually means the key was created on the live account "
-                  "(set CAPITAL_DEMO=false, or a 4th line 'live' in SENTIMENT), or the key was pasted incompletely.")
-        raise
+        if "invalid.api.key" not in str(e):
+            raise
+        other = "LIVE" if server == "DEMO" else "DEMO"
+        cl = CapitalClient(cl.api_key, cl.identifier, cl.password, demo=(other == "DEMO"))
+        cl.login(encrypted=enc)        # read-only either way; raises if this server rejects it too
+        print(f"The key is accepted on the {other} server; using it. To skip the failed first try, "
+              + ("add a line 'live' to SENTIMENT." if other == "LIVE" else "remove 'live' from SENTIMENT."))
     now = pd.Timestamp.now(tz="UTC").floor("min")
     df = rows(cl, now)
     f = append(df, Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "sentiment"), now)
