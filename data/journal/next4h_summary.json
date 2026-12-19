@@ -1,9 +1,65 @@
 {
  "model_id": "next4h-frozen-2026-12-18",
- "records": 1,
- "matured": 0,
+ "records": 16,
+ "matured": 12,
  "first_record": "2026-12-18 06:00:00+00:00",
- "updated_utc": "2026-12-18 07:40:59.946400+00:00",
- "strongest_vs_weakest": {},
- "pair_level": {}
+ "updated_utc": "2026-12-19 11:58:00.218864+00:00",
+ "strongest_vs_weakest": {
+  "very low": {
+   "n": 1,
+   "right": 0.0,
+   "backtest": 0.5129
+  },
+  "low": {
+   "n": 10,
+   "right": 0.5,
+   "backtest": 0.5172
+  },
+  "medium": {
+   "n": 1,
+   "right": 0.0,
+   "backtest": 0.5267
+  },
+  "high": {
+   "n": 0,
+   "right": null,
+   "backtest": 0.524
+  },
+  "very high": {
+   "n": 0,
+   "right": null,
+   "backtest": 0.5249
+  }
+ },
+ "pair_level": {
+  "very low": {
+   "n": 34,
+   "right": 0.38235294117647056,
+   "backtest": 0.5016
+  },
+  "low": {
+   "n": 47,
+   "right": 0.40425531914893614,
+   "backtest": 0.505
+  },
+  "medium": {
+   "n": 50,
+   "right": 0.58,
+   "backtest": 0.5094
+  },
+  "high": {
+   "n": 49,
+   "right": 0.46938775510204084,
+   "backtest": 0.5137
+  },
+  "very high": {
+   "n": 0,
+   "right": null,
+   "backtest": 0.5208
+  }
+ },
+ "all": {
+  "n": 12,
+  "strongest_beat_weakest": 0.4166666666666667
+ }
 }
