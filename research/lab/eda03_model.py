@@ -72,6 +72,7 @@ PARAMS = dict(objective="binary", learning_rate=0.03, n_estimators=300, num_leav
 def cols_for(variant):
     if variant == "full": return feats + ["pair_id"]
     if variant == "no_smc": return [f for f in feats if not FAM[f].startswith("SMC")] + ["pair_id"]
+    if variant == "no_macro": return [f for f in feats if not f.startswith("cs_F_")] + ["pair_id"]
     if variant == "smc_only": return [f for f in feats if FAM[f].startswith("SMC")] + ["pair_id"]
     raise ValueError(variant)
 
