@@ -1,0 +1,63 @@
+name: F01 forward paper test (4h expected-bp rule) — paper only
+on:
+  schedule:
+    - cron: "35 5 * * 2-6"   # Tue-Sat 05:35 UTC: scores the previous trading day
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: f01, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy pyarrow lightgbm==4.* ta scipy tabulate
+      - name: History data (frozen branches)
+        run: |
+          set -e
+          for b in data-h1 data-h1-x data-h1-holdout data-h1-x-holdout data-fund-h1; do
+            git clone -q --depth 1 --branch $b https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git d/$b
+          done
+          git clone -q --branch f01-journal https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git state
+      - name: New bars since 2026-12-17 (Dukascopy)
+        run: |
+          mkdir -p live/h1 live/fund
+          TO=$(date -u -d tomorrow +%Y-%m-%d); CY=$(date -u +%Y)
+          for y in $(seq 2026 $CY); do
+            F="$y-01-01"; [ $y = 2026 ] && F="2026-12-17"; T="$((y+1))-01-01"; [ $y = $CY ] && T=$TO
+            for P in eurusd gbpusd usdjpy usdchf eurchf euraud audusd eurgbp eurjpy gbpjpy gbpchf gbpaud chfjpy audjpy audchf; do
+              for s in bid ask; do
+                npx --yes dukascopy-node@1 -i $P -from $F -to $T -t h1 -p $s -v -f csv -dir live/h1 -fn "$P-h1-$s-$y" -bs 10 -bp 1000 -r 5 -s >/dev/null || echo "miss $P $s $y"
+              done
+            done
+            for I in ustbondtrusd bundtreur ukgilttrgbp usa500idxusd deuidxeur eusidxeur gbridxgbp jpnidxjpy cheidxchf ausidxaud volidxusd xauusd brentcmdusd coppercmdusd dollaridxusd; do
+              npx --yes dukascopy-node@1 -i $I -from $F -to $T -t h1 -p bid -v -f csv -dir live/fund -fn "$I-h1-bid-$y" -bs 10 -bp 1000 -r 5 -s >/dev/null || echo "miss $I $y"
+            done
+          done
+          gzip -f live/h1/*.csv live/fund/*.csv; ls live/h1 | wc -l
+      - name: Features
+        run: |
+          set -e
+          LY=$(date -u +%Y); CUT=$(date -u -d tomorrow +%Y-%m-%d)
+          LAST_YEAR=$LY CUTOFF=$CUT python forward/f01/lib/eda02_panel.py \
+            d/data-h1/out/h1:d/data-h1-holdout/out/h1:live/h1 d/data-fund-h1/out/fund:live/fund \
+            forward/f01/static/y2.parquet forward/f01/static/factors.parquet panel.parquet
+          CUTOFF=$CUT python forward/f01/lib/eda03_pairs.py pairs.parquet panel.parquet \
+            d/data-h1/out/h1 d/data-h1-x/out/h1 d/data-h1-holdout/out/h1 d/data-h1-x-holdout/out/h1 live/h1
+      - name: Monthly model (if missing) + paper journal
+        env:
+          RAW_DIRS: d/data-h1-holdout/out/h1:d/data-h1-x-holdout/out/h1:live/h1
+        run: |
+          set -e
+          M=$(date -u +%Y-%m)
+          [ -f state/models/model_$M.txt ] || python forward/f01/f01.py train pairs.parquet state $M
+          python forward/f01/f01.py run pairs.parquet state
+      - name: Commit journal
+        run: |
+          cd state
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "F01 paper journal $(date -u +%Y-%m-%dT%H:%MZ)" && git push -q origin f01-journal || echo "nothing to commit"
