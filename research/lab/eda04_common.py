@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-RAW_DIRS = ["/home/claude/eda/data-h1/out/h1", "/home/claude/eda/data-x/out/h1"]
+RAW_DIRS = os.environ.get("RAW_DIRS", "/home/claude/eda/data-h1/out/h1:/home/claude/eda/data-x/out/h1").split(":")
 
 
 def pip_bp_table():

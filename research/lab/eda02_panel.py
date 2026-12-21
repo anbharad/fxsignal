@@ -10,8 +10,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-H1, FUND, YLD, V10, OUT = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
-YEARS = range(2009, 2024)
+import os
+H1 = [Path(x) for x in sys.argv[1].split(":")]  # one or more dirs, ":"-separated
+FUND = [Path(x) for x in sys.argv[2].split(":")]
+YLD, V10, OUT = sys.argv[3], sys.argv[4], sys.argv[5]
+YEARS = range(2009, int(os.environ.get("LAST_YEAR", "2023")) + 1)
 CCY = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD"]
 PAIRS = ["eurusd", "gbpusd", "usdjpy", "usdchf", "eurchf", "euraud"]
 PAIR_CCY = {"eurusd": ("EUR", "USD"), "gbpusd": ("GBP", "USD"), "usdjpy": ("USD", "JPY"), "usdchf": ("USD", "CHF"),
@@ -21,9 +24,10 @@ OWN_IDX = {"USD": "usa500idxusd", "EUR": "deuidxeur", "GBP": "gbridxgbp", "JPY":
 RES_COMMON = ["usa500idxusd", "volidxusd", "xauusd", "coppercmdusd", "brentcmdusd"]
 
 
-def load(stem, side, base):
+def load(stem, side, bases):
     fr = []
     for y in YEARS:
+      for base in bases:
         p = base / f"{stem}-h1-{side}-{y}.csv.gz"
         if p.exists() and p.stat().st_size > 60:
             try:
@@ -139,7 +143,7 @@ put("M_gap120", gap.rolling(120, min_periods=1).sum() * 1e4)
 
 # ------------------------------------------------------------------ D drivers (same for all currencies)
 drv = {}
-for f in sorted({x.name.split("-h1")[0] for x in FUND.glob("*.csv.gz")}):
+for f in sorted({x.name.split("-h1")[0] for D in FUND for x in D.glob("*.csv.gz")}):
     d = load(f, "bid", FUND)
     if d is None:
         continue

@@ -36,3 +36,13 @@ model, features and parameters were designed on 2010–2023 only.
 ## Rules
 - Run once. No feature, parameter, threshold or cost change after seeing holdout results.
 - If FAIL: the 4h-model line is closed; no re-tuning on the holdout.
+
+## RESULT (run once, 2026-12-21) — PRIMARY: FAIL
+- AUC 2024–2026: 0.5248 (dev 0.5324), hit (all bars) 51.9%.
+- Primary, top 2%, ECN + 0.7 bp commission: 1,344 trades, hit 44.0%, −1.95 bp/trade, t −2.92, 0/3 years positive.
+- Top 2% raw ECN: −1.25 bp (t −1.87). Capital.com-like: −3.83 bp (t −5.61).
+- Top 1%: raw ECN −0.20 bp (t −0.17); 2025 positive, 2024 and 2026 negative.
+- Execution note: the trade-simulation subprocess's 2015–2023 summary table crashed on empty years (no effect on
+  holdout numbers). The runner was patched to skip it and re-evaluate from the saved one-shot predictions; no model or
+  rule was changed.
+- Per the pre-registration the 4h-model line is closed.
