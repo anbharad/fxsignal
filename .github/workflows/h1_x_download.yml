@@ -1,0 +1,54 @@
+name: H1 bid-ask download 2009-2023, 9 extra pairs (all 15 combinations of the 6 currencies)
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        pair: [AUDUSD, EURGBP, EURJPY, GBPJPY, GBPCHF, GBPAUD, CHFJPY, AUDJPY, AUDCHF]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: |
+          P=$(echo ${{ matrix.pair }} | tr 'A-Z' 'a-z'); mkdir -p out/h1
+          for side in bid ask; do
+            for y in $(seq 2009 2023); do
+              if ! npx --yes dukascopy-node@1 -i $P -from $y-01-01 -to $((y+1))-01-01 -t h1 -p $side -v -f csv \
+                -dir out/h1 -fn "$P-h1-$side-$y" -bs 10 -bp 1000 -r 5 -s; then
+                echo "year $y failed, retrying by month"; rm -f out/h1/$P-h1-$side-$y.csv
+                for mo in 01 02 03 04 05 06 07 08 09 10 11 12; do
+                  nx=$(date -d "$y-$mo-01 +1 month" +%Y-%m-%d)
+                  npx --yes dukascopy-node@1 -i $P -from $y-$mo-01 -to $nx -t h1 -p $side -v -f csv \
+                    -dir out/h1 -fn "part-$mo" -bs 10 -bp 1000 -r 5 -s || echo "month $y-$mo missing"
+                done
+                head -1 $(ls out/h1/part-*.csv | head -1) > out/h1/$P-h1-$side-$y.csv
+                for f in out/h1/part-*.csv; do tail -n +2 $f >> out/h1/$P-h1-$side-$y.csv; done; rm -f out/h1/part-*.csv
+              fi
+            done
+          done
+          gzip out/h1/*.csv; ls out/h1 | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h1-${{ matrix.pair }}
+          path: out/h1/
+  commit:
+    needs: dl
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out/h1
+          merge-multiple: true
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-h1-x
+          cp -r ../out ./out && git add out && git commit -q -m "H1 bid/ask 2009-2023, 9 extra pairs"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-h1-x
