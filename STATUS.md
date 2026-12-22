@@ -1,7 +1,7 @@
-# F01 forward paper test — status 2026-12-21 18:55 UTC
+# F01 forward paper test — status 2026-12-22 12:57 UTC
 
 Paper only. Rule frozen in forward/f01/PREREG.md (main). Forward start 2026-12-22 00:00 UTC.
 
 No trades yet.
 
-Forward bars processed: 0; last bar: -
+Forward bars processed: 13; last bar: 2026-12-22 12:00:00+00:00
