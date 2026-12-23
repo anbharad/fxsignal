@@ -50,3 +50,14 @@ Requested by Anil 2026-12-23: 10–15 years of daily OHLC, all required features
   - 2026 pooled y1 AUC > 0.5 with bootstrap (day blocks) one-sided p < 0.05; AND
   - the long/flat equal-weight 3-stock portfolio has Sharpe ≥ the buy & hold equal-weight Sharpe.
 - After the holdout: retrain the selected model on all labels known to date and print next-day and 5-day P(up) for each stock (educational, not advice).
+
+## RESULT (run once, 2026-12-23) — PRIMARY: FAIL
+- Data: Yahoo, daily 2010-01-04 → 2026-12-21 close (Dec 22 row incomplete, dropped). Leak test: 0 of 59 features differ.
+- Selected on TEST 2022–25 (highest pooled y1 AUC): RBF SVM, AUC 0.533 (yearly 0.531/0.530/0.539/0.545), accuracy
+  53.3% vs always-up 52.9%. Equal-weight long/flat Sharpe 1.21 vs buy & hold 1.00 (CAGR 33.4% vs 31.3%).
+- HOLDOUT 2026 (y1, 729 stock-days): AUC 0.490, bootstrap p 0.67, accuracy 49.1% (always-up 48.6%).
+  Equal-weight long/flat Sharpe −0.02 vs buy & hold −0.16 (CAGR −4.2% vs −9.0%) → criterion 2 met, criterion 1 not → FAIL.
+- Secondary y5 holdout: AUC 0.557 (p 0.013), but the same model's y5 test AUC 2022–25 was 0.499 and it predicted UP 90%
+  of the time → treated as noise.
+- Latest P(up) from the 2026-12-21 close: RBF SVM next day NVDA 0.53, GOOGL 0.56, MSFT 0.56; ensemble NVDA 0.43,
+  GOOGL 0.48, MSFT 0.51. Educational only.
