@@ -1,0 +1,35 @@
+eurusd 832
+gbpusd 814
+usdjpy 897
+usdchf 849
+eurchf 1342
+euraud 722
+audusd 692
+eurgbp 707
+eurjpy 961
+gbpjpy 900
+gbpchf 809
+gbpaud 652
+chfjpy 1043
+audjpy 818
+audchf 581
+variant  trades  trades/yr   win  stop%  target%  avg_R      t  net_pips  risk_pips yrs+  avg_R_exCOVID  €10k@1% DD@1%  €10k@3% DD@3%
+      A    3599        360 0.243   0.74     0.19 -0.352 -11.62      -4.2       13.0 0/10         -0.347        0 -100%        0 -100%
+      B    4510        451 0.323   0.67     0.31 -0.345 -15.94      -4.1       13.5 0/10         -0.344        0 -100%        0 -100%
+      C    4510        451 0.349   0.39     0.00 -0.323 -17.96      -3.8       13.5 0/10         -0.320        0 -100%        0 -100%
+random draw 0 {'A': np.float64(-0.418), 'B': np.float64(-0.373), 'C': np.float64(-0.365)}
+random draw 1 {'A': np.float64(-0.405), 'B': np.float64(-0.371), 'C': np.float64(-0.36)}
+random draw 2 {'A': np.float64(-0.406), 'B': np.float64(-0.373), 'C': np.float64(-0.363)}
+random draw 3 {'A': np.float64(-0.402), 'B': np.float64(-0.371), 'C': np.float64(-0.363)}
+random draw 4 {'A': np.float64(-0.409), 'B': np.float64(-0.379), 'C': np.float64(-0.366)}
+random draw 5 {'A': np.float64(-0.407), 'B': np.float64(-0.38), 'C': np.float64(-0.367)}
+random draw 6 {'A': np.float64(-0.406), 'B': np.float64(-0.38), 'C': np.float64(-0.365)}
+random draw 7 {'A': np.float64(-0.408), 'B': np.float64(-0.381), 'C': np.float64(-0.366)}
+random draw 8 {'A': np.float64(-0.401), 'B': np.float64(-0.378), 'C': np.float64(-0.364)}
+random draw 9 {'A': np.float64(-0.402), 'B': np.float64(-0.38), 'C': np.float64(-0.364)}
+random draw 10 {'A': np.float64(-0.401), 'B': np.float64(-0.38), 'C': np.float64(-0.364)}
+random draw 11 {'A': np.float64(-0.401), 'B': np.float64(-0.381), 'C': np.float64(-0.366)}
+random draw 12 {'A': np.float64(-0.4), 'B': np.float64(-0.379), 'C': np.float64(-0.366)}
+random draw 13 {'A': np.float64(-0.4), 'B': np.float64(-0.379), 'C': np.float64(-0.366)}
+random draw 14 {'A': np.float64(-0.398), 'B': np.float64(-0.378), 'C': np.float64(-0.364)}
+random draw 15 {'A': np.float64(-0.399), 'B': np.float64(-0.378), 'C': np.float64(-0.364)}

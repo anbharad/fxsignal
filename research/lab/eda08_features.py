@@ -137,7 +137,13 @@ def build(pair):
     piv["P"], piv["R1"], piv["S1"] = P, 2 * P - d.low, 2 * P - d.high
     piv["R2"], piv["S2"] = P + (d.high - d.low), P - (d.high - d.low)
     piv["PDH"], piv["PDL"] = d.high, d.low
-    w = resample(m, "W-FRI"); pw = pd.DataFrame({"PWH": w.high, "PWL": w.low}, index=w.index)
+    # FX week ends Friday 22:00 UTC. (pandas "W-FRI" resample puts the WHOLE Friday into the bin labelled Fri 00:00,
+    # which leaked Friday's future high/low - fixed 2026-12-23.)
+    t = m.index; dow = t.weekday
+    wk_end = t.normalize() + pd.to_timedelta((4 - dow) % 7, unit="D") + pd.Timedelta(hours=22)
+    wk_end = wk_end.where(wk_end >= t, wk_end + pd.Timedelta(days=7))
+    w = m.groupby(wk_end).agg(high=("high", "max"), low=("low", "min"))
+    pw = pd.DataFrame({"PWH": w.high, "PWL": w.low}, index=w.index)  # indexed by week-end time: known from then on
     piv = to_h1(piv, m.index, last); pw = to_h1(pw, m.index, last)
     for k in ["P", "R1", "S1", "R2", "S2", "PDH", "PDL"]:
         F[f"sr_{k}_atr"] = (c - piv[k]) / a1

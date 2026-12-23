@@ -52,3 +52,17 @@ use SMA, support/resistance, Fibonacci, candle patterns and sentiment. Explorato
   - still > 0 without COVID.
 - If it passes dev, run the 2024–26 check once. Pass there (mean > 0) → it becomes a forward paper test like F01.
 - No change of any threshold after seeing TD01 results.
+
+## RESULT (2026-12-23) — dev 2014–2023: FAIL, so the 2024–26 check is not run (per the rules above)
+- Bias features = BASE (EDA08 corrected: BASE+ALL NEW AUC 0.5322 < BASE 0.5324).
+- About 2,045 bias windows/yr; trades: A 360/yr, B and C 451/yr.
+
+| Variant | Gross R | Costs R | Net R | t | Years + | Median stop | €10k at 1% / 3% |
+|---|---|---|---|---|---|---|---|
+| A (4h swing target) | −0.045 | 0.307 | −0.352 | −11.6 | 0/10 | 13.0 pips | €0 / €0 |
+| B (2R) | −0.046 | 0.299 | −0.345 | −15.9 | 0/10 | 13.5 pips | €0 / €0 |
+| C (4h time exit) | −0.037 | 0.285 | −0.323 | −18.0 | 0/10 | 13.5 pips | €0 / €0 |
+
+- Random direction, same times: A −0.40R, B −0.38R, C −0.37R.
+- Gross ≈ 0. The 15-minute stop (~13 pips) makes the 2.3-pip cost about 0.3R per trade.
+- Losses grow over the years (C: 2014 −0.21R → 2023 −0.47R).
