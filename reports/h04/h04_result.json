@@ -1,0 +1,65 @@
+{
+ "v13": {
+  "trades": 170,
+  "expectancy_R": -0.028,
+  "win": 0.424,
+  "t": -0.34,
+  "by_year_R": {
+   "2024": -0.06,
+   "2025": -0.131,
+   "2026": 0.148
+  },
+  "by_year_n": {
+   "2024": 70,
+   "2025": 55,
+   "2026": 45
+  },
+  "by_pair_totalR": {
+   "AUD/USD": 3.67,
+   "EUR/AUD": -4.15,
+   "EUR/CHF": -0.09,
+   "EUR/USD": -1.63,
+   "GBP/USD": -3.09,
+   "USD/CHF": 4.86,
+   "USD/JPY": -4.32
+  },
+  "without_USDJPY_R": -0.003,
+  "eur10k_1pct": 9448,
+  "maxdd_1pct": -0.137,
+  "eur10k_3pct": 7989,
+  "maxdd_3pct": -0.381,
+  "random": {
+   "mean_of_means": -0.144,
+   "p95": -0.04
+  }
+ },
+ "v14": {
+  "net": {
+   "months": 20,
+   "ann_return": 0.98,
+   "ann_vol": 3.4,
+   "sharpe": 0.29,
+   "max_dd": 4.3,
+   "worst_month": -1.99,
+   "dd_over_vol": 1.27
+  },
+  "gross": {
+   "months": 20,
+   "ann_return": 2.17,
+   "ann_vol": 3.41,
+   "sharpe": 0.64,
+   "max_dd": 3.14,
+   "worst_month": -1.9,
+   "dd_over_vol": 0.92
+  },
+  "by_year_net_pct": {
+   "2024": 3.89,
+   "2025": -2.25
+  },
+  "months": 20,
+  "random_sharpe_p50_p95": [
+   -0.57,
+   0.78
+  ]
+ }
+}

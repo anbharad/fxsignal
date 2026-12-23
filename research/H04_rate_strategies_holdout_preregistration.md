@@ -43,3 +43,16 @@ The engines use the last available observation without an age check, so stale CH
 - v13: pairs with an unavailable currency get no signal (open positions are managed as usual).
 - v14: as coded, a month is skipped unless all 6 yields are available. The **primary v14 test therefore covers Jan 2024 – Jul 2025.**
   - Secondary (reported, not decisive): last CHF level carried forward to 2026-12.
+
+## RESULT (run once, 2026-12-23)
+**v13: FAIL.**
+- 170 trades, expectancy −0.028R (t −0.34), win 42%.
+- Years: 2024 −0.06R, 2025 −0.13R, 2026 +0.15R (1/3 positive). Without USD/JPY −0.003R.
+- Matched random direction: mean −0.144R, p95 −0.040R. v13 is above the random p95 but below zero, so it fails the "> 0" criterion.
+- €10k: 1% risk → €9,448 (max DD −14%); 3% risk → €7,989 (max DD −38%).
+
+**v14: FAIL** (primary, Jan 2024 – Aug 2025, 20 months with all 6 yields).
+- Net +0.98% p.a., vol 3.4%, Sharpe 0.29 (needed 0.5). Random-basket p95 0.78. Years: 2024 +3.89%, 2025 −2.25%.
+- Gross Sharpe 0.64: the broker fee (1.5% p.a. per leg) takes more than half.
+- Secondary (CHF level carried forward, 35 months; not decisive): net +1.75% p.a., Sharpe 0.61; 2024 +3.89%, 2025 −0.31%, 2026 +1.52%; gross Sharpe 1.04.
+- Validation: the adapter reproduced the frozen v13 dev result exactly (147 trades, +0.079R, USD/JPY +16.76R).

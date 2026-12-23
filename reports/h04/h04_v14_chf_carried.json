@@ -1,0 +1,28 @@
+{
+ "v14": {
+  "net": {
+   "months": 35,
+   "ann_return": 1.75,
+   "ann_vol": 2.87,
+   "sharpe": 0.61,
+   "max_dd": 4.3,
+   "worst_month": -1.99,
+   "dd_over_vol": 1.5
+  },
+  "gross": {
+   "months": 35,
+   "ann_return": 3.01,
+   "ann_vol": 2.89,
+   "sharpe": 1.04,
+   "max_dd": 3.14,
+   "worst_month": -1.9,
+   "dd_over_vol": 1.09
+  },
+  "by_year_net_pct": {
+   "2024": 3.89,
+   "2025": -0.31,
+   "2026": 1.52
+  },
+  "months": 35
+ }
+}
