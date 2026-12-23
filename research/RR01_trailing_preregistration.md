@@ -18,3 +18,13 @@ Requested by Anil: R:R 1:2 or 1:3, winners run further with trailing stops; even
 - **Periods:** dev 2014–2023. Check 2024-01 – 2025-03 (calendar end), semi-clean.
 - **Report:** R/trade, pips/trade, win rate, t, years positive, €10k at 1% and 3% risk with max drawdown; all pairs and the 4 cheapest pairs (EURUSD, AUDUSD, AUDJPY, USDJPY).
 - **Pass (per variant):** dev mean net R > 0 with t > 2, ≥ 6/10 years positive, and 2024–25Q1 mean > 0. No changes after seeing results.
+
+## RESULT (2026-12-23) — all four variants FAIL
+- Deviation: 2014 has no previous-year predictions for the threshold, so dev runs 2015–2023 (9 years).
+- Dev 2015–2023, all pairs: about 1,300–1,400 trades/yr.
+  - Gross +0.017 … +0.038R, net −0.077 … −0.097R, t −5.9 … −6.8, 0/9 years positive. €10k → €0 at 1% and 3%.
+- Dev, 4 cheapest pairs:
+  - A −0.030R, B −0.032R, C −0.005R, D (trailing) −0.003R (t −0.1). 3–5/9 years positive.
+  - €10k at 1% → €2.6k–6.5k, max DD −71…−89%.
+- Check 2024–25Q1, cheap pairs: −0.027 … −0.058R.
+- Trailing (D) has the best gross (+0.062R on cheap pairs) but costs and slippage eat it.
