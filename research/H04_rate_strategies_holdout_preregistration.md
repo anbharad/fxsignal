@@ -30,3 +30,16 @@ The 2024–2026 FX prices were used before (H01 technical rules, H02 4h ML), but
   - ≥ 2 of 3 years positive.
 - Report both in R / % and in € for a €10k account (v13 at 1% and 3% risk).
 - One run. No parameter, pair-list or cost changes after seeing results.
+
+## Addendum (2026-12-23, after the yield download, BEFORE any H04 run)
+Yield coverage from the official sources:
+- USD, EUR, AUD: to 2026-12-16.
+- GBP, JPY: to 2026-11-30.
+- **CHF (SNB): to 2025-07-31 only.**
+- (The branch was named `data-macro-holdout-holdout` by a typo in the workflow.)
+
+The engines use the last available observation without an age check, so stale CHF data would be reused for 16 months.
+**Fixed rule:** a currency whose latest yield (as of the engine's D−2 cutoff) is more than 10 business days old counts as unavailable.
+- v13: pairs with an unavailable currency get no signal (open positions are managed as usual).
+- v14: as coded, a month is skipped unless all 6 yields are available. The **primary v14 test therefore covers Jan 2024 – Jul 2025.**
+  - Secondary (reported, not decisive): last CHF level carried forward to 2026-12.
