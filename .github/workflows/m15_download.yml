@@ -1,0 +1,50 @@
+name: M15 bid-ask download 2010-2026-12-16, 15 pairs
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        pair: [eurusd, gbpusd, usdjpy, usdchf, eurchf, euraud, audusd, eurgbp, eurjpy, gbpjpy, gbpchf, gbpaud, chfjpy, audjpy, audchf]
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: |
+          P=${{ matrix.pair }}; mkdir -p out/m15
+          for side in bid ask; do
+            for y in $(seq 2010 2026); do
+              T=$((y+1))-01-01; [ $y = 2026 ] && T=2026-12-17
+              if ! npx --yes dukascopy-node@1 -i $P -from $y-01-01 -to $T -t m15 -p $side -v -f csv -dir out/m15 -fn "$P-m15-$side-$y" -bs 10 -bp 1000 -r 5 -s >/dev/null; then
+                echo "year $y failed, monthly"; rm -f out/m15/$P-m15-$side-$y.csv
+                for mo in 01 02 03 04 05 06 07 08 09 10 11 12; do
+                  nx=$(date -d "$y-$mo-01 +1 month" +%Y-%m-%d)
+                  npx --yes dukascopy-node@1 -i $P -from $y-$mo-01 -to $nx -t m15 -p $side -v -f csv -dir out/m15 -fn "part-$mo" -bs 10 -bp 1000 -r 5 -s >/dev/null || echo "miss $y-$mo"
+                done
+                head -1 $(ls out/m15/part-*.csv | head -1) > out/m15/$P-m15-$side-$y.csv
+                for f in out/m15/part-*.csv; do tail -n +2 $f >> out/m15/$P-m15-$side-$y.csv; done; rm -f out/m15/part-*.csv
+              fi
+            done
+          done
+          gzip out/m15/*.csv; ls out/m15 | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "m15-${{ matrix.pair }}", path: out/m15/ }
+  commit:
+    needs: dl
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out/m15, merge-multiple: true }
+      - run: |
+          set -e
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-m15
+          cp -r ../out ./out && git add out && git commit -q -m "M15 bid/ask 2010-2026-12-16, 15 pairs"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-m15
