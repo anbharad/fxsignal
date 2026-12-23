@@ -1,0 +1,46 @@
+name: Stocks daily OHLCV download (NVDA, GOOGL, MSFT + context)
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas
+      - name: Download
+        run: |
+          mkdir -p out/stocks
+          python - <<'PY'
+          import io, time, urllib.request
+          import pandas as pd
+          T = {"NVDA": "nvda.us", "GOOGL": "googl.us", "MSFT": "msft.us", "SPY": "spy.us", "QQQ": "qqq.us",
+               "SMH": "smh.us", "^VIX": None, "^TNX": None}
+          for tk, stq in T.items():
+              df = None
+              for attempt in range(3):
+                  try:
+                      import yfinance as yf
+                      d = yf.download(tk, start="2010-01-01", auto_adjust=False, actions=True, progress=False, threads=False)
+                      if len(d) > 1000:
+                          if isinstance(d.columns, pd.MultiIndex): d.columns = d.columns.get_level_values(0)
+                          df = d; src = "yahoo"; break
+                  except Exception as e:
+                      print(tk, "yahoo error", e)
+                  time.sleep(5)
+              if df is None and stq:
+                  raw = urllib.request.urlopen(f"https://stooq.com/q/d/l/?s={stq}&i=d", timeout=60).read().decode()
+                  df = pd.read_csv(io.StringIO(raw), parse_dates=["Date"], index_col="Date"); src = "stooq"
+              name = tk.replace("^", "")
+              df.to_csv(f"out/stocks/{name}.csv")
+              print(name, src, len(df), df.index.min(), df.index.max(), list(df.columns))
+          PY
+      - name: Commit
+        run: |
+          git init -q repo && cd repo
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-stocks
+          cp -r ../out ./out && git add out && git commit -q -m "Daily OHLCV NVDA GOOGL MSFT SPY QQQ SMH VIX TNX 2010-$(date -u +%F)"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push -f origin data-stocks
