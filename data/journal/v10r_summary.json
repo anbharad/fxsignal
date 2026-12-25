@@ -1,32 +1,32 @@
 {
  "frozen_id": "v10r-frozen-2026-12-05",
- "updated_utc": "2026-12-24T12:50:21.112033+00:00",
+ "updated_utc": "2026-12-25T11:51:22.859937+00:00",
  "first_record": "2026-12-18 08:10:00+00:00",
- "records": 5,
+ "records": 6,
  "models": {
   "M01_original": {
    "4h": {
-    "n_days": 4,
-    "n_effective": 4.0,
-    "rank_ic_mean": -0.13977310580745098,
+    "n_days": 5,
+    "n_effective": 5.0,
+    "rank_ic_mean": -0.01181848464596078,
     "rank_ic_ci95": [
-     -0.8534036248546429,
-     0.573857413239741
+     -0.6188252927952025,
+     0.5951883235032809
     ],
-    "sw_hit_rate": 0.5,
-    "sw_mean_return_bp": 2.3029117102498984,
+    "sw_hit_rate": 0.6,
+    "sw_mean_return_bp": 6.117424527111642,
     "est_round_trip_cost_bp": 4.58
    },
    "1d": {
-    "n_days": 3,
-    "n_effective": 3.0,
-    "rank_ic_mean": -0.03362017502363716,
+    "n_days": 4,
+    "n_effective": 4.0,
+    "rank_ic_mean": -0.02521513126772787,
     "rank_ic_ci95": [
-     -0.9393812164368298,
-     0.8721408663895556
+     -0.6658967378267435,
+     0.6154664752912877
     ],
-    "sw_hit_rate": 0.3333333333333333,
-    "sw_mean_return_bp": -6.773085305745904,
+    "sw_hit_rate": 0.25,
+    "sw_mean_return_bp": -5.594575950514067,
     "est_round_trip_cost_bp": 4.58
    },
    "5d": {
@@ -50,27 +50,27 @@
   },
   "M02_hybrid": {
    "4h": {
-    "n_days": 4,
-    "n_effective": 4.0,
-    "rank_ic_mean": -0.175,
+    "n_days": 5,
+    "n_effective": 5.0,
+    "rank_ic_mean": -0.24,
     "rank_ic_ci95": [
-     -1.008,
-     0.6579999999999999
+     -0.8976961000340508,
+     0.4176961000340508
     ],
-    "sw_hit_rate": 0.5,
-    "sw_mean_return_bp": 2.3029117102498984,
+    "sw_hit_rate": 0.4,
+    "sw_mean_return_bp": 1.0702919364164731,
     "est_round_trip_cost_bp": 4.58
    },
    "1d": {
-    "n_days": 3,
-    "n_effective": 3.0,
-    "rank_ic_mean": 0.03333333333333336,
+    "n_days": 4,
+    "n_effective": 4.0,
+    "rank_ic_mean": -0.09999999999999998,
     "rank_ic_ci95": [
-     -0.9290867643602074,
-     0.9957534310268741
+     -0.8289865110777657,
+     0.6289865110777657
     ],
-    "sw_hit_rate": 0.3333333333333333,
-    "sw_mean_return_bp": -6.773085305745904,
+    "sw_hit_rate": 0.25,
+    "sw_mean_return_bp": -5.594575950514067,
     "est_round_trip_cost_bp": 4.58
    },
    "5d": {
@@ -94,27 +94,27 @@
   },
   "M03_price": {
    "4h": {
-    "n_days": 4,
-    "n_effective": 4.0,
-    "rank_ic_mean": 0.028571428571428553,
+    "n_days": 5,
+    "n_effective": 5.0,
+    "rank_ic_mean": -0.12000000000000002,
     "rank_ic_ci95": [
-     -0.46600717994293095,
-     0.523150037085788
+     -0.6012091437202748,
+     0.3612091437202747
     ],
-    "sw_hit_rate": 0.25,
-    "sw_mean_return_bp": -3.087093074446365,
+    "sw_hit_rate": 0.2,
+    "sw_mean_return_bp": -10.355393998612405,
     "est_round_trip_cost_bp": 4.58
    },
    "1d": {
-    "n_days": 3,
-    "n_effective": 3.0,
-    "rank_ic_mean": 0.18095238095238098,
+    "n_days": 4,
+    "n_effective": 4.0,
+    "rank_ic_mean": 0.1142857142857143,
     "rank_ic_ci95": [
-     -0.4403981195257667,
-     0.8023028814305286
+     -0.34409404093914286,
+     0.5726654695105715
     ],
-    "sw_hit_rate": 0.6666666666666666,
-    "sw_mean_return_bp": 4.930121930080226,
+    "sw_hit_rate": 0.75,
+    "sw_mean_return_bp": 9.165497618453603,
     "est_round_trip_cost_bp": 4.58
    },
    "5d": {
