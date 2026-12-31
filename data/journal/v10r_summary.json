@@ -1,6 +1,6 @@
 {
  "frozen_id": "v10r-frozen-2026-12-05",
- "updated_utc": "2026-12-31T12:46:37.486789+00:00",
+ "updated_utc": "2026-12-31T13:30:51.057198+00:00",
  "first_record": "2026-12-18 08:10:00+00:00",
  "records": 10,
  "models": {
@@ -112,15 +112,15 @@
     "est_round_trip_cost_bp": 4.58
    },
    "1d": {
-    "n_days": 8,
-    "n_effective": 8.0,
-    "rank_ic_mean": 0.014285714285714277,
+    "n_days": 9,
+    "n_effective": 9.0,
+    "rank_ic_mean": -0.02222222222222223,
     "rank_ic_ci95": [
-     -0.3533880541558214,
-     0.38195948272725
+     -0.35428141670714436,
+     0.30983697226269985
     ],
-    "sw_hit_rate": 0.75,
-    "sw_mean_return_bp": 8.162424984424835,
+    "sw_hit_rate": 0.6666666666666666,
+    "sw_mean_return_bp": 5.627537172171522,
     "est_round_trip_cost_bp": 4.58
    },
    "5d": {
